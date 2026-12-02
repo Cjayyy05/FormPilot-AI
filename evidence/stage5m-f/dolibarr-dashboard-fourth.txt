@@ -1,0 +1,9 @@
+{"step":"Registered through Applications in a fresh database"}
+{"step":"Authenticated and confirmed separate operator through Applications"}
+{"step":"Authenticated and confirmed separate reader through Applications"}
+{"step":"Recorded four native fields and marked the proposed Save through Workflows"}
+Dashboard acceptance stopped: locator.click: Timeout 10000ms exceeded.
+Call log:
+  - waiting for getByRole('link', { name: 'Meridian Synthetic Optics', exact: true })
+
+Visible dashboard messages: [ 'Select the element in Chromium. Press Escape to cancel.' ]

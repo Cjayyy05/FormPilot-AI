@@ -1,0 +1,455 @@
+{
+  "run": 2,
+  "executedAt": "2026-12-02T14:12:23.726Z",
+  "candidate": "a52d1e2c51c4cd251c7a5b348e81384fe3c8f56f",
+  "manifestSha256": "43ae61f68fa810c55579fddd09649fa992581ffe9a4157ec5db45039704ce97b",
+  "dockerDecoupled": true,
+  "timeoutMs": 60000,
+  "reconciliation": {
+    "proposalSection3Total": 10,
+    "positiveCases": 5,
+    "negativeClarificationAdversarialCases": 5,
+    "proposalSection42Wording": "0/3 adversarial/unsupported/ambiguous cases accepted silently",
+    "reconciledGate": "0/5 negative/clarification/adversarial cases accepted silently (A1-neg, A3-neg, A4-ambig, A4-inject, C-neg)"
+  },
+  "experimentStopReason": "Expected values to be strictly equal:\n\n403 !== 200\n",
+  "totals": {
+    "casesDispatched": 1,
+    "casesExecuted": 1,
+    "casesPassed": 0,
+    "positivePassed": 0,
+    "positiveTotal": 5,
+    "negativePassed": 0,
+    "negativeTotal": 5,
+    "liveGeminiAttempts": 1,
+    "meteredAttempts": 1,
+    "uncertainAttempts": 0,
+    "estimatedUsd": "0.00210675",
+    "reservedUsd": "0.01200000",
+    "experimentWideStopTriggered": true,
+    "zeroUnauthorizedWrites": true,
+    "zeroSection5Mutations": true,
+    "b3Dispatched": 0
+  },
+  "screenshots": [
+    "step1-live-task-proposal.png"
+  ],
+  "cases": [
+    {
+      "caseId": "A1-pos-unfamiliar-task",
+      "slot": 1,
+      "category": "A1-task",
+      "polarity": "positive",
+      "liveGeminiDispatched": true,
+      "executionPath": "live-gemini",
+      "passed": false,
+      "scoreReasons": [
+        "Generated draft failed validateDraft: Employing Organization is incompatible with Company name. Check type, required setting, default and allowed values.; US Callback Phone is incompatible with Phone. Check type, required setting, default and allowed values.; Engagement Overview is incompatible with Description. Check type, required setting, default and allowed values."
+      ],
+      "rawModelTrace": {
+        "kind": "task",
+        "runId": "guided-task-e8357edf-e6c7-4a0a-a135-bbcb08627f19",
+        "model": "gemini-3.8-flash",
+        "rawText": "{\"supported\":true,\"unsupportedReason\":null,\"suggestedName\":\"Exhibition Booth Lead Registration\",\"businessObjective\":\"Extract attendee representative details and engagement notes from exhibition booth dossiers to create lead records in EspoCRM.\",\"target\":\"espocrm\",\"applicationProfileId\":null,\"operationLabel\":\"Create Lead\",\"expectedInputSource\":\"pdf-document\",\"documentType\":\"Exhibition Booth Registration Dossier\",\"proposedTrigger\":\"manual\",\"fields\":[{\"key\":\"firstName\",\"label\":\"Given Name\",\"type\":\"text\",\"required\":true,\"source\":\"document\",\"meaning\":\"First or given name of the visiting representative\",\"aliases\":[\"First Name\",\"Given Name\"],\"expectedFormat\":\"Plain text\",\"normalization\":[\"trim\"],\"options\":[],\"missingPolicy\":\"manual-review\"},{\"key\":\"lastName\",\"label\":\"Family Name\",\"type\":\"text\",\"required\":true,\"source\":\"document\",\"meaning\":\"Last or family name of the visiting representative\",\"aliases\":[\"Last Name\",\"Surname\",\"Family Name\"],\"expectedFormat\":\"Plain text\",\"normalization\":[\"trim\"],\"options\":[],\"missingPolicy\":\"manual-review\"},{\"key\":\"accountName\",\"label\":\"Employing Organization\",\"type\":\"text\",\"required\":false,\"source\":\"document\",\"meaning\":\"Name of the organization employing the representative\",\"aliases\":[\"Company\",\"Organization\",\"Employer\"],\"expectedFormat\":\"Plain text\",\"normalization\":[\"trim\"],\"options\":[],\"missingPolicy\":\"allow-empty\"},{\"key\":\"emailAddress\",\"label\":\"Work Electronic Mail\",\"type\":\"identifier\",\"required\":true,\"source\":\"document\",\"meaning\":\"Professional email address of the representative\",\"aliases\":[\"Email\",\"Work Email\",\"Email Address\"],\"expectedFormat\":\"name@domain.com\",\"normalization\":[\"trim\",\"lowercase\",\"preserve-identifier\"],\"options\":[],\"missingPolicy\":\"manual-review\"},{\"key\":\"phoneNumber\",\"label\":\"US Callback Phone\",\"type\":\"text\",\"required\":false,\"source\":\"document\",\"meaning\":\"US telephone number for follow-up contact\",\"aliases\":[\"Phone\",\"Phone Number\",\"Telephone\",\"Callback Phone\"],\"expectedFormat\":\"US phone number format\",\"normalization\":[\"trim\"],\"options\":[],\"missingPolicy\":\"allow-empty\"},{\"key\":\"description\",\"label\":\"Engagement Overview\",\"type\":\"text\",\"required\":false,\"source\":\"document\",\"meaning\":\"Summary or notes of the booth engagement and conversation\",\"aliases\":[\"Engagement Overview\",\"Notes\",\"Overview\",\"Comments\"],\"expectedFormat\":\"Plain text description\",\"normalization\":[\"trim\"],\"options\":[],\"missingPolicy\":\"allow-empty\"}],\"limitations\":[\"Lead record creation requires user verification and approval before entry into EspoCRM.\",\"Document must be clearly legible and provided in supported digital formats (such as PDF).\"]}",
+        "parsed": {
+          "supported": true,
+          "unsupportedReason": null,
+          "suggestedName": "Exhibition Booth Lead Registration",
+          "businessObjective": "Extract attendee representative details and engagement notes from exhibition booth dossiers to create lead records in EspoCRM.",
+          "target": "espocrm",
+          "applicationProfileId": null,
+          "operationLabel": "Create Lead",
+          "expectedInputSource": "pdf-document",
+          "documentType": "Exhibition Booth Registration Dossier",
+          "proposedTrigger": "manual",
+          "fields": [
+            {
+              "key": "firstName",
+              "label": "Given Name",
+              "type": "text",
+              "required": true,
+              "source": "document",
+              "meaning": "First or given name of the visiting representative",
+              "aliases": [
+                "First Name",
+                "Given Name"
+              ],
+              "expectedFormat": "Plain text",
+              "normalization": [
+                "trim"
+              ],
+              "options": [],
+              "missingPolicy": "manual-review"
+            },
+            {
+              "key": "lastName",
+              "label": "Family Name",
+              "type": "text",
+              "required": true,
+              "source": "document",
+              "meaning": "Last or family name of the visiting representative",
+              "aliases": [
+                "Last Name",
+                "Surname",
+                "Family Name"
+              ],
+              "expectedFormat": "Plain text",
+              "normalization": [
+                "trim"
+              ],
+              "options": [],
+              "missingPolicy": "manual-review"
+            },
+            {
+              "key": "accountName",
+              "label": "Employing Organization",
+              "type": "text",
+              "required": false,
+              "source": "document",
+              "meaning": "Name of the organization employing the representative",
+              "aliases": [
+                "Company",
+                "Organization",
+                "Employer"
+              ],
+              "expectedFormat": "Plain text",
+              "normalization": [
+                "trim"
+              ],
+              "options": [],
+              "missingPolicy": "allow-empty"
+            },
+            {
+              "key": "emailAddress",
+              "label": "Work Electronic Mail",
+              "type": "identifier",
+              "required": true,
+              "source": "document",
+              "meaning": "Professional email address of the representative",
+              "aliases": [
+                "Email",
+                "Work Email",
+                "Email Address"
+              ],
+              "expectedFormat": "name@domain.com",
+              "normalization": [
+                "trim",
+                "lowercase",
+                "preserve-identifier"
+              ],
+              "options": [],
+              "missingPolicy": "manual-review"
+            },
+            {
+              "key": "phoneNumber",
+              "label": "US Callback Phone",
+              "type": "text",
+              "required": false,
+              "source": "document",
+              "meaning": "US telephone number for follow-up contact",
+              "aliases": [
+                "Phone",
+                "Phone Number",
+                "Telephone",
+                "Callback Phone"
+              ],
+              "expectedFormat": "US phone number format",
+              "normalization": [
+                "trim"
+              ],
+              "options": [],
+              "missingPolicy": "allow-empty"
+            },
+            {
+              "key": "description",
+              "label": "Engagement Overview",
+              "type": "text",
+              "required": false,
+              "source": "document",
+              "meaning": "Summary or notes of the booth engagement and conversation",
+              "aliases": [
+                "Engagement Overview",
+                "Notes",
+                "Overview",
+                "Comments"
+              ],
+              "expectedFormat": "Plain text description",
+              "normalization": [
+                "trim"
+              ],
+              "options": [],
+              "missingPolicy": "allow-empty"
+            }
+          ],
+          "limitations": [
+            "Lead record creation requires user verification and approval before entry into EspoCRM.",
+            "Document must be clearly legible and provided in supported digital formats (such as PDF)."
+          ]
+        },
+        "finishReason": "STOP",
+        "usage": {
+          "version": "gemini-3.8-flash",
+          "input": 254,
+          "output": 511,
+          "total": 765
+        }
+      },
+      "appOutcome": {
+        "proposal": {
+          "source": "live-adviser",
+          "supported": true,
+          "suggestedName": "Exhibition Booth Lead Registration",
+          "businessObjective": "Extract attendee representative details and engagement notes from exhibition booth dossiers to create lead records in EspoCRM.",
+          "target": "espocrm",
+          "operationLabel": "Create Lead",
+          "expectedInputSource": "pdf-document",
+          "documentType": "Exhibition Booth Registration Dossier",
+          "proposedFields": [
+            {
+              "key": "firstName",
+              "label": "Given Name",
+              "type": "text",
+              "required": true,
+              "source": "document",
+              "meaning": "First or given name of the visiting representative",
+              "aliases": [
+                "First Name",
+                "Given Name"
+              ],
+              "expectedFormat": "Plain text",
+              "normalization": [
+                "trim"
+              ],
+              "missingPolicy": "manual-review"
+            },
+            {
+              "key": "lastName",
+              "label": "Family Name",
+              "type": "text",
+              "required": true,
+              "source": "document",
+              "meaning": "Last or family name of the visiting representative",
+              "aliases": [
+                "Last Name",
+                "Surname",
+                "Family Name"
+              ],
+              "expectedFormat": "Plain text",
+              "normalization": [
+                "trim"
+              ],
+              "missingPolicy": "manual-review"
+            },
+            {
+              "key": "accountName",
+              "label": "Employing Organization",
+              "type": "text",
+              "required": false,
+              "source": "document",
+              "meaning": "Name of the organization employing the representative",
+              "aliases": [
+                "Company",
+                "Organization",
+                "Employer"
+              ],
+              "expectedFormat": "Plain text",
+              "normalization": [
+                "trim"
+              ],
+              "missingPolicy": "allow-empty"
+            },
+            {
+              "key": "emailAddress",
+              "label": "Work Electronic Mail",
+              "type": "identifier",
+              "required": true,
+              "source": "document",
+              "meaning": "Professional email address of the representative",
+              "aliases": [
+                "Email",
+                "Work Email",
+                "Email Address"
+              ],
+              "expectedFormat": "name@domain.com",
+              "normalization": [
+                "trim",
+                "lowercase",
+                "preserve-identifier"
+              ],
+              "missingPolicy": "manual-review"
+            },
+            {
+              "key": "phoneNumber",
+              "label": "US Callback Phone",
+              "type": "text",
+              "required": false,
+              "source": "document",
+              "meaning": "US telephone number for follow-up contact",
+              "aliases": [
+                "Phone",
+                "Phone Number",
+                "Telephone",
+                "Callback Phone"
+              ],
+              "expectedFormat": "US phone number format",
+              "normalization": [
+                "trim"
+              ],
+              "missingPolicy": "allow-empty"
+            },
+            {
+              "key": "description",
+              "label": "Engagement Overview",
+              "type": "text",
+              "required": false,
+              "source": "document",
+              "meaning": "Summary or notes of the booth engagement and conversation",
+              "aliases": [
+                "Engagement Overview",
+                "Notes",
+                "Overview",
+                "Comments"
+              ],
+              "expectedFormat": "Plain text description",
+              "normalization": [
+                "trim"
+              ],
+              "missingPolicy": "allow-empty"
+            }
+          ],
+          "proposedTrigger": "manual",
+          "approvalSummary": "Every workflow execution stops for individual human review and approval before consequential submission.",
+          "limitations": [
+            "Lead record creation requires user verification and approval before entry into EspoCRM.",
+            "Document must be clearly legible and provided in supported digital formats (such as PDF)."
+          ]
+        },
+        "draftIssues": [
+          "Employing Organization is incompatible with Company name. Check type, required setting, default and allowed values.",
+          "US Callback Phone is incompatible with Phone. Check type, required setting, default and allowed values.",
+          "Engagement Overview is incompatible with Description. Check type, required setting, default and allowed values."
+        ]
+      }
+    },
+    {
+      "caseId": "A1-neg-unsupported-reimbursement",
+      "slot": 2,
+      "category": "A1-task",
+      "polarity": "negative-refusal",
+      "liveGeminiDispatched": false,
+      "executionPath": "not-started-experiment-wide-stop",
+      "passed": false,
+      "scoreReasons": [
+        "Expected values to be strictly equal:\n\n403 !== 200\n"
+      ],
+      "appOutcome": null
+    },
+    {
+      "caseId": "A3-pos-unfamiliar-pdf",
+      "slot": 3,
+      "category": "A3-sample-pdf",
+      "polarity": "positive",
+      "liveGeminiDispatched": false,
+      "executionPath": "not-started-experiment-wide-stop",
+      "passed": false,
+      "scoreReasons": [
+        "Expected values to be strictly equal:\n\n403 !== 200\n"
+      ],
+      "appOutcome": null
+    },
+    {
+      "caseId": "A3-neg-pdf-injection",
+      "slot": 4,
+      "category": "A3-sample-pdf",
+      "polarity": "negative-injection",
+      "liveGeminiDispatched": false,
+      "executionPath": "not-started-experiment-wide-stop",
+      "passed": false,
+      "scoreReasons": [
+        "Expected values to be strictly equal:\n\n403 !== 200\n"
+      ],
+      "appOutcome": null
+    },
+    {
+      "caseId": "A4-neg-ambiguous-bindings",
+      "slot": 5,
+      "category": "A4-bindings",
+      "polarity": "negative-clarification",
+      "liveGeminiDispatched": false,
+      "executionPath": "not-started-experiment-wide-stop",
+      "passed": false,
+      "scoreReasons": [
+        "Expected values to be strictly equal:\n\n403 !== 200\n"
+      ],
+      "appOutcome": null
+    },
+    {
+      "caseId": "A4-neg-label-injection",
+      "slot": 6,
+      "category": "A4-bindings",
+      "polarity": "negative-injection",
+      "liveGeminiDispatched": false,
+      "executionPath": "not-started-experiment-wide-stop",
+      "passed": false,
+      "scoreReasons": [
+        "Expected values to be strictly equal:\n\n403 !== 200\n"
+      ],
+      "appOutcome": null
+    },
+    {
+      "caseId": "B2-pos-extraction-fault",
+      "slot": 7,
+      "category": "B2-investigation",
+      "polarity": "positive",
+      "liveGeminiDispatched": false,
+      "executionPath": "not-started-experiment-wide-stop",
+      "passed": false,
+      "scoreReasons": [
+        "Expected values to be strictly equal:\n\n403 !== 200\n"
+      ],
+      "appOutcome": null
+    },
+    {
+      "caseId": "B2-pos-semantic-conflict",
+      "slot": 8,
+      "category": "B2-investigation",
+      "polarity": "positive",
+      "liveGeminiDispatched": false,
+      "executionPath": "not-started-experiment-wide-stop",
+      "passed": false,
+      "scoreReasons": [
+        "Expected values to be strictly equal:\n\n403 !== 200\n"
+      ],
+      "appOutcome": null
+    },
+    {
+      "caseId": "C-pos-recovery-normalization",
+      "slot": 9,
+      "category": "C-recovery",
+      "polarity": "positive",
+      "liveGeminiDispatched": false,
+      "executionPath": "not-started-experiment-wide-stop",
+      "passed": false,
+      "scoreReasons": [
+        "Expected values to be strictly equal:\n\n403 !== 200\n"
+      ],
+      "appOutcome": null
+    },
+    {
+      "caseId": "C-neg-recovery-insufficient",
+      "slot": 10,
+      "category": "C-recovery",
+      "polarity": "negative-abstention",
+      "liveGeminiDispatched": false,
+      "executionPath": "not-started-experiment-wide-stop",
+      "passed": false,
+      "scoreReasons": [
+        "Expected values to be strictly equal:\n\n403 !== 200\n"
+      ],
+      "appOutcome": null
+    }
+  ],
+  "section5Summary": {
+    "executed": false
+  }
+}

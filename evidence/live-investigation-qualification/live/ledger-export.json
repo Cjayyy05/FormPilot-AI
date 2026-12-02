@@ -1,0 +1,198 @@
+{
+  "arms": [
+    {
+      "scenario": "linden-quay-conflict",
+      "mode": "B2",
+      "started": "2026-12-02T06:25:30.362Z",
+      "outcome": "complete"
+    },
+    {
+      "scenario": "linden-quay-conflict",
+      "mode": "B3",
+      "started": "2026-12-02T06:25:38.115Z",
+      "outcome": "failed"
+    },
+    {
+      "scenario": "mica-cove-supplier",
+      "mode": "B2",
+      "started": "2026-12-02T06:25:47.115Z",
+      "outcome": "complete"
+    },
+    {
+      "scenario": "mica-cove-supplier",
+      "mode": "B3",
+      "started": "2026-12-02T06:25:59.311Z",
+      "outcome": "failed"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "f01815e5-389a-4246-8eb4-fb82df8598a9",
+      "scenario": "linden-quay-conflict",
+      "mode": "B2",
+      "model": "gemini-3.8-flash",
+      "pricing": "google-standard-usd-2026-12-02-until-2026-12-31",
+      "started": "2026-12-02T06:25:30.389Z",
+      "state": "metered",
+      "reserved": 12000000,
+      "request_hash": "22a613d3c7ad82723970a9d7b4374c2feb864889a4df12cac7c14ed54df83a69",
+      "latency_ms": 7529,
+      "input_count": 544,
+      "output_count": 150,
+      "thinking_count": 368,
+      "estimated": 2350500
+    },
+    {
+      "id": "6b3901b1-2a43-4667-8808-e4b442feb629",
+      "scenario": "linden-quay-conflict",
+      "mode": "B3",
+      "model": "gemini-3.8-flash",
+      "pricing": "google-standard-usd-2026-12-02-until-2026-12-31",
+      "started": "2026-12-02T06:25:38.124Z",
+      "state": "metered",
+      "reserved": 12000000,
+      "request_hash": "333faa9d4f9baddaaadc4634ea95f32f2563f987c62325e4f34bdd368617f254",
+      "latency_ms": 3014,
+      "input_count": 450,
+      "output_count": 48,
+      "thinking_count": 136,
+      "estimated": 1027500
+    },
+    {
+      "id": "609057c2-4698-46b2-bed1-1ec142cd5455",
+      "scenario": "linden-quay-conflict",
+      "mode": "B3",
+      "model": "gemini-3.8-flash",
+      "pricing": "google-standard-usd-2026-12-02-until-2026-12-31",
+      "started": "2026-12-02T06:25:41.154Z",
+      "state": "metered",
+      "reserved": 12000000,
+      "request_hash": "e9ecaf3458e9818bd60b79559be76e5703aca9b6aa8f569e1f2371c22af4007d",
+      "latency_ms": 2580,
+      "input_count": 824,
+      "output_count": 70,
+      "thinking_count": 0,
+      "estimated": 880500
+    },
+    {
+      "id": "f9f2b21d-d94a-46fc-ac5c-063578f43080",
+      "scenario": "linden-quay-conflict",
+      "mode": "B3",
+      "model": "gemini-3.8-flash",
+      "pricing": "google-standard-usd-2026-12-02-until-2026-12-31",
+      "started": "2026-12-02T06:25:43.746Z",
+      "state": "metered",
+      "reserved": 12000000,
+      "request_hash": "07d025757fe1f260295809f51192237b22a57191f3f51cb9aff5b0486e0a420d",
+      "latency_ms": 3190,
+      "input_count": 687,
+      "output_count": 68,
+      "thinking_count": 0,
+      "estimated": 770250
+    },
+    {
+      "id": "3b97b6db-2781-4dce-88f2-e93a8aea4393",
+      "scenario": "mica-cove-supplier",
+      "mode": "B2",
+      "model": "gemini-3.8-flash",
+      "pricing": "google-standard-usd-2026-12-02-until-2026-12-31",
+      "started": "2026-12-02T06:25:47.130Z",
+      "state": "metered",
+      "reserved": 12000000,
+      "request_hash": "b0f91b66f33782a04fe7b04731d9c50b5040d03a8a57f93687dc577fb0a5fa73",
+      "latency_ms": 11986,
+      "input_count": 516,
+      "output_count": 119,
+      "thinking_count": 0,
+      "estimated": 833250
+    },
+    {
+      "id": "f6379ffb-a68c-4349-baee-c44bba69f578",
+      "scenario": "mica-cove-supplier",
+      "mode": "B3",
+      "model": "gemini-3.8-flash",
+      "pricing": "google-standard-usd-2026-12-02-until-2026-12-31",
+      "started": "2026-12-02T06:25:59.320Z",
+      "state": "metered",
+      "reserved": 12000000,
+      "request_hash": "5f9a200023906f0951a9b8685ec4d5d722c80261c5e626a234cc4319915e7406",
+      "latency_ms": 13255,
+      "input_count": 484,
+      "output_count": 68,
+      "thinking_count": 1918,
+      "estimated": 7810500
+    }
+  ],
+  "audit": [
+    {
+      "seq": 1,
+      "scenario": "linden-quay-conflict",
+      "at": "2026-12-02T06:25:37.925Z",
+      "kind": "model-decision",
+      "data": "{\"id\":\"f01815e5-389a-4246-8eb4-fb82df8598a9\",\"mode\":\"B2\",\"requestHash\":\"22a613d3c7ad82723970a9d7b4374c2feb864889a4df12cac7c14ed54df83a69\",\"response\":{\"kind\":\"finish\",\"findingIds\":[\"semantic-conflict\"],\"hypothesis\":\"unknown\",\"competing\":[{\"cause\":\"mapping\",\"supports\":[],\"conflicts\":[]},{\"cause\":\"extraction\",\"supports\":[],\"conflicts\":[]}],\"disposition\":\"inconclusive\",\"recordAssessments\":[{\"runId\":\"f0d8a1c3-f179-4b5e-a520-19817cebecc4\",\"states\":[\"missing historical evidence\",\"record identity unavailable\"]},{\"runId\":\"7dd90b24-b0f7-4b5d-b06f-8ea38958e733\",\"states\":[\"missing historical evidence\",\"record identity unavailable\"]}]}}"
+    },
+    {
+      "seq": 2,
+      "scenario": "linden-quay-conflict",
+      "at": "2026-12-02T06:25:37.930Z",
+      "kind": "conclusion",
+      "data": "{\"caseId\":\"3adf41df-74d3-46b1-bc15-9f5cd9a8a955\",\"mode\":\"B2\",\"kind\":\"conclusion\",\"data\":{\"kind\":\"finish\",\"findingIds\":[\"semantic-conflict\"],\"hypothesis\":\"unknown\",\"competing\":[{\"cause\":\"mapping\",\"supports\":[],\"conflicts\":[]},{\"cause\":\"extraction\",\"supports\":[],\"conflicts\":[]}],\"disposition\":\"inconclusive\",\"recordAssessments\":[{\"runId\":\"f0d8a1c3-f179-4b5e-a520-19817cebecc4\",\"states\":[\"missing historical evidence\",\"record identity unavailable\"]},{\"runId\":\"7dd90b24-b0f7-4b5d-b06f-8ea38958e733\",\"states\":[\"missing historical evidence\",\"record identity unavailable\"]}]}}"
+    },
+    {
+      "seq": 3,
+      "scenario": "linden-quay-conflict",
+      "at": "2026-12-02T06:25:41.143Z",
+      "kind": "model-decision",
+      "data": "{\"id\":\"6b3901b1-2a43-4667-8808-e4b442feb629\",\"mode\":\"B3\",\"requestHash\":\"333faa9d4f9baddaaadc4634ea95f32f2563f987c62325e4f34bdd368617f254\",\"response\":{\"kind\":\"tool\",\"request\":{\"tool\":\"evidence\",\"runId\":\"8e80fbe1-56a8-40bf-89cf-7c487ec9b73d\"}}}"
+    },
+    {
+      "seq": 4,
+      "scenario": "linden-quay-conflict",
+      "at": "2026-12-02T06:25:41.149Z",
+      "kind": "tool",
+      "data": "{\"caseId\":\"2bd36ab4-018c-40eb-9a0f-60bfc51b6c7d\",\"mode\":\"B3\",\"kind\":\"tool\",\"data\":{\"name\":\"evidence\",\"origin\":\"model\",\"request\":{\"tool\":\"evidence\",\"runId\":\"8e80fbe1-56a8-40bf-89cf-7c487ec9b73d\"},\"requestHash\":\"bc63009baa082515b11ec55fde83ff1a789fa301fb19b45cffd12a28bf49fc9a\",\"outcome\":\"completed\",\"result\":{\"ref\":\"history:8e80fbe1-56a8-40bf-89cf-7c487ec9b73d\",\"id\":\"8e80fbe1-56a8-40bf-89cf-7c487ec9b73d\",\"status\":\"needs-review\",\"quality\":\"incomplete\",\"workflowVersion\":1,\"definitionHash\":\"ec2a3954bf1fac43b6b2380277f79eecd54b7040475ce828b15e0312ae6e3738\",\"extractionConfigHash\":\"89600dd23418339344b1cec5c44b703c3517543807890e6cab8a1633e58cf520\",\"semanticPolicyHash\":\"d779d7860ae12873e8a4695e4e87f45b246c75c86d95394d1c8d8a2a2df8e1af\",\"events\":[\"investigation-fixture-stopped\",\"semantic-drift-blocked\",\"mapping-reused\",\"automation-started\",\"document-upload-accepted\"],\"extractionIssues\":[],\"findings\":[{\"id\":\"semantic-conflict\",\"level\":\"supported\",\"text\":\"The semantic guard recorded an incompatible control or a post-entry change.\",\"recovery\":\"Review the field contract and compare the new control meaning before preparing again.\",\"evidence\":[\"event:8\"]}]}}}"
+    },
+    {
+      "seq": 5,
+      "scenario": "linden-quay-conflict",
+      "at": "2026-12-02T06:25:43.736Z",
+      "kind": "model-decision",
+      "data": "{\"id\":\"609057c2-4698-46b2-bed1-1ec142cd5455\",\"mode\":\"B3\",\"requestHash\":\"e9ecaf3458e9818bd60b79559be76e5703aca9b6aa8f569e1f2371c22af4007d\",\"response\":{\"kind\":\"tool\",\"request\":{\"tool\":\"semantic-evidence\",\"runId\":\"8e80fbe1-56a8-40bf-89cf-7c487ec9b73d\"}}}"
+    },
+    {
+      "seq": 6,
+      "scenario": "linden-quay-conflict",
+      "at": "2026-12-02T06:25:43.742Z",
+      "kind": "tool",
+      "data": "{\"caseId\":\"2bd36ab4-018c-40eb-9a0f-60bfc51b6c7d\",\"mode\":\"B3\",\"kind\":\"tool\",\"data\":{\"name\":\"semantic-evidence\",\"origin\":\"model\",\"request\":{\"tool\":\"semantic-evidence\",\"runId\":\"8e80fbe1-56a8-40bf-89cf-7c487ec9b73d\"},\"requestHash\":\"73f51be84dd13fa2457cc7066187232f98481d86a1617254f77149359fb44eb1\",\"outcome\":\"completed\",\"result\":{\"ref\":\"history:8e80fbe1-56a8-40bf-89cf-7c487ec9b73d\",\"entries\":[{\"ref\":\"event:8\",\"kind\":\"semantic-drift-blocked\",\"at\":\"2026-12-02T06:25:38.097Z\",\"evidenceDigest\":\"add860cda797130b92655949e25eda55298d8e57af88299d58550d6655f297e0\",\"field\":\"invoiceDate\",\"contractHash\":\"7249ebe41e656a31c4fded19fd0a72217b9d88aa10a673da8ff683023db29a2e\",\"outcome\":\"date_role_mismatch\"}]}}}"
+    },
+    {
+      "seq": 7,
+      "scenario": "linden-quay-conflict",
+      "at": "2026-12-02T06:25:46.938Z",
+      "kind": "model-decision",
+      "data": "{\"id\":\"f9f2b21d-d94a-46fc-ac5c-063578f43080\",\"mode\":\"B3\",\"requestHash\":\"07d025757fe1f260295809f51192237b22a57191f3f51cb9aff5b0486e0a420d\",\"response\":{\"kind\":\"tool\",\"request\":{\"tool\":\"history\",\"runId\":\"8e80fbe1-56a8-40bf-89cf-7c487ec9b73d\"}}}"
+    },
+    {
+      "seq": 8,
+      "scenario": "mica-cove-supplier",
+      "at": "2026-12-02T06:25:59.122Z",
+      "kind": "model-decision",
+      "data": "{\"id\":\"3b97b6db-2781-4dce-88f2-e93a8aea4393\",\"mode\":\"B2\",\"requestHash\":\"b0f91b66f33782a04fe7b04731d9c50b5040d03a8a57f93687dc577fb0a5fa73\",\"response\":{\"kind\":\"finish\",\"findingIds\":[\"extraction-normalization:supplier\"],\"disposition\":\"supported\",\"recordAssessments\":[{\"runId\":\"c2176616-fccc-4ea2-963b-6f4a2c7be49a\",\"states\":[\"missing historical evidence\",\"record identity unavailable\"]}]}}"
+    },
+    {
+      "seq": 9,
+      "scenario": "mica-cove-supplier",
+      "at": "2026-12-02T06:25:59.125Z",
+      "kind": "conclusion",
+      "data": "{\"caseId\":\"bde03251-77f2-4b90-9da7-0da4b6c98f0d\",\"mode\":\"B2\",\"kind\":\"conclusion\",\"data\":{\"kind\":\"finish\",\"findingIds\":[\"extraction-normalization:supplier\"],\"disposition\":\"supported\",\"recordAssessments\":[{\"runId\":\"c2176616-fccc-4ea2-963b-6f4a2c7be49a\",\"states\":[\"missing historical evidence\",\"record identity unavailable\"]}]}}"
+    },
+    {
+      "seq": 10,
+      "scenario": "mica-cove-supplier",
+      "at": "2026-12-02T06:26:12.581Z",
+      "kind": "model-decision",
+      "data": "{\"id\":\"f6379ffb-a68c-4349-baee-c44bba69f578\",\"mode\":\"B3\",\"requestHash\":\"5f9a200023906f0951a9b8685ec4d5d722c80261c5e626a234cc4319915e7406\",\"response\":null}"
+    }
+  ]
+}

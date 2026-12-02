@@ -1,0 +1,24 @@
+✖ headed browser and mock adviser prove approval, duplicate, interrupted and wrong-record boundaries (166.0877ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7767.149
+
+✖ failing tests:
+
+test at app\tests\core.test.ts:49:1
+✖ headed browser and mock adviser prove approval, duplicate, interrupted and wrong-record boundaries (166.0877ms)
+  [TypeError [Error]: fetch failed] {
+    [cause]: Error: connect EACCES 127.0.0.1:62357
+        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16) {
+      errno: -4092,
+      code: 'EACCES',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 62357
+    }
+  }

@@ -1,0 +1,14 @@
+✔ Stage 5M: external deny-by-default egress broker blocks private/loopback/metadata/non-HTTPS/DNS-rebinding destinations and allows controlled HTTPS fixture (78.404ms)
+✔ Stage 5M: generic BYOA registration, manual auth, no-code recording, native controls, semantic drift, fault barriers, and reserve-and-reconcile (23296.8694ms)
+✔ Stage 5M-F address normalization and injected resolver fail closed (13.3625ms)
+✔ Stage 5M-F redirect policy authorizes only declared same-origin read destinations (1.72ms)
+✔ Stage 5M-F held payload rejects duplicate keys, extra empty fields and wrong media type (8.9153ms)
+✔ Stage 5M-F qualification evidence is required and invalidated by profile changes and revocation (9.073ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 25290.0485

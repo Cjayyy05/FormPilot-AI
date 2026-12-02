@@ -1,0 +1,22 @@
+✔ custom replay runs extraction and semantic corrections through the normal case API with a separate oracle (648.3319ms)
+✔ qualified Snipe-IT and EspoCRM reader contracts inspect distinct record IDs without reconciliation (90.0394ms)
+✔ the canvas reader preserves exact line-level observations through the investigation API (215.9024ms)
+✔ Investigation B1/B2/B3 compare the same synthetic cohort, preserve uncertainty and replay an exact revision (192.6645ms)
+✔ Investigation rejects invalid and cross-scope tool arguments, enforces model caps and rejects invented findings (75.3952ms)
+✔ Investigation records uncertain reserved usage after cancellation and never retries an interrupted adviser (61.2678ms)
+✔ Investigation additive schema opens a verified historical SQLite backup without changing historic evidence (122.662ms)
+✔ live investigation proof ledger persists and enforces the arm allocation and global uncertainty stop (9.4881ms)
+✔ live investigation provider wire test holds tool dispatch inside the reviewed scope using an offline HTTP stub (356.7849ms)
+✔ Gemini SDK sends a compatible bounded decision schema for both modes (82.1821ms)
+✔ independent SDK-stubbed arms reject fabricated links and unsupported revisions with metered, immutable outcomes (1480.4973ms)
+✔ B2 may finish without a change and B3 case exhaustion keeps other qualified arms available (382.7273ms)
+✔ B3 SDK turns use returned scoped evidence and accepted exact recovery passes independent disposable replay (240.9841ms)
+✔ qualification ledger separates per-mode exhaustion and uncertain experiment-wide usage (3.4172ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4318.1578

@@ -1,0 +1,50 @@
+{
+  "confirmedPublicationDateMalaysia": "2026-12-02",
+  "model": "gemini-3.8-flash",
+  "stableListed": true,
+  "supportsStructuredOutputs": true,
+  "inference": "Standard",
+  "thinking": "LOW",
+  "usdPerMillionInput": 0.75,
+  "usdPerMillionOutputIncludingThinking": 3.75,
+  "appliesThrough": "2026-12-31",
+  "perAttemptEstimateUsd": 0.012,
+  "reservationCeilingUsd": 0.144,
+  "proposedMaximumEstimatedUsd": 0.15,
+  "localCredentialPresent": true,
+  "localPaidTierMarkerPresent": false,
+  "signedInProjectAndQuotaRechecked": true,
+  "automatedReview": "Rejected interacting with Chrome while an unrelated ChatGPT conversation was active.",
+  "isolatedBrowser": "Initially redirected to Google sign-in. Signed-in AI Studio target confirmed after owner assistance.",
+  "generativeRequests": 0,
+  "geminiEndpointRequests": 0,
+  "sources": [
+    "https://aistudio.google.com/docs/models/gemini-3.8-flash",
+    "https://aistudio.google.com/docs/structured-output#json-schema-support",
+    "https://aistudio.google.com/docs/pricing#gemini-3.8-flash"
+  ],
+  "paidTier": "Tier 1",
+  "project": "Default Gemini Project",
+  "maskedCredentialComparison": {
+    "distinctEntries": 3,
+    "matchedPaidProject": true,
+    "localMethod": "Unique match against the provider-masked suffixes with an ephemeral salted comparison. No key material saved."
+  },
+  "activeModelLimits": {
+    "rpm": 1000,
+    "tpm": 2000000,
+    "rpd": 10000
+  },
+  "last28DayModelPeaks": {
+    "rpm": 10,
+    "tpm": 7930,
+    "rpd": 137
+  },
+  "projectTotalsAllKeysAndModelsLast28Days": {
+    "inputTokens": 179013,
+    "outputTokens": 35299,
+    "requests": 282,
+    "includesCurrentQuotaDay": true
+  },
+  "maximumDisplayedUsageDelayMinutes": 15
+}

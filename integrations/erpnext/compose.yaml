@@ -1,0 +1,143 @@
+name: formpilot-erpnext
+
+# Isolated local ERPNext v15.49.0 lab for FormPilot Stage 5M offline BYOA qualification.
+# - All application/database/redis containers run on internal Docker network `lab` (zero outbound internet).
+# - Only Caddy binds host loopback `127.0.0.1:8190`.
+# - Background mail/scheduler/webhook workers are intentionally omitted so zero outbound side effects occur.
+
+services:
+  db:
+    image: mariadb:10.6@sha256:75079c0fb96894284d00d035bc4bef94234814f6f6c28b79877bc69d3285d760
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --skip-character-set-client-handshake
+      - --skip-innodb-read-only-compressed
+    environment:
+      MYSQL_ROOT_PASSWORD: ${ERPNEXT_DB_ROOT_PASS}
+    volumes:
+      - db_data:/var/lib/mysql
+    networks:
+      - lab
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  redis-cache:
+    image: redis:6.2-alpine@sha256:3f9c6e23ed6bea3b41d0ef709fc164c1a0b7c00d5a21a60e0e9c33ada5496881
+    networks:
+      - lab
+
+  redis-queue:
+    image: redis:6.2-alpine@sha256:3f9c6e23ed6bea3b41d0ef709fc164c1a0b7c00d5a21a60e0e9c33ada5496881
+    networks:
+      - lab
+
+  configurator:
+    image: frappe/erpnext:v15.49.0@sha256:445d8f6612c94fea17f417cfa89fbc11e27954faa6ab17167470571438c40e14
+    entrypoint: ["bash", "-c"]
+    command:
+      - |
+        ls -1 apps > sites/apps.txt
+        bench set-config -g db_host db
+        bench set-config -gp db_port 3306
+        bench set-config -g redis_cache "redis://redis-cache:6379"
+        bench set-config -g redis_queue "redis://redis-queue:6379"
+        bench set-config -g redis_socketio "redis://redis-queue:6379"
+        bench set-config -gp socketio_port 9000
+        bench set-config -gp pause_scheduler 1
+    volumes:
+      - sites_data:/home/frappe/frappe-bench/sites
+      - logs_data:/home/frappe/frappe-bench/logs
+    depends_on:
+      db:
+        condition: service_healthy
+      redis-cache:
+        condition: service_started
+      redis-queue:
+        condition: service_started
+    networks:
+      - lab
+
+  create-site:
+    image: frappe/erpnext:v15.49.0@sha256:445d8f6612c94fea17f417cfa89fbc11e27954faa6ab17167470571438c40e14
+    entrypoint: ["bash", "-c"]
+    command:
+      - |
+        if [ ! -f sites/frontend/site_config.json ]; then
+          bench new-site frontend \
+            --mariadb-user-host-login-scope='%' \
+            --admin-password="$${ERPNEXT_ADMIN_PASS}" \
+            --db-root-username=root \
+            --db-root-password="$${ERPNEXT_DB_ROOT_PASS}" \
+            --install-app erpnext \
+            --set-default
+        fi
+        bench --site frontend set-config disable_website_cache 1
+        bench --site frontend set-config mute_emails 1
+    environment:
+      ERPNEXT_ADMIN_PASS: ${ERPNEXT_ADMIN_PASS}
+      ERPNEXT_DB_ROOT_PASS: ${ERPNEXT_DB_ROOT_PASS}
+    volumes:
+      - sites_data:/home/frappe/frappe-bench/sites
+      - logs_data:/home/frappe/frappe-bench/logs
+    depends_on:
+      configurator:
+        condition: service_completed_successfully
+    networks:
+      - lab
+
+  backend:
+    image: frappe/erpnext:v15.49.0@sha256:445d8f6612c94fea17f417cfa89fbc11e27954faa6ab17167470571438c40e14
+    volumes:
+      - sites_data:/home/frappe/frappe-bench/sites
+      - logs_data:/home/frappe/frappe-bench/logs
+    depends_on:
+      create-site:
+        condition: service_completed_successfully
+    networks:
+      - lab
+
+  frontend:
+    image: frappe/erpnext:v15.49.0@sha256:445d8f6612c94fea17f417cfa89fbc11e27954faa6ab17167470571438c40e14
+    command: ["nginx-entrypoint.sh"]
+    environment:
+      BACKEND: backend:8000
+      FRAPPE_SITE_NAME_HEADER: frontend
+      SOCKETIO: backend:9000
+      UPSTREAM_REAL_IP_ADDRESS: 127.0.0.1
+      UPSTREAM_REAL_IP_HEADER: X-Forwarded-For
+      UPSTREAM_REAL_IP_RECURSIVE: "off"
+      PROXY_READ_TIMEOUT: "120"
+      CLIENT_MAX_BODY_SIZE: "10m"
+    volumes:
+      - sites_data:/home/frappe/frappe-bench/sites
+      - logs_data:/home/frappe/frappe-bench/logs
+    depends_on:
+      - backend
+    networks:
+      - lab
+
+  loopback:
+    image: caddy:2.11.9@sha256:4e2425f6009577e7c651010f16679c28f7d12df3e7b1914f941a7a3370746b3c
+    command: ["caddy", "reverse-proxy", "--from", ":8080", "--to", "frontend:8080"]
+    ports:
+      - "127.0.0.1:8190:8080"
+    depends_on:
+      - frontend
+    networks:
+      - lab
+      - host_access
+
+networks:
+  lab:
+    internal: true
+  host_access:
+    driver: bridge
+
+volumes:
+  db_data:
+  sites_data:
+  logs_data:

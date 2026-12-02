@@ -1,0 +1,57 @@
+activity_log [('subject', 'Subject'), ('content', 'Message'), ('communication_date', 'Date'), ('operation', 'Operation'), ('status', 'Status'), ('reference_doctype', 'Reference Document Type'), ('reference_name', 'Reference Name'), ('reference_owner', 'Reference Owner'), ('timeline_doctype', 'Timeline DocType'), ('timeline_name', 'Timeline Name'), ('link_doctype', 'Link DocType'), ('link_name', 'Link Name'), ('user', 'User'), ('full_name', 'Full Name'), ('ip_address', 'IP Address')]
+access_log [('export_from', 'Export From'), ('user', 'User '), ('timestamp', 'Timestamp'), ('reference_document', 'Reference Document'), ('file_type', 'File Type'), ('report_name', 'Report Name'), ('page', 'HTML Page'), ('method', 'Method'), ('show_report', 'Show Report'), ('show_document', 'Show Document'), ('filters', 'Filters'), ('columns', 'Columns / Fields')]
+transaction_log [('row_index', 'Row Index'), ('reference_doctype', 'Reference Document Type'), ('document_name', 'Document Name'), ('timestamp', 'Timestamp'), ('checksum_version', 'Checksum Version'), ('previous_hash', 'Previous Hash'), ('transaction_hash', 'Transaction Hash'), ('chaining_hash', 'Chaining Hash'), ('data', 'Data'), ('amended_from', 'Amended From')]
+view_log [('viewed_by', 'Viewed By'), ('reference_doctype', 'Reference Document Type'), ('reference_name', 'Reference name')]
+version [('ref_doctype', 'DocType'), ('docname', 'Document Name'), ('data', 'Data'), ('table_html', 'Table HTML')]
+audit_trail [('doctype_name', 'DocType'), ('document', 'Document'), ('version_table', 'version_table'), ('rows_added', None), ('rows_removed', None)]
+desk/treeview.py
+64: def add_node():
+65: 	args = make_tree_args(**frappe.form_dict)
+66: 	doc = frappe.get_doc(args)
+67:
+68: 	doc.save()
+69:
+70:
+71: def make_tree_args(**kwarg):
+72: 	kwarg.pop("cmd", None)
+73:
+74: 	doctype = kwarg["doctype"]
+75: 	parent_field = "parent_" + frappe.scrub(doctype)
+71: def make_tree_args(**kwarg):
+72: 	kwarg.pop("cmd", None)
+73:
+74: 	doctype = kwarg["doctype"]
+75: 	parent_field = "parent_" + frappe.scrub(doctype)
+76:
+77: 	if kwarg["is_root"] == "false":
+78: 		kwarg["is_root"] = False
+79: 	if kwarg["is_root"] == "true":
+80: 		kwarg["is_root"] = True
+81:
+82: 	kwarg.update({parent_field: kwarg.get("parent") or kwarg.get(parent_field)})
+app.py
+404: def sync_database(rollback: bool) -> bool:
+405: 	# if HTTP method would change server state, commit if necessary
+406: 	if frappe.db and (frappe.local.flags.commit or frappe.local.request.method in UNSAFE_HTTP_METHODS):
+407: 		frappe.db.commit()
+408: 		rollback = False
+409: 	elif frappe.db:
+410: 		frappe.db.rollback()
+411: 		rollback = False
+412:
+413: 	# update session
+414: 	if session := getattr(frappe.local, "session_obj", None):
+415: 		if session.update():
+model/document.py
+1268: 	def save_version(self):
+1269: 		"""Save version info"""
+1270:
+1271: 		# don't track version under following conditions
+1272: 		if (
+1273: 			not getattr(self.meta, "track_changes", False)
+1274: 			or self.doctype == "Version"
+1275: 			or self.flags.ignore_version
+1276: 			or frappe.flags.in_install
+1277: 			or (not self._doc_before_save and frappe.flags.in_patch)
+1278: 		):
+1279: 			return

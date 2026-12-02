@@ -1,0 +1,67 @@
+{
+  "arms": [
+    {
+      "scenario": "bramble-lock-currency-conflict",
+      "mode": "B3",
+      "started": "2026-12-02T07:35:15.933Z",
+      "outcome": "failed"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "0b917439-01c3-424e-9f3f-097eb066a97d",
+      "scenario": "bramble-lock-currency-conflict",
+      "mode": "B3",
+      "model": "gemini-3.8-flash",
+      "pricing": "google-standard-usd-2026-12-02-until-2026-12-31",
+      "started": "2026-12-02T07:35:15.957Z",
+      "state": "metered",
+      "reserved": 12000000,
+      "request_hash": "6da9fca706d556c618f4170148cd8307f6ab30011a7703219d2396996be3c2bf",
+      "latency_ms": 6296,
+      "input_count": 2389,
+      "output_count": 45,
+      "thinking_count": 0,
+      "estimated": 1960500
+    },
+    {
+      "id": "4cc0e7b2-e462-4755-8d55-2861c0be08b0",
+      "scenario": "bramble-lock-currency-conflict",
+      "mode": "B3",
+      "model": "gemini-3.8-flash",
+      "pricing": "google-standard-usd-2026-12-02-until-2026-12-31",
+      "started": "2026-12-02T07:35:22.276Z",
+      "state": "uncertain",
+      "reserved": 12000000,
+      "request_hash": "f13ae82b22749370a9a84406bb507a671835bb5cf7b3d1bd23b7972e983694cd",
+      "latency_ms": 18335,
+      "input_count": null,
+      "output_count": null,
+      "thinking_count": null,
+      "estimated": null
+    }
+  ],
+  "audit": [
+    {
+      "seq": 1,
+      "scenario": "bramble-lock-currency-conflict",
+      "at": "2026-12-02T07:35:22.256Z",
+      "kind": "model-decision",
+      "data": "{\"id\":\"0b917439-01c3-424e-9f3f-097eb066a97d\",\"mode\":\"B3\",\"requestHash\":\"6da9fca706d556c618f4170148cd8307f6ab30011a7703219d2396996be3c2bf\",\"response\":{\"kind\":\"tool\",\"request\":{\"tool\":\"evidence\",\"runId\":\"d8cd9b09-16db-431e-8565-3dfe69c718be\"}},\"diagnostics\":{\"protocol\":\"native-function-calling\",\"finishReason\":\"STOP\",\"rawTextLength\":0,\"toolCallNames\":[\"evidence\"]}}"
+    },
+    {
+      "seq": 2,
+      "scenario": "bramble-lock-currency-conflict",
+      "at": "2026-12-02T07:35:22.268Z",
+      "kind": "tool",
+      "data": "{\"caseId\":\"eee173bc-6f34-4c73-95e4-f7d667861a51\",\"mode\":\"B3\",\"kind\":\"tool\",\"data\":{\"name\":\"evidence\",\"origin\":\"model\",\"request\":{\"tool\":\"evidence\",\"runId\":\"d8cd9b09-16db-431e-8565-3dfe69c718be\"},\"requestHash\":\"daa0da0950f90c468661a9ed243e12f9ff095bd4752ab4fb7cfdc83d079c8b83\",\"outcome\":\"completed\",\"result\":{\"ref\":\"history:d8cd9b09-16db-431e-8565-3dfe69c718be\",\"id\":\"d8cd9b09-16db-431e-8565-3dfe69c718be\",\"status\":\"needs-review\",\"quality\":\"incomplete\",\"workflowVersion\":1,\"definitionHash\":\"581eb1731ea066e46725580301e0195f8a6eab14ae9adcd72fbbdc58ff258bdc\",\"extractionConfigHash\":\"89600dd23418339344b1cec5c44b703c3517543807890e6cab8a1633e58cf520\",\"semanticPolicyHash\":\"d779d7860ae12873e8a4695e4e87f45b246c75c86d95394d1c8d8a2a2df8e1af\",\"events\":[\"investigation-fixture-stopped\",\"semantic-drift-blocked\",\"mapping-reused\",\"automation-started\",\"document-upload-accepted\"],\"extractionIssues\":[],\"findings\":[{\"id\":\"semantic-conflict\",\"level\":\"supported\",\"text\":\"The semantic guard recorded an incompatible control or a post-entry change.\",\"recovery\":\"Review the field contract and compare the new control meaning before preparing again.\",\"evidence\":[\"event:8\"]}]}}}"
+    },
+    {
+      "seq": 3,
+      "scenario": "bramble-lock-currency-conflict",
+      "at": "2026-12-02T07:35:40.613Z",
+      "kind": "transport-stop",
+      "data": "{\"id\":\"4cc0e7b2-e462-4755-8d55-2861c0be08b0\",\"mode\":\"B3\",\"category\":\"provider-or-usage-unavailable\"}"
+    }
+  ]
+}

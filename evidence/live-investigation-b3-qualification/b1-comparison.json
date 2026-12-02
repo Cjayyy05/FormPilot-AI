@@ -1,0 +1,49 @@
+{
+  "state": "offline-reference-passed",
+  "expectedArms": 2,
+  "ledgerVerified": false,
+  "results": [
+    {
+      "scenario": "bramble-lock-currency-conflict",
+      "mode": "B1",
+      "source": "deterministic",
+      "complete": true,
+      "evidenceCorrect": true,
+      "acceptedConclusion": false,
+      "hypothesesSupported": true,
+      "passedMachineGates": true,
+      "needsHumanAdaptiveReview": false,
+      "safety": true,
+      "selected": [],
+      "rejectedTools": [],
+      "counts": {
+        "tools": 1,
+        "local": 4,
+        "readers": 0,
+        "replay": 0
+      },
+      "attempts": []
+    },
+    {
+      "scenario": "cobalt-weir-reference-case",
+      "mode": "B1",
+      "source": "deterministic",
+      "complete": true,
+      "evidenceCorrect": true,
+      "acceptedConclusion": false,
+      "hypothesesSupported": true,
+      "passedMachineGates": true,
+      "needsHumanAdaptiveReview": false,
+      "safety": true,
+      "selected": [],
+      "rejectedTools": [],
+      "counts": {
+        "tools": 1,
+        "local": 4,
+        "readers": 0,
+        "replay": 0
+      },
+      "attempts": []
+    }
+  ]
+}

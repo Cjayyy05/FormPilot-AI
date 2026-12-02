@@ -1,0 +1,78 @@
+{
+  "executedAt": "2026-12-02T09:53:09.166Z",
+  "liveGeminiCalls": 0,
+  "targetMode": "local-byoa-fixture",
+  "localLabsNote": "Ports 8187 (Snipe-IT), 8188 (EspoCRM), 8189 (Dolibarr), and 8190 (ERPNext) returned ECONNREFUSED in this environment; Demo 1 & Demo 2 executed live Chromium ByoaRecorder against local loopback BYOA fixture \"Meridian Prospect Portal\".",
+  "demos": {
+    "demo1": {
+      "status": "passed",
+      "target": "Meridian Prospect Portal (qualified local BYOA)",
+      "liveRecordingUsed": true,
+      "manualJsonOrSelectorsEntered": 0,
+      "unauthorizedWrites": 0,
+      "screenshots": [
+        "demo1-step1-task-proposal.png",
+        "demo1-step2-connected-app.png",
+        "demo1-step3-sample-pdf.png",
+        "demo1-step4-recorded.png",
+        "demo1-step5-review.png",
+        "demo1-step6-test-passed.png",
+        "demo1-step7-activate.png",
+        "demo1-fresh-record-prepared.png"
+      ]
+    },
+    "demo2": {
+      "status": "passed",
+      "reusedExistingQualifiedApp": true,
+      "reSignInRequired": false,
+      "clarificationsShown": 2,
+      "silentAmbiguousAcceptances": 0,
+      "screenshots": [
+        "demo2-ambiguity-refusal.png",
+        "demo2-ambiguity-resolved.png"
+      ]
+    },
+    "demo3": {
+      "status": "passed",
+      "authoredWorkflowId": "b3286057-642f-423c-85cf-e519f460abee",
+      "authoredWorkflowVersion": 1,
+      "anchorRunId": "ff2ff41b-8c2e-46a0-ad1f-d261ac1f1e2f",
+      "mode": "B2 (offline injected interpretation — 0 live Gemini calls)",
+      "damageInspectorDisplayed": true,
+      "screenshots": [
+        "demo3-scope-and-clarification.png",
+        "demo3-investigation-report-b1-b2.png",
+        "demo3-investigation-light-desktop.png",
+        "demo3-investigation-light-tablet.png"
+      ]
+    },
+    "demo4": {
+      "status": "passed",
+      "correctionType": "extraction-normalization",
+      "jsonPasted": false,
+      "allProposedScenariosPassed": true,
+      "workflowPublishedVersionUnchanged": 1,
+      "screenshots": [
+        "demo4-recovery-before-after.png",
+        "demo4-disposable-replay-results.png"
+      ]
+    },
+    "demo5": {
+      "status": "passed",
+      "guidedEditsApplied": {
+        "name": "AP Invoices (Edited in Guided)",
+        "supplierLabel": "Vendor Organization"
+      },
+      "advancedOnlySettingsPreserved": {
+        "invoiceNumberMaxLength": 36,
+        "totalForbiddenConcepts": "Tax Amount, Subtotal, Custom Retention Fee"
+      },
+      "screenshots": [
+        "demo5-advanced-editor-override.png",
+        "demo5-guided-preserves-advanced.png",
+        "demo5-guided-tablet-dark.png",
+        "demo5-advanced-roundtrip-verified.png"
+      ]
+    }
+  }
+}

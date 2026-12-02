@@ -1,0 +1,3 @@
+Table	Non_unique	Key_name	Seq_in_index	Column_name	Collation	Cardinality	Sub_part	Packed	Null	Index_type	Comment	Index_comment	Ignored
+llx_societe	0	uk_societe_code_client	1	code_client	A	1	NULL	NULL	YES	BTREE			NO
+llx_societe	0	uk_societe_code_client	2	entity	A	1	NULL	NULL		BTREE			NO

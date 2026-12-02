@@ -1,0 +1,37 @@
+"linux" ["name=seccomp,profile=builtin","name=cgroupns"]
+formpilot-dolibarr_edge bridge local
+formpilot-dolibarr_lab bridge local
+formpilot-erpnext_host_access bridge local
+formpilot-erpnext_lab bridge local
+none null local
+busybox:1.37.0-glibc
+busybox:latest
+caddy:2.11.9
+curlimages/curl:8.22.0
+deployflow/[unrelated deployment]:latest
+docker:29-dind
+dolibarr/dolibarr:20.0.2
+espocrm/espocrm:10.1.4
+frappe/erpnext:<none>
+hello-world:latest
+mariadb:<none>
+mariadb:10.6
+node:12-alpine
+node:22-alpine
+node:22-bookworm-slim
+pgvector/pgvector:0.8.7-pg17
+postgres:16-alpine
+postgres:17
+redis:6.2-alpine
+snipe/snipe-it:<none>
+formpilot-erpnext-loopback-1 caddy:2.11.9 Up 38 minutes
+formpilot-erpnext-frontend-1 frappe/erpnext:v15.49.0 Up 38 minutes
+formpilot-erpnext-backend-1 frappe/erpnext:v15.49.0 Up 38 minutes
+formpilot-erpnext-create-site-1 frappe/erpnext:v15.49.0 Exited (0) 17 hours ago
+formpilot-erpnext-configurator-1 frappe/erpnext:v15.49.0 Exited (0) 17 hours ago
+formpilot-erpnext-redis-queue-1 redis:6.2-alpine Up 38 minutes
+formpilot-erpnext-redis-cache-1 redis:6.2-alpine Up 38 minutes
+formpilot-erpnext-db-1 mariadb:10.6 Up 38 minutes (healthy)
+formpilot-dolibarr-loopback-1 caddy:2.11.9 Up 38 minutes
+formpilot-dolibarr-app-1 dolibarr/dolibarr:20.0.2 Up 38 minutes
+formpilot-dolibarr-db-1 mariadb:13.0.2 Up 38 minutes (healthy)

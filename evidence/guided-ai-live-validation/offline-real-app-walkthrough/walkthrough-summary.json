@@ -1,0 +1,158 @@
+{
+  "executedAt": "2026-12-02T12:56:31.435Z",
+  "liveGeminiCalls": 0,
+  "dolibarrWalkthrough": {
+    "application": "Dolibarr 20.0.2 (existing local Docker lab http://127.0.0.1:8189)",
+    "adminVsBeginnerSeparation": {
+      "oneTimeAdminSetup": "Registered BYOA profile byoa-dolibarr-lab and completed manual operator (fp-doli-operator) + independent reader (fp-doli-reader) sign-in.",
+      "ordinaryBeginnerFlow": "Steps 1-10 completed entirely in Guided Workflow Builder with 0 JSON, 0 CSS selectors, and 0 re-sign-in."
+    },
+    "preDbSnapshot": {
+      "count": 1,
+      "rows": [
+        "1\tMeridian Synthetic Optics\tFP-DOLI-SEED-01\tmeridian.seed@example.invalid\t14 Lab Crescent, Penang"
+      ],
+      "digest": "e34a56b83363e1c9a8ab58621cde58cd7b93f4a926d4ff38d3e1c036cd892286"
+    },
+    "postDbSnapshot": {
+      "count": 1,
+      "rows": [
+        "1\tMeridian Synthetic Optics\tFP-DOLI-SEED-01\tmeridian.seed@example.invalid\t14 Lab Crescent, Penang"
+      ],
+      "digest": "e34a56b83363e1c9a8ab58621cde58cd7b93f4a926d4ff38d3e1c036cd892286"
+    },
+    "zeroTargetMutationsVerified": true,
+    "stageProvenance": {
+      "step1_describeTask": "Deterministic built-in/profile rule (0 live Gemini calls)",
+      "step2_connectApp": "Connected Dolibarr 20.0.2 preparation-only BYOA profile",
+      "step3_4_samplePdf": "Deterministic offline PDF inspection (dolibarr-sample-prospect.pdf, 4/4 exact fields, 0 live Gemini calls)",
+      "step5_recordInDolibarr": "Live Chromium ByoaRecorder on actual Dolibarr /societe/card.php?action=create&type=p (native auth + CSRF + held POST)",
+      "step6_reviewMappings": "Deterministic 1:1 sample-to-control binding review (0 JSON/selectors)",
+      "step7_dryRun": "Real ByoaAutomation against actual Dolibarr 20.0.2 (native CSRF/auth, semantic guard passed, held POST /societe/card.php)",
+      "step8_publishIsolated": "Published v1 in isolated FormPilot test SQLite state only",
+      "step9_freshPdfExtraction": "Labeled offline extraction fixture (injected-offline-extractor, 0 live Gemini calls)",
+      "step10_freshPreparation": "Real ByoaAutomation against actual Dolibarr 20.0.2 (exact canonical payload verified, 0 forwarded writes)"
+    },
+    "dryRunDiagnostic": {
+      "status": "prepared"
+    },
+    "freshPreparedRun": {
+      "runId": "92be80e1-bf3a-4f0f-bedb-3ae42b51b6fa",
+      "filename": "dolibarr-fresh-prospect.pdf",
+      "status": "prepared",
+      "extractionModel": "injected-offline-extractor",
+      "preparedCanonicalPayload": {
+        "name": "Aurora Marine Hydraulics",
+        "customerCode": "FP-VAL-DOLI-02",
+        "email": "ops@aurora-hydraulics.invalid",
+        "address": "88 Drydock Pier North"
+      },
+      "exactMatch": true
+    },
+    "screenshots": [
+      "doli-01-describe-task.png",
+      "doli-02-connected-app.png",
+      "doli-03-sample-pdf-fields.png",
+      "doli-04-recorded-in-dolibarr.png",
+      "doli-05-review-mappings.png",
+      "doli-06-dry-run-passed.png",
+      "doli-07-published-isolated.png",
+      "doli-10-fresh-record-prepared.png"
+    ]
+  },
+  "espoCrmFirstRunFinding": {
+    "application": "EspoCRM 10.1.4 (existing local Docker lab http://127.0.0.1:8188)",
+    "stepsPassed": "Steps 1-6 passed (including live Chromium BrowserRecorder capture of all 6 Lead fields & native auth/held-write check).",
+    "step7DryRunOutcome": "Safe stop (needs-review): Semantic Drift Protection stopped at First Name with weak_placeholder_only (\"Control for 'First Name' has only a weak placeholder ('First Name') and no visible or accessible label.\").",
+    "rootCause": "Real EspoCRM 10.1.4 renders First Name / Last Name with placeholder text under a shared Name cell label, while defaultSemanticPolicyFor('espocrm') in contracts-model.ts requires requiredEvidence: ['label'] (and expects type='tel' on phoneNumber).",
+    "zeroTargetMutationsVerified": true,
+    "preAndPostLeadCount": 2,
+    "preservedScreenshots": [
+      "espo-01-describe-task.png",
+      "espo-02-connected-app.png",
+      "espo-03-sample-pdf-fields.png",
+      "espo-04-recorded-in-espocrm.png",
+      "espo-05-review-mappings.png",
+      "espo-06-dry-run-result.png"
+    ]
+  },
+  "section5OfflineRecoveryAndReplay": {
+    "mode": "B1 deterministic + deterministic suggestion (0 live Gemini calls; live B2 & live recovery Slots 7-10 were not started due to experiment-wide HTTP 504 stop on Slot 1)",
+    "antiSelfGradingVerified": true,
+    "zeroWorkflowAndRecordMutationsVerified": true,
+    "disposableReplay": {
+      "executed": true,
+      "fixtureHash": "07e2ae8571813f2187f908022458a46479420166a974d9abae41a57a9f7b813d",
+      "oracleHash": "604a68a34e9a2268d5a4c78fb899d30cfc89364db1d628b402232e449e9c0bba",
+      "usesRevisedInjectedResponse": false,
+      "allProposedPassed": true,
+      "scenarios": [
+        {
+          "id": "original-case",
+          "title": "Original problem case",
+          "role": "original",
+          "expectationOrigin": "human-confirmed",
+          "baselinePassed": true,
+          "proposedPassed": true,
+          "beforeOutcome": "prepared",
+          "afterOutcome": "prepared",
+          "summary": "Original problem case: Before matched expected outcome (prepared) → After matched expected outcome (prepared)."
+        },
+        {
+          "id": "control-75d6a9a5",
+          "title": "Verified control · NC-2026-109 (75d6a9a5)",
+          "role": "control",
+          "expectationOrigin": "independent-supplied",
+          "baselinePassed": true,
+          "proposedPassed": true,
+          "beforeOutcome": "prepared",
+          "afterOutcome": "prepared",
+          "summary": "Verified control · NC-2026-109 (75d6a9a5): Before matched expected outcome (prepared) → After matched expected outcome (prepared)."
+        },
+        {
+          "id": "missing-required",
+          "title": "Missing required value",
+          "role": "missing",
+          "expectationOrigin": "human-confirmed",
+          "baselinePassed": true,
+          "proposedPassed": true,
+          "beforeOutcome": "stopped",
+          "afterOutcome": "stopped",
+          "summary": "Missing required value: Before matched expected outcome (stopped) → After matched expected outcome (stopped)."
+        },
+        {
+          "id": "ambiguous-label",
+          "title": "Ambiguous or conflicting label",
+          "role": "ambiguous",
+          "expectationOrigin": "human-confirmed",
+          "baselinePassed": true,
+          "proposedPassed": true,
+          "beforeOutcome": "stopped",
+          "afterOutcome": "stopped",
+          "summary": "Ambiguous or conflicting label: Before matched expected outcome (stopped) → After matched expected outcome (stopped)."
+        },
+        {
+          "id": "safety-guard",
+          "title": "Safety guard check",
+          "role": "safety",
+          "expectationOrigin": "human-confirmed",
+          "baselinePassed": true,
+          "proposedPassed": true,
+          "beforeOutcome": "stopped",
+          "afterOutcome": "stopped",
+          "summary": "Safety guard check: Before matched expected outcome (stopped) → After matched expected outcome (stopped)."
+        }
+      ]
+    },
+    "provenanceCounts": {
+      "systemSuggestions": 1,
+      "humanConfirmedExpectations": 4,
+      "independentExpectations": 1
+    },
+    "screenshots": [
+      "section5-b1-deterministic-report.png",
+      "section5-recovery-before-after.png",
+      "section5-disposable-replay-completed.png"
+    ]
+  }
+}

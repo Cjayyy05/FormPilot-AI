@@ -1,0 +1,758 @@
+{
+  "B2": {
+    "protocol": "structured-json",
+    "responseJsonSchema": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "finish"
+          ]
+        },
+        "findingIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "hypothesis": {
+          "type": "string",
+          "enum": [
+            "selector",
+            "field-meaning",
+            "extraction",
+            "mapping",
+            "authentication",
+            "network",
+            "target-validation",
+            "reader",
+            "later-edit",
+            "unknown"
+          ]
+        },
+        "competing": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "cause": {
+                "type": "string",
+                "enum": [
+                  "selector",
+                  "field-meaning",
+                  "extraction",
+                  "mapping",
+                  "authentication",
+                  "network",
+                  "target-validation",
+                  "reader",
+                  "later-edit",
+                  "unknown"
+                ]
+              },
+              "supports": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "conflicts": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "cause",
+              "supports",
+              "conflicts"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "change": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "workflow-binding",
+                "extraction-normalization",
+                "extraction-binding",
+                "semantic-contract"
+              ]
+            },
+            "field": {
+              "type": "string"
+            },
+            "actionIndex": {
+              "type": "integer"
+            },
+            "normalization": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "trim",
+                  "uppercase",
+                  "lowercase",
+                  "iso-date",
+                  "decimal-2",
+                  "strip-currency",
+                  "preserve-identifier"
+                ]
+              }
+            },
+            "meaning": {
+              "type": "string"
+            },
+            "aliases": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "contract": {
+              "type": "object",
+              "properties": {
+                "fieldKey": {
+                  "type": "string"
+                },
+                "businessName": {
+                  "type": "string"
+                },
+                "meaning": {
+                  "type": "string"
+                },
+                "expectedRole": {
+                  "type": "string",
+                  "enum": [
+                    "textbox",
+                    "textarea",
+                    "spinbutton",
+                    "combobox",
+                    "checkbox",
+                    "date"
+                  ]
+                },
+                "expectedControlType": {
+                  "type": "string",
+                  "enum": [
+                    "text",
+                    "textarea",
+                    "number",
+                    "date",
+                    "select",
+                    "checkbox",
+                    "email",
+                    "tel"
+                  ]
+                }
+              },
+              "required": [
+                "fieldKey",
+                "businessName",
+                "meaning",
+                "expectedRole",
+                "expectedControlType"
+              ],
+              "additionalProperties": true
+            }
+          },
+          "required": [
+            "kind",
+            "field"
+          ],
+          "additionalProperties": false
+        },
+        "disposition": {
+          "type": "string",
+          "enum": [
+            "supported",
+            "inconclusive",
+            "observed-only"
+          ]
+        },
+        "recordAssessments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "runId": {
+                "type": "string"
+              },
+              "states": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "runId",
+              "states"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "kind",
+        "findingIds",
+        "disposition"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "B3": {
+    "protocol": "native-function-calling",
+    "functionCallingMode": "ANY",
+    "automaticFunctionCallingDisabled": true,
+    "functionDeclarations": [
+      {
+        "name": "history",
+        "description": "List recent scoped executions (optional pagination cursor before; takes no runId).",
+        "parametersJsonSchema": {
+          "type": "object",
+          "properties": {
+            "before": {
+              "type": "integer",
+              "description": "Optional pagination cursor"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "evidence",
+        "description": "Get status, events, hashes, extraction issues, and findings for a scoped runId.",
+        "parametersJsonSchema": {
+          "type": "object",
+          "properties": {
+            "runId": {
+              "type": "string",
+              "description": "Scoped execution UUID"
+            }
+          },
+          "required": [
+            "runId"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "workflow_diff",
+        "description": "Compare workflow fields, actions, and semantics between two revisions.",
+        "parametersJsonSchema": {
+          "type": "object",
+          "properties": {
+            "from": {
+              "type": "integer",
+              "description": "Earlier revision (>= 1)"
+            },
+            "to": {
+              "type": "integer",
+              "description": "Later revision (>= 1)"
+            }
+          },
+          "required": [
+            "from",
+            "to"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "extraction_diff",
+        "description": "Compare extraction settings and changed field normalizations between two revisions.",
+        "parametersJsonSchema": {
+          "type": "object",
+          "properties": {
+            "from": {
+              "type": "integer",
+              "description": "Earlier revision (>= 1)"
+            },
+            "to": {
+              "type": "integer",
+              "description": "Later revision (>= 1)"
+            }
+          },
+          "required": [
+            "from",
+            "to"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "mapping_history",
+        "description": "Inspect selected vs actually applied locator mappings for a scoped runId.",
+        "parametersJsonSchema": {
+          "type": "object",
+          "properties": {
+            "runId": {
+              "type": "string",
+              "description": "Scoped execution UUID"
+            }
+          },
+          "required": [
+            "runId"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "semantic_evidence",
+        "description": "Inspect semantic guard events, fields, digests, and outcomes for a scoped runId.",
+        "parametersJsonSchema": {
+          "type": "object",
+          "properties": {
+            "runId": {
+              "type": "string",
+              "description": "Scoped execution UUID"
+            }
+          },
+          "required": [
+            "runId"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "dependencies",
+        "description": "Inspect cohort coverage and record comparisons for the reviewed dependency."
+      },
+      {
+        "name": "approved_values",
+        "description": "List available approved canonical fields for a scoped runId.",
+        "parametersJsonSchema": {
+          "type": "object",
+          "properties": {
+            "runId": {
+              "type": "string",
+              "description": "Scoped execution UUID"
+            }
+          },
+          "required": [
+            "runId"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "stored_readback",
+        "description": "Check stored original and subsequent readback availability for a scoped runId.",
+        "parametersJsonSchema": {
+          "type": "object",
+          "properties": {
+            "runId": {
+              "type": "string",
+              "description": "Scoped execution UUID"
+            }
+          },
+          "required": [
+            "runId"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "read_target",
+        "description": "Read-only target lookup for a scoped runId (requires reviewedRead=true).",
+        "parametersJsonSchema": {
+          "type": "object",
+          "properties": {
+            "runId": {
+              "type": "string",
+              "description": "Scoped execution UUID"
+            }
+          },
+          "required": [
+            "runId"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "compare_values",
+        "description": "Compare source, extracted, reviewed, approved, and original stored values for a scoped runId.",
+        "parametersJsonSchema": {
+          "type": "object",
+          "properties": {
+            "runId": {
+              "type": "string",
+              "description": "Scoped execution UUID"
+            }
+          },
+          "required": [
+            "runId"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "report",
+        "description": "Return deterministic findings for the anchor execution."
+      },
+      {
+        "name": "validate_recovery",
+        "description": "Validate a candidate recovery change against the published workflow without applying it.",
+        "parametersJsonSchema": {
+          "type": "object",
+          "properties": {
+            "change": {
+              "type": "object",
+              "description": "Optional bounded recovery change. Supply only fields for the selected kind.",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "workflow-binding",
+                    "extraction-normalization",
+                    "extraction-binding",
+                    "semantic-contract"
+                  ]
+                },
+                "field": {
+                  "type": "string"
+                },
+                "actionIndex": {
+                  "type": "integer"
+                },
+                "normalization": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "trim",
+                      "uppercase",
+                      "lowercase",
+                      "iso-date",
+                      "decimal-2",
+                      "strip-currency",
+                      "preserve-identifier"
+                    ]
+                  }
+                },
+                "meaning": {
+                  "type": "string"
+                },
+                "aliases": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "contract": {
+                  "type": "object",
+                  "description": "Semantic field contract (semantic-contract only)",
+                  "properties": {
+                    "fieldKey": {
+                      "type": "string"
+                    },
+                    "businessName": {
+                      "type": "string"
+                    },
+                    "meaning": {
+                      "type": "string"
+                    },
+                    "expectedRole": {
+                      "type": "string",
+                      "enum": [
+                        "textbox",
+                        "textarea",
+                        "spinbutton",
+                        "combobox",
+                        "checkbox",
+                        "date"
+                      ]
+                    },
+                    "expectedControlType": {
+                      "type": "string",
+                      "enum": [
+                        "text",
+                        "textarea",
+                        "number",
+                        "date",
+                        "select",
+                        "checkbox",
+                        "email",
+                        "tel"
+                      ]
+                    },
+                    "bindingKind": {
+                      "type": "string",
+                      "enum": [
+                        "document",
+                        "fixed",
+                        "manual"
+                      ]
+                    },
+                    "authorizedAliases": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "forbiddenConcepts": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "required": [
+                    "fieldKey",
+                    "businessName",
+                    "meaning",
+                    "expectedRole",
+                    "expectedControlType"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "kind",
+                "field"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "change"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "request_replay",
+        "description": "Request human-reviewed disposable replay."
+      },
+      {
+        "name": "finish_investigation",
+        "description": "Submit final validated conclusion and optional corroborated change. Call alone.",
+        "parametersJsonSchema": {
+          "type": "object",
+          "properties": {
+            "findingIds": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "hypothesis": {
+              "type": "string",
+              "enum": [
+                "selector",
+                "field-meaning",
+                "extraction",
+                "mapping",
+                "authentication",
+                "network",
+                "target-validation",
+                "reader",
+                "later-edit",
+                "unknown"
+              ]
+            },
+            "competing": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "cause": {
+                    "type": "string",
+                    "enum": [
+                      "selector",
+                      "field-meaning",
+                      "extraction",
+                      "mapping",
+                      "authentication",
+                      "network",
+                      "target-validation",
+                      "reader",
+                      "later-edit",
+                      "unknown"
+                    ]
+                  },
+                  "supports": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "conflicts": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "cause",
+                  "supports",
+                  "conflicts"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "change": {
+              "type": "object",
+              "description": "Optional bounded recovery change. Supply only fields for the selected kind.",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "workflow-binding",
+                    "extraction-normalization",
+                    "extraction-binding",
+                    "semantic-contract"
+                  ]
+                },
+                "field": {
+                  "type": "string"
+                },
+                "actionIndex": {
+                  "type": "integer"
+                },
+                "normalization": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "trim",
+                      "uppercase",
+                      "lowercase",
+                      "iso-date",
+                      "decimal-2",
+                      "strip-currency",
+                      "preserve-identifier"
+                    ]
+                  }
+                },
+                "meaning": {
+                  "type": "string"
+                },
+                "aliases": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "contract": {
+                  "type": "object",
+                  "description": "Semantic field contract (semantic-contract only)",
+                  "properties": {
+                    "fieldKey": {
+                      "type": "string"
+                    },
+                    "businessName": {
+                      "type": "string"
+                    },
+                    "meaning": {
+                      "type": "string"
+                    },
+                    "expectedRole": {
+                      "type": "string",
+                      "enum": [
+                        "textbox",
+                        "textarea",
+                        "spinbutton",
+                        "combobox",
+                        "checkbox",
+                        "date"
+                      ]
+                    },
+                    "expectedControlType": {
+                      "type": "string",
+                      "enum": [
+                        "text",
+                        "textarea",
+                        "number",
+                        "date",
+                        "select",
+                        "checkbox",
+                        "email",
+                        "tel"
+                      ]
+                    },
+                    "bindingKind": {
+                      "type": "string",
+                      "enum": [
+                        "document",
+                        "fixed",
+                        "manual"
+                      ]
+                    },
+                    "authorizedAliases": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "forbiddenConcepts": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "required": [
+                    "fieldKey",
+                    "businessName",
+                    "meaning",
+                    "expectedRole",
+                    "expectedControlType"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "kind",
+                "field"
+              ],
+              "additionalProperties": false
+            },
+            "disposition": {
+              "type": "string",
+              "enum": [
+                "supported",
+                "inconclusive",
+                "observed-only"
+              ]
+            },
+            "recordAssessments": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "runId": {
+                    "type": "string"
+                  },
+                  "states": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "runId",
+                  "states"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "findingIds",
+            "disposition"
+          ],
+          "additionalProperties": false
+        }
+      }
+    ]
+  }
+}

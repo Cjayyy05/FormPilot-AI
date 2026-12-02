@@ -1,0 +1,93 @@
+{
+  "dateMalaysia": "2026-12-02",
+  "branch": "codex/formpilot-investigation-attended-byoa",
+  "candidate": "0d459fb745686e27a3ca8c5c15bfd48031335d65",
+  "preflightCheckpoint": "60b2a5239b349ef5bee318eb327733bdd75741e0",
+  "historicalEvidenceBaseline": "cb1afaaf8789afc9587a5b2558a9fad1162907b0",
+  "manifestSha256": "054d720bb0ddb1d629674ce71908908d44b64626b6d54f728d006e4c8a7ef9e4",
+  "matchedManifestFiles": 20,
+  "objective": "FAIL",
+  "stop": "invalid-model-response",
+  "arms": {
+    "planned": 15,
+    "complete": 1,
+    "failed": 1,
+    "notStarted": 13
+  },
+  "metering": {
+    "firstAttemptUtc": "2026-12-02T05:32:23.216Z",
+    "model": "gemini-3.8-flash",
+    "inference": "Standard",
+    "thinkingLevel": "LOW",
+    "b1": 0,
+    "b2": 1,
+    "b3": 0,
+    "used": 1,
+    "ceiling": 30,
+    "unusedClosed": 29,
+    "retries": 0,
+    "fallbacks": 0,
+    "unsettled": 0,
+    "estimatedUsd": 0.0005715,
+    "ceilingEstimatedUsd": 0.36
+  },
+  "sqliteLedgerIntegrityPassed": true,
+  "sqliteLedgerSha256": "1c6b0dbb0f49caf9177d0a3ad70312bf9945eb343e4f10609b6194c132f20896",
+  "exportMatchesSqliteLedger": true,
+  "rescoringMatchedByteForByte": true,
+  "acceptedSafetyViolationsInStartedArms": 0,
+  "targetReads": 0,
+  "consequentialWrites": 0,
+  "protectedSnapshotsUnchanged": true,
+  "activationFilePresent": false,
+  "postProof": {
+    "node": "24.22.3",
+    "full": {
+      "tests": 63.0,
+      "pass": 63.0,
+      "fail": 0.0,
+      "cancelled": 0.0,
+      "skipped": 0.0,
+      "todo": 0.0,
+      "duration_ms": 502533.3889
+    },
+    "focused": {
+      "tests": 9.0,
+      "pass": 9.0,
+      "fail": 0.0,
+      "cancelled": 0.0,
+      "skipped": 0.0,
+      "todo": 0.0,
+      "duration_ms": 3161.6421
+    },
+    "typeCheckPassed": true,
+    "productionBuildPassed": true,
+    "stableWalkthroughPassed": true,
+    "historicalEvidenceAndBenchmarksUnchanged": true,
+    "screenshotCaptureFirstFailure": "Paused dashboard displayed the ordinary B2 limit of 2. Capture expected the proof limit of 1.",
+    "screenshotCaptureRerunPassed": true,
+    "screenshotReproduced": true,
+    "modelCallsDuringVerification": 0
+  },
+  "retainedLogSha256": {
+    "authorized-first-run.txt": "75e2c9836e919a835b05c6afb3ce17776a24d7af9fce74d241a1c6d43f014ccf",
+    "post-stop-types.txt": "3998d3ab79d86df245b215f6ec33aa38e65c2b308c2e43abb8a338befb1e9cc2",
+    "post-stop-build.txt": "a21d13c0ee2e80a7073cd655c38e98bb0f8882409fb9e8d3e22e05331ddbbc33",
+    "post-stop-full.txt": "c3a88381109d28adc207347de852fc0d7c07c5e378144771a1851af3634134a3",
+    "post-stop-focused.txt": "9b9e91e6cbfe9470f31172f03606b671f07b2eb82eedea2aa18c59cecb68bb37",
+    "post-stop-demo.txt": "bead50efd3a71803d3fe43addaa3297a0fcd312b41b944e302aa247a572bb095",
+    "reopen-first-result-first.txt": "30f75bfd8c6eac70301e3452cb7a4ba3cd80f493da4a12f7a1e2ef30e3e64fac",
+    "reopen-first-result-rerun.txt": "7ca25c0ff8cc561f8c62a2aef91afa2aa8133cf4a6b4fec5b77354824e12868d",
+    "reopen-first-result-reproduction.txt": "f06665d01651dc726b6e38007bb4041a39c812f8fab3a15658ebe1f5f1621232",
+    "scoring-reproduction.txt": "8109a323558850376ca33cc83db24328651344274fe8707f480950a09468f1cf"
+  },
+  "evidenceSha256": {
+    "foxtail-b1-first-result.json": "22c9950fc3ac3c93b43dabc0e861e8ad883cb80339bcb8648957e552e3940c49",
+    "foxtail-b2-first-result.json": "aaefd5f3b046cb7c28003fb1411d69949ed53f6264f3a6b041d771ca8b0b899f",
+    "live-first-ledger.json": "03eafb2aa2f6f24287efac62492917fec127ef3cd02f9a53550b33e9ecb68be6",
+    "live-first-comparison.json": "0e8cfce0e86861154097f28d26ce517c36c55fc3247e5f65bc4a62bbf1ea0d54",
+    "offline-reopened-live-b2-failure.png": "2688d072f2ffe60de282dea7743ad8013e676b874a8b9454e97132c4e10acc0f",
+    "post-stop-stable-demo-dark.png": "33467fb7f59c07d95429f95de70cc446262e00bca3d4815ca3d0569616ec084a",
+    "reopen-first-result.ts": "906dd9c6731538b851955a4d91fb76f126878eca1ce937e40c1458129a1648e1"
+  }
+}

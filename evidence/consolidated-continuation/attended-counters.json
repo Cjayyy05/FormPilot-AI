@@ -1,0 +1,1 @@
+{"connections":39,"arrivals":{"GET /signin":5,"POST /signin":5,"GET /prospects/new":10,"GET /search":9,"GET /details/71":1,"GET /denied-redirect":2,"GET /cross-redirect":1,"GET /preserve-method":1,"GET /chain":1,"GET /allowed-redirect":1},"mediation":51,"blocked":19,"forwards":0,"fixtureRows":1}

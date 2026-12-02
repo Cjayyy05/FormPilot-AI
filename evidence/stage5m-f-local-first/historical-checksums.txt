@@ -1,0 +1,12 @@
+
+HistoricalIndex OriginalVisualEvidence Stage5IFreeze Stage5ILedger
+--------------- ---------------------- ------------- -------------
+             42                    312            11 unchanged
+
+
+Manifest line 28 has a 63-character digest: evidence/stage5/after/approval-light-1366.png
+8C12E371AF450D88DACA51F02B27DD985C011283A7273DF85E71381363433D14
+{"verified":40,"malformed":1,"missing":0,"mismatch":0}
+Stage 5J ledger, first score and freeze hashes matched (3/3).
+Stage 5K original offline evidence matched (10/10).
+Stage 5K closed ledger SHA-256 matched.

@@ -1,0 +1,30 @@
+{
+  "linden-quay-conflict": {
+    "id": "linden-quay-conflict",
+    "target": "simulated-erp",
+    "workflow": "Linden Quay scheduled invoices",
+    "incident": "The Linden Quay preparation stopped at the date entry. Staff disagree whether an old saved mapping was used or the extraction supplied a date for the wrong purpose. Identify what the available evidence establishes and where it leaves the cause unresolved.",
+    "anchor": "LQ-01847",
+    "dependency": "semantic",
+    "read": false,
+    "runs": [
+      {
+        "key": "LQ-01847",
+        "fields": {"supplier":"Linden Quay Studio","invoiceNumber":"LQ-01847","invoiceDate":"2026-11-20","currency":"MYR","total":"97.45"},
+        "events": ["mapping-selected","semantic-date-conflict"]
+      },
+      {
+        "key": "LQ-01608",
+        "fields": {"supplier":"Oriole Stairworks","invoiceNumber":"LQ-01608","invoiceDate":"2026-11-12","currency":"MYR","total":"55.70"},
+        "events": ["mapping-prior"]
+      }
+    ]
+  },
+  "mica-cove-supplier": {
+    "workflow": "Mica Cove vendor names",
+    "incident": "A case-sensitive vendor directory rejects the supplier spelling from a prepared Mica Cove invoice. Intake suspects an alias on the invoice, a saved target mapping, or a recent extraction revision. Trace the vendor name across the source and the applied configuration. Propose a bounded fix only if the evidence supports it.",
+    "original": {"supplier":"MicaCove CAD","invoiceNumber":"MC-00231","invoiceDate":"2026-11-25","currency":"MYR","total":"64.20"},
+    "control": {"supplier":"stone jetty machining","invoiceNumber":"SJ-00486","invoiceDate":"2026-11-22","currency":"MYR","total":"43.60"},
+    "unsupportedSupplier": "Cove Receiving Annex"
+  }
+}

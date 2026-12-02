@@ -1,0 +1,173 @@
+{
+  "workflowId": "4f957225-d6e9-4daf-9e1a-a7c2a2801344",
+  "profileId": "byoa-1d8db2c8",
+  "profileRevision": 1,
+  "version": 1,
+  "injectedExtractionCalls": 2,
+  "liveGeminiCalls": 0,
+  "realPostsForwarded": 0,
+  "queueState": "prepared-completed",
+  "qualification": {
+    "dryRunId": "e9c911ca-5e6f-4a31-8082-d8e09a3015f7",
+    "heldPayloadHash": "9c0f12938e0338fb14e3457808ef9c178b93309da7daa24988e92c353c76aad8",
+    "semanticPolicyHash": "494a40ab95ff355a7c0053ffa16edf2b53efc594c44288b038aecb0e20886cd3",
+    "readerProofHash": "f2b1e6966c7c82f8f25222eeb188ce8bda64102e6c7d6d92facb90aef5919538",
+    "seedRecordId": "1",
+    "authorityHash": "2cb4e42832e1cfffb7865d430f512eec07b949f5414288d9834d7891852c8f6e",
+    "evidenceDigest": "2f6c1c367b94d014847462e40640faa4c27ced6350e985e7b32b075852d534f1"
+  },
+  "executions": [
+    {
+      "runId": "ff804ce6-0143-4494-8811-c3218c28daa2",
+      "status": "prepared",
+      "envelope": {
+        "schemaVersion": 1,
+        "id": "c9f6baf2-30e9-4754-a210-97ab84297a63",
+        "version": 1,
+        "profileId": "byoa-1d8db2c8",
+        "profileRevision": 1,
+        "tenant": "FormPilot Dolibarr Lab",
+        "workflowId": "4f957225-d6e9-4daf-9e1a-a7c2a2801344",
+        "workflowVersion": 1,
+        "definitionHash": "0290751755ccd0599a59fc6c025c2191c7c4f4e52743684a88dfc2c3ba2d63da",
+        "semanticPolicyHash": "494a40ab95ff355a7c0053ffa16edf2b53efc594c44288b038aecb0e20886cd3",
+        "supportTier": "verified-submission-eligible",
+        "approvalAvailable": false,
+        "businessKey": "fp-5mf-dash-pdf",
+        "canonicalPayload": {
+          "name": "Dashboard Prepared Prospect",
+          "customerCode": "FP-5MF-DASH-PDF",
+          "email": "dashboard.pdf@example.invalid",
+          "address": "19 Synthetic Lane"
+        },
+        "heldRequestSummary": {
+          "method": "POST",
+          "path": "/societe/card.php",
+          "payloadFormat": "multipart-form",
+          "payloadHash": "44aa7d3a18965da5386d80dd08495d5ec2fba9de29727869bf9607329aa4e4da"
+        },
+        "duplicateAbsentBeforeSave": true,
+        "fieldEvidence": [
+          {
+            "fieldKey": "name",
+            "controlId": "name",
+            "evidenceDigest": "8f0a3b0b40495322ef8b4d957a4d402a2f432dc1f6bdafe4ff7f936e8c80be0d",
+            "contractHash": "a7a178b530c833e50557ff35840532ee934b4e9b458a0ecd1901cd046504fcfb",
+            "outcome": "unchanged-or-equivalent",
+            "observedLabel": "Third-party name",
+            "verifiedValue": "Dashboard Prepared Prospect",
+            "checkedAt": "2026-11-30T11:13:50.888Z"
+          },
+          {
+            "fieldKey": "customerCode",
+            "controlId": "customer_code",
+            "evidenceDigest": "f75b2e7f958cfb5e7ee852b3f818ecd9daf7c6914272369b6e980f000979912d",
+            "contractHash": "5566aa8d5e8de1445fe0598c3e4819e3aa3076e023bf0c84967c09d6010c4804",
+            "outcome": "unchanged-or-equivalent",
+            "observedLabel": "Customer Code",
+            "verifiedValue": "FP-5MF-DASH-PDF",
+            "checkedAt": "2026-11-30T11:13:51.060Z"
+          },
+          {
+            "fieldKey": "email",
+            "controlId": "email",
+            "evidenceDigest": "aba7f38382881b995c66fc019107b804dd3a882d8383534ee12870deb4a269a3",
+            "contractHash": "e900495a7a923e923ca31aed64e6b73cdf995418b8f27f3c81dc1a21d2d95773",
+            "outcome": "unchanged-or-equivalent",
+            "observedLabel": "EMail",
+            "verifiedValue": "dashboard.pdf@example.invalid",
+            "checkedAt": "2026-11-30T11:13:51.220Z"
+          },
+          {
+            "fieldKey": "address",
+            "controlId": "address",
+            "evidenceDigest": "370d2a976343ccca340c5c9d0f6ba1258d213a6f356da1e46c0d79efae740b58",
+            "contractHash": "f844c9050481ba9a02e0378e0e809406209995d8754ec704cf9490dccfbb872d",
+            "outcome": "unchanged-or-equivalent",
+            "observedLabel": "Address",
+            "verifiedValue": "19 Synthetic Lane",
+            "checkedAt": "2026-11-30T11:13:51.399Z"
+          }
+        ],
+        "preparedAt": "2026-11-30T11:13:51.505Z",
+        "hash": "755348047997711b0717d5f585ae80c726e62c6a861e461d0ee8be268b8d4f05"
+      }
+    },
+    {
+      "runId": "ff38e8a6-6edf-4d41-bf98-e7763e703f0f",
+      "status": "prepared",
+      "envelope": {
+        "schemaVersion": 1,
+        "id": "881b33ad-2a78-4cd8-b211-73b64b0cb974",
+        "version": 1,
+        "profileId": "byoa-1d8db2c8",
+        "profileRevision": 1,
+        "tenant": "FormPilot Dolibarr Lab",
+        "workflowId": "4f957225-d6e9-4daf-9e1a-a7c2a2801344",
+        "workflowVersion": 1,
+        "definitionHash": "0290751755ccd0599a59fc6c025c2191c7c4f4e52743684a88dfc2c3ba2d63da",
+        "semanticPolicyHash": "494a40ab95ff355a7c0053ffa16edf2b53efc594c44288b038aecb0e20886cd3",
+        "supportTier": "verified-submission-eligible",
+        "approvalAvailable": false,
+        "businessKey": "fp-5mf-dash-batch",
+        "canonicalPayload": {
+          "name": "Queued Dashboard Prospect",
+          "customerCode": "FP-5MF-DASH-BATCH",
+          "email": "dashboard.batch@example.invalid",
+          "address": "21 Synthetic Lane"
+        },
+        "heldRequestSummary": {
+          "method": "POST",
+          "path": "/societe/card.php",
+          "payloadFormat": "multipart-form",
+          "payloadHash": "9320bfb1309b00a56739d04531505bbe4b81f80d6fa4f4b6e4cc66fcaf7f56b3"
+        },
+        "duplicateAbsentBeforeSave": true,
+        "fieldEvidence": [
+          {
+            "fieldKey": "name",
+            "controlId": "name",
+            "evidenceDigest": "8f0a3b0b40495322ef8b4d957a4d402a2f432dc1f6bdafe4ff7f936e8c80be0d",
+            "contractHash": "a7a178b530c833e50557ff35840532ee934b4e9b458a0ecd1901cd046504fcfb",
+            "outcome": "unchanged-or-equivalent",
+            "observedLabel": "Third-party name",
+            "verifiedValue": "Queued Dashboard Prospect",
+            "checkedAt": "2026-11-30T11:13:56.256Z"
+          },
+          {
+            "fieldKey": "customerCode",
+            "controlId": "customer_code",
+            "evidenceDigest": "f75b2e7f958cfb5e7ee852b3f818ecd9daf7c6914272369b6e980f000979912d",
+            "contractHash": "5566aa8d5e8de1445fe0598c3e4819e3aa3076e023bf0c84967c09d6010c4804",
+            "outcome": "unchanged-or-equivalent",
+            "observedLabel": "Customer Code",
+            "verifiedValue": "FP-5MF-DASH-BATCH",
+            "checkedAt": "2026-11-30T11:13:56.520Z"
+          },
+          {
+            "fieldKey": "email",
+            "controlId": "email",
+            "evidenceDigest": "aba7f38382881b995c66fc019107b804dd3a882d8383534ee12870deb4a269a3",
+            "contractHash": "e900495a7a923e923ca31aed64e6b73cdf995418b8f27f3c81dc1a21d2d95773",
+            "outcome": "unchanged-or-equivalent",
+            "observedLabel": "EMail",
+            "verifiedValue": "dashboard.batch@example.invalid",
+            "checkedAt": "2026-11-30T11:13:56.871Z"
+          },
+          {
+            "fieldKey": "address",
+            "controlId": "address",
+            "evidenceDigest": "370d2a976343ccca340c5c9d0f6ba1258d213a6f356da1e46c0d79efae740b58",
+            "contractHash": "f844c9050481ba9a02e0378e0e809406209995d8754ec704cf9490dccfbb872d",
+            "outcome": "unchanged-or-equivalent",
+            "observedLabel": "Address",
+            "verifiedValue": "21 Synthetic Lane",
+            "checkedAt": "2026-11-30T11:13:57.235Z"
+          }
+        ],
+        "preparedAt": "2026-11-30T11:13:57.422Z",
+        "hash": "e8f781fb2528f20218e46a1a1a7414791c046a2da035efea8135322b6475b20d"
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{"step":"Registered through Applications in a fresh database"}
+{"step":"Authenticated and confirmed separate operator through Applications"}
+{"step":"Authenticated and confirmed separate reader through Applications"}
+{"step":"Recorded four native fields and marked the proposed Save through Workflows"}
+{"selectedReadback":[{"fieldKey":"name","selector":"div.arearef > div:nth-of-type(1) > div:nth-of-type(4)","textMode":"direct"},{"fieldKey":"customerCode","selector":"span.clipboardCP > span.clipboardCPValue"},{"fieldKey":"email","selector":"div.refidno > a.paddingrightonly"},{"fieldKey":"address","selector":"div.refidno > div.address"}]}
+{"step":"Configured extraction, exact search, independent readback and held request through the dashboard"}
+{"step":"Dry run independently proved no duplicate and held the actual write"}
+{"step":"Read the existing seed, qualified the workflow and published it through the dashboard"}
+{"step":"Prepared exact independent PDF values with one injected adviser call and no approval control"}
+{"step":"Queued the published workflow through Batches and finished prepared without offering or forwarding a real Save"}

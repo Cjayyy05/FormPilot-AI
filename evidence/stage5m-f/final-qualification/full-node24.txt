@@ -1,0 +1,85 @@
+v24.22.3
+
+> formpilot-workflow@0.3.0 test
+> node --test --test-concurrency=1 tests/*.test.ts
+
+✔ uploaded PDF validation checks actual format, size and page count (78.8464ms)
+✔ meter enforces both cumulative limits, persists accounting and preserves missing usage (146.1595ms)
+✔ headed browser and mock adviser prove approval, duplicate, interrupted and wrong-record boundaries (24767.9039ms)
+✔ Demo Mode separates normal operation from test controls and protects active runs (13215.905ms)
+✔ shared interpreter applies changed fixed bindings and rejects unsupported operations (2.7829ms)
+✔ unconfigured Snipe-IT reports a setup error while invoice targets remain available (285.3937ms)
+✔ asset Save guard rejects changed, duplicated, assigned and uploaded data (4.3022ms)
+✔ read-only reconciliation distinguishes confirmed, absent, ambiguous and unverifiable (7.5761ms)
+✔ consumed asset approval remains reserved when an interrupted run is recovered (4.4803ms)
+✔ recording compilation keeps the final edit, redacts unmatched text and leaves ambiguous bindings unresolved (6.9689ms)
+✔ authored runs require qualified screens, valid bindings, verification and individual approval (15.6692ms)
+✔ structured invoice bindings normalize values and retain canonical business validation (7.1496ms)
+✔ extraction configuration validation rejects dangling keys, duplicates, invalid normalizations and unsupported policies (20.2894ms)
+✔ scalar normalization preserves identifier leading zeros, handles all 7 scalar types, and enforces Snipe-IT catalog identity (3.8278ms)
+✔ PDF inspection distinguishes selectable text vs rasterized scanned PDFs and mechanically verifies evidence quotes (103.0711ms)
+✔ generic extraction rejects unknown model fields, enforces untrusted prompt boundaries, and supports different schemas dynamically (2.1511ms)
+✔ end-to-end cross-domain document extraction executes user-authored DOM invoice workflow via shared interpreter with review, correction, stale guard, approval and fresh verification (8085.779ms)
+✔ reviewExtractedInputs enforces manual-only fields, default policies, and preserves original AI evidence after edits (5.9008ms)
+✔ bounded workflow proposals are tied to field, screen, observation and permitted action (2607.1019ms)
+✔ CRM submission reservation survives interruption and refuses a second attempt for the same composite identity (6.3293ms)
+✔ stage recovery budget reserves failed transports and breaks after consecutive failures (5.7583ms)
+✔ Stage 5K A+F: 8-document mixed batch isolates invalid/duplicate/ambiguous docs and manages multiple independent approvals + stale invalidation (13392.6573ms)
+✔ Stage 5K B: Actual SMTP -> IMAP4rev1 email ingestion, multi-attachment, unsupported attachment, duplicate prevention, and restart cursor persistence (10913.8199ms)
+✔ Stage 5K C: Persistent scheduler with authorized folder, controlled clock, bounded missed-run catch-up, disabled schedule, and restart (7439.0947ms)
+✔ Stage 5K D+E+G: Restart recovery at all boundaries, uncertain submission fault injection, AI recovery + mapping reuse, budget pause, and local SMTP notification delivery (12056.6929ms)
+✔ Stage 5K revised reservations reconcile usage and durably stop on a token overrun (38.4495ms)
+✔ Stage 5K extraction restart preserves an uncertain reservation and durably stored results (4419.195ms)
+✔ Stage 5K C2: Real wall-clock automatic scheduler firing without manual Run Now (4862.097ms)
+✔ Stage 5L: deterministic semantic evaluation, conflict preservation, irrelevant digest stability, and adviser bounds (115.1695ms)
+✔ Stage 5L: additive migration, restart persistence, rollback, and legacy hash preservation on copied historical state (84.4247ms)
+✔ Stage 5L: headed browser same-selector drift blocking, 0 affected fills, confirmation/resume, warm reuse, post-entry & pre-submit drift, and queue isolation (21262.2023ms)
+✔ Stage 5M: external deny-by-default egress broker blocks private/loopback/metadata/non-HTTPS/DNS-rebinding destinations and allows controlled HTTPS fixture (64.5888ms)
+✔ Stage 5M: generic BYOA registration, manual auth, no-code recording, native controls, semantic drift, fault barriers, and reserve-and-reconcile (16710.9569ms)
+✔ Stage 5M-F exact asynchronous search binds scope, filter, key, method and reviewed route (2.3307ms)
+✖ Stage 5M-F bounded browser context stops ambiguous parents, wrong identity, missing dialogs and blocked writes (2392.7985ms)
+✔ Stage 5M-F asynchronous lookup rejects stale, partial and failed results and waits for settled positive and empty searches (16695.4569ms)
+✔ Stage 5M-F checkbox wire encoding requires exact 1 or 0 when explicitly declared (1.4488ms)
+✔ Stage 5M-F address normalization and injected resolver fail closed (12.3563ms)
+✔ Stage 5M-F redirect policy authorizes only declared same-origin read destinations (1.6851ms)
+✔ Stage 5M-F held payload rejects duplicate keys, extra empty fields and wrong media type (7.2688ms)
+✔ Stage 5M-F qualification evidence is required and invalidated by profile changes and revocation (8.2509ms)
+✔ Stage 5F meter reserves failures and timeouts and enforces request, cost and one-flight bounds (8.5673ms)
+✔ visual findings require current frame and valid box, and permits bind role and row (7.1997ms)
+✔ visual recovery extends past four only after independent progress with unchanged hard caps (0.4458ms)
+✔ Stage 5F-R regeneration and follow-up allowances are isolated from demo (11.5135ms)
+✔ headless API operator and headed canvas verify a three-line standard draft without Gemini or submission (21779.2648ms)
+✔ known notice, eight rows, reordered columns and supported scaling verify without Gemini (45119.049ms)
+✔ unsupported and ambiguous canvas scenes stop without an actionable draft (19539.5562ms)
+✔ changed public canvas confines mocked recovery to the unfamiliar header and first affected grid cell (22717.5169ms)
+✔ fractional dark canvas reads familiar full captions without model calls (18827.1286ms)
+✔ full captions reject a grid prefix collision and classify a scaled notice before acting (12916.3605ms)
+✔ one conventional Add line veto requires unchanged independent state before model recovery (25935.682ms)
+ℹ tests 52
+ℹ suites 0
+ℹ pass 51
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 347399.4509
+
+✖ failing tests:
+
+test at tests\stage5mf-final.test.ts:47:1
+✖ Stage 5M-F bounded browser context stops ambiguous parents, wrong identity, missing dialogs and blocked writes (2392.7985ms)
+  ZodError: [
+    {
+      "origin": "array",
+      "code": "too_small",
+      "minimum": 1,
+      "inclusive": true,
+      "path": [
+        "pageLandmarks"
+      ],
+      "message": "Too small: expected array to have >=1 items"
+    }
+  ]
+      at TestContext.<anonymous> (app/tests/stage5mf-final.test.ts:69:46)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)

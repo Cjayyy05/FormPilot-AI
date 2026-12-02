@@ -1,0 +1,14 @@
+✔ Stage 5L: deterministic semantic evaluation, conflict preservation, irrelevant digest stability, and adviser bounds (117.4454ms)
+✔ Stage 5L: additive migration, restart persistence, rollback, and legacy hash preservation on copied historical state (94.7361ms)
+✔ Stage 5M-F address normalization and injected resolver fail closed (13.98ms)
+✔ Stage 5M-F redirect policy authorizes only declared same-origin read destinations (1.7721ms)
+✔ Stage 5M-F held payload rejects duplicate keys, extra empty fields and wrong media type (6.8464ms)
+✔ Stage 5M-F qualification evidence is required and invalidated by profile changes and revocation (8.1395ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2816.1804

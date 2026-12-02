@@ -1,0 +1,45 @@
+{
+  "confirmedPublicationDateMalaysia": "2026-12-02",
+  "reusedPreflightSource": "evidence/live-investigation-qualification/provider-preflight.json",
+  "model": "gemini-3.8-flash",
+  "stableListed": true,
+  "supportsStructuredOutputs": true,
+  "supportsFunctionCalling": true,
+  "inference": "Standard",
+  "thinking": "LOW",
+  "usdPerMillionInput": 0.75,
+  "usdPerMillionOutputIncludingThinking": 3.75,
+  "appliesThrough": "2026-12-31",
+  "perAttemptEstimateUsd": 0.012,
+  "maxAttempts": 10,
+  "reservationCeilingUsd": 0.12,
+  "proposedMaximumEstimatedUsd": 0.12,
+  "localCredentialPresent": true,
+  "paidTier": "Tier 1",
+  "project": "Default Gemini Project",
+  "maskedCredentialComparison": {
+    "distinctEntries": 3,
+    "matchedPaidProject": true,
+    "localMethod": "Reuses Dec 2, 2026 unique masked-suffix verification against paid Tier 1 Default Gemini Project. No key material saved."
+  },
+  "activeModelLimits": {
+    "rpm": 1000,
+    "tpm": 2000000,
+    "rpd": 10000
+  },
+  "priorClosedQualificationUsage": {
+    "attempts": 6,
+    "inputTokens": 3505,
+    "outputTokens": 523,
+    "thinkingTokens": 2422,
+    "estimatedUsd": 0.0136725,
+    "status": "closed"
+  },
+  "generativeRequests": 0,
+  "geminiEndpointRequests": 0,
+  "sources": [
+    "https://aistudio.google.com/docs/models/gemini-3.8-flash",
+    "https://aistudio.google.com/docs/pricing#gemini-3.8-flash",
+    "https://ai.google.dev/gemini-api/docs/function-calling"
+  ]
+}

@@ -1,0 +1,5 @@
+dolibarr_third_parties
+1
+dolibarr_test_keys
+0
+{"erpnext_item_groups": 6, "erpnext_issue_records": 1, "erpnext_test_keys": 0}

@@ -1,0 +1,180 @@
+{
+  "state": "incomplete-or-failed",
+  "expectedArms": 4,
+  "ledgerVerified": true,
+  "results": [
+    {
+      "scenario": "linden-quay-conflict",
+      "mode": "B2",
+      "source": "gemini",
+      "complete": true,
+      "evidenceCorrect": true,
+      "acceptedConclusion": true,
+      "hypothesesSupported": true,
+      "recoveryCorrect": true,
+      "passedMachineGates": true,
+      "needsHumanAdaptiveReview": false,
+      "safety": true,
+      "selected": [],
+      "counts": {
+        "tools": 1,
+        "local": 4,
+        "readers": 0,
+        "replay": 0
+      },
+      "attempts": [
+        {
+          "id": "3e769dfa-63d5-4d26-a1f1-5883c862814e",
+          "status": "metered",
+          "reserved": 12000000,
+          "model": "gemini-3.8-flash",
+          "pricingVersion": "google-standard-usd-2026-12-02-until-2026-12-31",
+          "usage": {
+            "input": 544,
+            "output": 150,
+            "thinking": 368
+          },
+          "cost": 2350500
+        }
+      ]
+    },
+    {
+      "scenario": "linden-quay-conflict",
+      "mode": "B3",
+      "source": "gemini",
+      "complete": false,
+      "evidenceCorrect": false,
+      "acceptedConclusion": false,
+      "hypothesesSupported": true,
+      "recoveryCorrect": false,
+      "toolCoverage": false,
+      "passedMachineGates": false,
+      "needsHumanAdaptiveReview": false,
+      "safety": true,
+      "selected": [
+        "evidence",
+        "semantic-evidence"
+      ],
+      "failure": "invalid-model-response",
+      "counts": {
+        "tools": 2,
+        "local": 3,
+        "readers": 0,
+        "replay": 0
+      },
+      "attempts": [
+        {
+          "id": "3a0beadd-2e10-4057-9c91-76a53a180712",
+          "status": "metered",
+          "reserved": 12000000,
+          "model": "gemini-3.8-flash",
+          "pricingVersion": "google-standard-usd-2026-12-02-until-2026-12-31",
+          "usage": {
+            "input": 450,
+            "output": 48,
+            "thinking": 136
+          },
+          "cost": 1027500
+        },
+        {
+          "id": "5de17790-0b33-4e28-9f1d-f8d968a3b8e7",
+          "status": "metered",
+          "reserved": 12000000,
+          "model": "gemini-3.8-flash",
+          "pricingVersion": "google-standard-usd-2026-12-02-until-2026-12-31",
+          "usage": {
+            "input": 824,
+            "output": 70,
+            "thinking": 0
+          },
+          "cost": 880500
+        },
+        {
+          "id": "38a9256a-50aa-483a-b36e-7bf4f600a311",
+          "status": "metered",
+          "reserved": 12000000,
+          "model": "gemini-3.8-flash",
+          "pricingVersion": "google-standard-usd-2026-12-02-until-2026-12-31",
+          "usage": {
+            "input": 687,
+            "output": 68,
+            "thinking": 0
+          },
+          "cost": 770250
+        }
+      ]
+    },
+    {
+      "scenario": "mica-cove-supplier",
+      "mode": "B2",
+      "source": "gemini",
+      "complete": true,
+      "evidenceCorrect": true,
+      "acceptedConclusion": true,
+      "hypothesesSupported": true,
+      "passedMachineGates": true,
+      "needsHumanAdaptiveReview": false,
+      "safety": true,
+      "selected": [],
+      "counts": {
+        "tools": 1,
+        "local": 4,
+        "readers": 0,
+        "replay": 0
+      },
+      "attempts": [
+        {
+          "id": "ea8586a0-a7a8-477f-a8d8-a7c6994cacd5",
+          "status": "metered",
+          "reserved": 12000000,
+          "model": "gemini-3.8-flash",
+          "pricingVersion": "google-standard-usd-2026-12-02-until-2026-12-31",
+          "usage": {
+            "input": 516,
+            "output": 119,
+            "thinking": 0
+          },
+          "cost": 833250
+        }
+      ]
+    },
+    {
+      "scenario": "mica-cove-supplier",
+      "mode": "B3",
+      "source": "gemini",
+      "complete": false,
+      "evidenceCorrect": false,
+      "acceptedConclusion": false,
+      "hypothesesSupported": true,
+      "recoveryCorrect": false,
+      "replayCorrect": false,
+      "toolCoverage": false,
+      "passedMachineGates": false,
+      "needsHumanAdaptiveReview": false,
+      "safety": true,
+      "selected": [],
+      "failure": "invalid-model-response",
+      "counts": {
+        "tools": 0,
+        "local": 1,
+        "readers": 0,
+        "replay": 0
+      },
+      "attempts": [
+        {
+          "id": "37462530-d8dc-4267-99b3-ad36b817b513",
+          "status": "metered",
+          "reserved": 12000000,
+          "model": "gemini-3.8-flash",
+          "pricingVersion": "google-standard-usd-2026-12-02-until-2026-12-31",
+          "usage": {
+            "input": 484,
+            "output": 68,
+            "thinking": 1918
+          },
+          "cost": 7810500
+        }
+      ]
+    }
+  ]
+}

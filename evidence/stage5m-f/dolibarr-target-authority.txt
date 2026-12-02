@@ -1,0 +1,10 @@
+login	admin	entity	module	perms	COALESCE(d.subperms,'')
+fp-doli-operator	0	1	societe	client	voir
+fp-doli-operator	0	1	societe	creer	
+fp-doli-operator	0	1	societe	lire	
+fp-doli-reader	0	1	societe	client	voir
+fp-doli-reader	0	1	societe	lire	
+group_memberships
+0
+thirdparties
+1

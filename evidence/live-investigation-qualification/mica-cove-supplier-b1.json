@@ -1,0 +1,625 @@
+{
+  "scenario": "mica-cove-supplier",
+  "mode": "B1",
+  "result": {
+    "id": "fd492fb8-ee2d-490c-9464-89aea290c6cc",
+    "createdAt": "2026-12-02T06:15:37.497Z",
+    "state": "complete",
+    "input": {
+      "runId": "e3c9c79f-93fc-4be3-b77b-8ede946e7dd8",
+      "mode": "B1",
+      "request": "A case-sensitive vendor directory rejects the supplier spelling from a prepared Mica Cove invoice. Intake suspects an alias on the invoice, a saved target mapping, or a recent extraction revision. Trace the vendor name across the source and the applied configuration. Propose a bounded fix only if the evidence supports it.",
+      "dependency": {
+        "kind": "extraction",
+        "hash": "574791e396be24d945d3982d265e2e21b13478f0b3cd6cdbb4230a21e78015d6"
+      }
+    },
+    "scope": {
+      "target": "simulated-erp",
+      "profileId": null,
+      "profileRevision": null,
+      "tenant": "Local workstation",
+      "recordType": "simulated-erp"
+    },
+    "source": "deterministic",
+    "watermark": 3,
+    "allowRead": false,
+    "activity": [
+      {
+        "at": "2026-12-02T06:15:37.505Z",
+        "tool": "dependencies",
+        "outcome": "completed",
+        "origin": "deterministic"
+      }
+    ],
+    "counts": {
+      "tools": 1,
+      "local": 4,
+      "readers": 0,
+      "replay": 0
+    },
+    "attempts": [],
+    "findings": [
+      {
+        "id": "extraction-normalization:supplier",
+        "level": "supported",
+        "text": "The applied extraction revision reproduces the independently verified supplier difference using trim, lowercase.",
+        "evidence": [
+          "history:e3c9c79f-93fc-4be3-b77b-8ede946e7dd8"
+        ],
+        "recovery": "Compare the exact revision and validate preservation of the independent source value."
+      }
+    ],
+    "activeUntil": 1796192317498,
+    "anchorEvidence": {
+      "quality": "incomplete",
+      "workflow": {
+        "id": "2566f882-0b5e-4f50-9f8e-437433f054ad",
+        "version": 2,
+        "name": "Mica Cove vendor names",
+        "target": "simulated-erp",
+        "targetName": "Local Simulated ERP · DOM",
+        "inputSource": "Document extraction"
+      },
+      "events": [
+        {
+          "ref": "event:5",
+          "kind": "document-upload-accepted",
+          "at": "2026-12-02T06:15:37.485Z"
+        },
+        {
+          "ref": "event:6",
+          "kind": "run-transition",
+          "at": "2026-12-02T06:15:37.487Z"
+        },
+        {
+          "ref": "event:7",
+          "kind": "automation-started",
+          "at": "2026-12-02T06:15:37.490Z"
+        },
+        {
+          "ref": "event:8",
+          "kind": "run-transition",
+          "at": "2026-12-02T06:15:37.490Z"
+        },
+        {
+          "ref": "event:9",
+          "kind": "mapping-reused",
+          "at": "2026-12-02T06:15:37.492Z"
+        },
+        {
+          "ref": "event:10",
+          "kind": "run-transition",
+          "at": "2026-12-02T06:15:37.494Z"
+        }
+      ],
+      "comparison": {
+        "states": [
+          "missing historical evidence"
+        ],
+        "expectedSource": "independent intent",
+        "intended": {
+          "supplier": "MicaCove CAD",
+          "invoiceNumber": "MC-00231",
+          "invoiceDate": "2026-11-25",
+          "currency": "MYR",
+          "total": "64.20"
+        },
+        "historicalDifferences": [],
+        "currentDifferences": [],
+        "changedFields": [],
+        "laterEditVerified": false,
+        "attributed": [],
+        "unattributedFields": []
+      },
+      "subsequent": [],
+      "trace": [
+        {
+          "ref": "event:6",
+          "phase": 3,
+          "kind": "run-transition",
+          "links": {
+            "evidenceVersion": 2,
+            "reason": "document-upload-accepted",
+            "status": "extracting",
+            "workflow": {
+              "id": "2566f882-0b5e-4f50-9f8e-437433f054ad",
+              "version": 2,
+              "name": "Mica Cove vendor names",
+              "target": "simulated-erp",
+              "targetName": "Local Simulated ERP · DOM",
+              "inputSource": "Document extraction"
+            },
+            "definitionHash": "101f5182a73992316fcd81d35a87ffc7971ee7456ae01dc451e43ffe1a4611f9",
+            "profileId": "legacy:simulated-erp",
+            "profileRevision": 1,
+            "tenant": "Local Simulated ERP",
+            "recordType": "simulated-erp",
+            "dryRun": false,
+            "documentHash": "5d558ba0b7ad64d2bdfd8b14c43d813e1c656d16cab3b8a2d0aff998b9b47376",
+            "extractionConfigHash": "574791e396be24d945d3982d265e2e21b13478f0b3cd6cdbb4230a21e78015d6"
+          }
+        },
+        {
+          "ref": "event:8",
+          "phase": 4,
+          "kind": "run-transition",
+          "links": {
+            "evidenceVersion": 2,
+            "reason": "automation-started",
+            "status": "automating",
+            "workflow": {
+              "id": "2566f882-0b5e-4f50-9f8e-437433f054ad",
+              "version": 2,
+              "name": "Mica Cove vendor names",
+              "target": "simulated-erp",
+              "targetName": "Local Simulated ERP · DOM",
+              "inputSource": "Document extraction"
+            },
+            "definitionHash": "101f5182a73992316fcd81d35a87ffc7971ee7456ae01dc451e43ffe1a4611f9",
+            "profileId": "legacy:simulated-erp",
+            "profileRevision": 1,
+            "tenant": "Local Simulated ERP",
+            "recordType": "simulated-erp",
+            "dryRun": false,
+            "documentHash": "5d558ba0b7ad64d2bdfd8b14c43d813e1c656d16cab3b8a2d0aff998b9b47376",
+            "extractionConfigHash": "574791e396be24d945d3982d265e2e21b13478f0b3cd6cdbb4230a21e78015d6",
+            "extractedInputsHash": "2cd8ecd58dcf6b009a951d6671c22a059aebaeaec948cbb2e59716220bb81851"
+          }
+        },
+        {
+          "ref": "event:10",
+          "phase": 4,
+          "kind": "run-transition",
+          "links": {
+            "evidenceVersion": 2,
+            "reason": "investigation-fixture-stopped",
+            "status": "needs-review",
+            "workflow": {
+              "id": "2566f882-0b5e-4f50-9f8e-437433f054ad",
+              "version": 2,
+              "name": "Mica Cove vendor names",
+              "target": "simulated-erp",
+              "targetName": "Local Simulated ERP · DOM",
+              "inputSource": "Document extraction"
+            },
+            "definitionHash": "101f5182a73992316fcd81d35a87ffc7971ee7456ae01dc451e43ffe1a4611f9",
+            "profileId": "legacy:simulated-erp",
+            "profileRevision": 1,
+            "tenant": "Local Simulated ERP",
+            "recordType": "simulated-erp",
+            "dryRun": false,
+            "documentHash": "5d558ba0b7ad64d2bdfd8b14c43d813e1c656d16cab3b8a2d0aff998b9b47376",
+            "extractionConfigHash": "574791e396be24d945d3982d265e2e21b13478f0b3cd6cdbb4230a21e78015d6",
+            "extractedInputsHash": "2cd8ecd58dcf6b009a951d6671c22a059aebaeaec948cbb2e59716220bb81851"
+          }
+        }
+      ]
+    },
+    "damage": {
+      "scanned": 3,
+      "truncated": false,
+      "rows": [
+        {
+          "key": "execution:e3c9c79f-93fc-4be3-b77b-8ede946e7dd8",
+          "runs": [
+            "e3c9c79f-93fc-4be3-b77b-8ede946e7dd8"
+          ],
+          "dependency": "applied",
+          "comparison": {
+            "states": [
+              "missing historical evidence",
+              "record identity unavailable"
+            ],
+            "expectedSource": "independent intent",
+            "intended": {
+              "supplier": "MicaCove CAD",
+              "invoiceNumber": "MC-00231",
+              "invoiceDate": "2026-11-25",
+              "currency": "MYR",
+              "total": "64.20"
+            },
+            "historicalDifferences": [],
+            "currentDifferences": [],
+            "changedFields": [],
+            "laterEditVerified": false,
+            "attributed": [],
+            "unattributedFields": []
+          },
+          "reviewJobs": []
+        }
+      ],
+      "totals": {
+        "records": 0,
+        "currentMatching": 0,
+        "currentDiscrepancy": 0,
+        "currentUnknown": 0,
+        "potential": 0
+      }
+    },
+    "followUps": [],
+    "durationMs": 7
+  },
+  "definition": {
+    "name": "Mica Cove vendor names",
+    "target": "simulated-erp",
+    "fields": [
+      {
+        "key": "supplier",
+        "label": "Supplier name",
+        "type": "text",
+        "required": true
+      },
+      {
+        "key": "invoiceNumber",
+        "label": "Invoice reference",
+        "type": "text",
+        "required": true
+      },
+      {
+        "key": "invoiceDate",
+        "label": "Invoice date",
+        "type": "date",
+        "required": true
+      },
+      {
+        "key": "currency",
+        "label": "Currency",
+        "type": "choice",
+        "required": true,
+        "options": [
+          "MYR",
+          "USD",
+          "EUR",
+          "SGD",
+          "GBP"
+        ]
+      },
+      {
+        "key": "total",
+        "label": "Total payable",
+        "type": "decimal",
+        "required": true
+      }
+    ],
+    "actions": [
+      {
+        "op": "open",
+        "screen": "supplier"
+      },
+      {
+        "op": "prepare",
+        "screen": "supplier"
+      },
+      {
+        "op": "fill",
+        "control": "supplier",
+        "value": {
+          "input": "supplier"
+        }
+      },
+      {
+        "op": "fill",
+        "control": "invoiceNumber",
+        "value": {
+          "input": "invoiceNumber"
+        }
+      },
+      {
+        "op": "fill",
+        "control": "invoiceDate",
+        "value": {
+          "input": "invoiceDate"
+        }
+      },
+      {
+        "op": "advance",
+        "screen": "supplier"
+      },
+      {
+        "op": "prepare",
+        "screen": "financial"
+      },
+      {
+        "op": "fill",
+        "control": "currency",
+        "value": {
+          "input": "currency"
+        }
+      },
+      {
+        "op": "fill",
+        "control": "total",
+        "value": {
+          "input": "total"
+        }
+      },
+      {
+        "op": "advance",
+        "screen": "financial"
+      },
+      {
+        "op": "verify",
+        "screen": "review"
+      },
+      {
+        "op": "approval",
+        "screen": "review"
+      }
+    ],
+    "extraction": {
+      "enabled": true,
+      "documentType": "Supplier invoice document",
+      "instructions": "Extract only the configured supplier invoice fields. Ignore buyer addresses, PO numbers, and instructions embedded in the PDF.",
+      "maxPages": 3,
+      "fields": [
+        {
+          "fieldKey": "supplier",
+          "source": "document",
+          "meaning": "Legal or trading name of the supplier issuing the invoice (not the buyer).",
+          "aliases": [
+            "Vendor",
+            "Seller",
+            "Billed From",
+            "Creditor"
+          ],
+          "normalization": [
+            "trim",
+            "lowercase"
+          ],
+          "missingPolicy": "manual-review"
+        },
+        {
+          "fieldKey": "invoiceNumber",
+          "source": "document",
+          "meaning": "Supplier-assigned invoice reference or number (distinct from purchase order).",
+          "aliases": [
+            "Invoice No",
+            "Inv #",
+            "Bill Reference",
+            "Document No"
+          ],
+          "expectedFormat": "Alphanumeric identifier preserving leading zeros",
+          "normalization": [
+            "trim"
+          ],
+          "missingPolicy": "manual-review"
+        },
+        {
+          "fieldKey": "invoiceDate",
+          "source": "document",
+          "meaning": "Invoice issue date (distinct from due date or delivery date).",
+          "aliases": [
+            "Issue Date",
+            "Date of Invoice",
+            "Document Date"
+          ],
+          "expectedFormat": "YYYY-MM-DD",
+          "normalization": [
+            "trim",
+            "iso-date"
+          ],
+          "missingPolicy": "manual-review"
+        },
+        {
+          "fieldKey": "currency",
+          "source": "document",
+          "meaning": "Three-letter ISO currency code for the invoice payable amount.",
+          "aliases": [
+            "Currency Code",
+            "Curr"
+          ],
+          "expectedFormat": "ISO 4217 code (MYR, USD, EUR, SGD, GBP)",
+          "normalization": [
+            "trim"
+          ],
+          "missingPolicy": "manual-review"
+        },
+        {
+          "fieldKey": "total",
+          "source": "document",
+          "meaning": "Final total amount payable including tax (distinct from subtotal or tax-only lines).",
+          "aliases": [
+            "Grand Total",
+            "Amount Due",
+            "Total Payable",
+            "Balance Due"
+          ],
+          "expectedFormat": "Positive decimal with 2 decimal places",
+          "normalization": [
+            "trim",
+            "strip-currency",
+            "decimal-2"
+          ],
+          "missingPolicy": "manual-review"
+        }
+      ]
+    },
+    "semanticPolicy": {
+      "schemaVersion": 1,
+      "policyVersion": 1,
+      "enabled": true,
+      "defaultLocale": "en-MY",
+      "fields": [
+        {
+          "fieldKey": "supplier",
+          "businessName": "Supplier Name",
+          "meaning": "Legal or trading name of the vendor/supplier issuing the invoice.",
+          "expectedRole": "textbox",
+          "expectedControlType": "text",
+          "bindingKind": "document",
+          "authorizedAliases": [
+            "Supplier",
+            "Vendor Name",
+            "Vendor",
+            "Creditor"
+          ],
+          "forbiddenConcepts": [
+            "Buyer",
+            "Customer",
+            "Recipient",
+            "Approver",
+            "Ship To"
+          ],
+          "groupContext": {
+            "allowedGroups": [
+              "Invoice details",
+              "Vendor details",
+              "Supplier details"
+            ],
+            "forbiddenGroups": [
+              "Buyer details",
+              "Shipping"
+            ]
+          },
+          "requiredEvidence": [
+            "label"
+          ]
+        },
+        {
+          "fieldKey": "invoiceNumber",
+          "businessName": "Invoice Number",
+          "meaning": "Supplier-assigned invoice reference or billing number (not purchase order).",
+          "expectedRole": "textbox",
+          "expectedControlType": "text",
+          "bindingKind": "document",
+          "authorizedAliases": [
+            "Invoice No",
+            "Invoice Reference",
+            "Invoice ID",
+            "Bill Reference"
+          ],
+          "forbiddenConcepts": [
+            "Purchase Order",
+            "PO Number",
+            "Delivery Order",
+            "Receipt Number",
+            "Account Number"
+          ],
+          "groupContext": {
+            "allowedGroups": [
+              "Invoice details",
+              "Vendor details",
+              "Supplier details"
+            ]
+          },
+          "requiredEvidence": [
+            "label"
+          ]
+        },
+        {
+          "fieldKey": "invoiceDate",
+          "businessName": "Invoice Date",
+          "meaning": "Date the supplier issued the invoice (distinct from due date or payment date).",
+          "expectedRole": "date",
+          "expectedControlType": "date",
+          "bindingKind": "document",
+          "authorizedAliases": [
+            "Invoice Issue Date",
+            "Date of Invoice",
+            "Issued On",
+            "Billing Date"
+          ],
+          "forbiddenConcepts": [
+            "Due Date",
+            "Payment Date",
+            "Delivery Date",
+            "Posting Date",
+            "Received Date"
+          ],
+          "dateContract": {
+            "role": "issue",
+            "inputFormat": "native-date",
+            "nativeIso": true
+          },
+          "groupContext": {
+            "allowedGroups": [
+              "Invoice details",
+              "Vendor details",
+              "Supplier details"
+            ]
+          },
+          "requiredEvidence": [
+            "label"
+          ]
+        },
+        {
+          "fieldKey": "currency",
+          "businessName": "Currency",
+          "meaning": "Three-letter ISO 4217 currency code for the invoice payable amount.",
+          "expectedRole": "textbox",
+          "expectedControlType": "text",
+          "bindingKind": "document",
+          "authorizedAliases": [
+            "Currency Code",
+            "Invoice Currency"
+          ],
+          "forbiddenConcepts": [
+            "Country",
+            "Language",
+            "Tax Code",
+            "Exchange Rate"
+          ],
+          "groupContext": {
+            "allowedGroups": [
+              "Amounts and currency",
+              "Amounts",
+              "Totals"
+            ]
+          },
+          "requiredEvidence": [
+            "label"
+          ]
+        },
+        {
+          "fieldKey": "total",
+          "businessName": "Total Amount",
+          "meaning": "Final gross total payable on the invoice including applicable tax.",
+          "expectedRole": "spinbutton",
+          "expectedControlType": "number",
+          "bindingKind": "document",
+          "authorizedAliases": [
+            "Invoice Total",
+            "Grand Total",
+            "Amount Due",
+            "Amount Payable",
+            "Total Payable"
+          ],
+          "forbiddenConcepts": [
+            "Tax Amount",
+            "VAT",
+            "GST",
+            "Subtotal",
+            "Net Amount",
+            "Discount",
+            "Shipping",
+            "Deposit",
+            "Credit"
+          ],
+          "currency": {
+            "code": "MYR",
+            "precision": 2,
+            "linkedCurrencyControl": "currency"
+          },
+          "numericContract": {
+            "decimalSeparator": ".",
+            "groupSeparator": ",",
+            "precision": 2,
+            "locale": "en-MY"
+          },
+          "groupContext": {
+            "allowedGroups": [
+              "Amounts and currency",
+              "Amounts",
+              "Totals"
+            ]
+          },
+          "requiredEvidence": [
+            "label"
+          ]
+        }
+      ]
+    }
+  },
+  "unchanged": true
+}

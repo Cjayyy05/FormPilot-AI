@@ -1,0 +1,318 @@
+✔ uploaded PDF validation checks actual format, size and page count (88.3144ms)
+✔ meter enforces both cumulative limits, persists accounting and preserves missing usage (177.7236ms)
+✖ headed browser and mock adviser prove approval, duplicate, interrupted and wrong-record boundaries (181.0297ms)
+✖ Demo Mode separates normal operation from test controls and protects active runs (6616.7561ms)
+✔ shared interpreter applies changed fixed bindings and rejects unsupported operations (3.4157ms)
+✖ unconfigured Snipe-IT reports a setup error while invoice targets remain available (270.0216ms)
+✔ asset Save guard rejects changed, duplicated, assigned and uploaded data (4.422ms)
+✔ read-only reconciliation distinguishes confirmed, absent, ambiguous and unverifiable (9.1026ms)
+✔ consumed asset approval remains reserved when an interrupted run is recovered (5.4607ms)
+✔ recording compilation keeps the final edit, redacts unmatched text and leaves ambiguous bindings unresolved (8.3763ms)
+✔ authored runs require qualified screens, valid bindings, verification and individual approval (17.768ms)
+✔ structured invoice bindings normalize values and retain canonical business validation (7.4502ms)
+✔ extraction configuration validation rejects dangling keys, duplicates, invalid normalizations and unsupported policies (36.7794ms)
+✔ scalar normalization preserves identifier leading zeros, handles all 7 scalar types, and enforces Snipe-IT catalog identity (13.4738ms)
+✔ PDF inspection distinguishes selectable text vs rasterized scanned PDFs and mechanically verifies evidence quotes (209.1043ms)
+✔ generic extraction rejects unknown model fields, enforces untrusted prompt boundaries, and supports different schemas dynamically (3.3949ms)
+✖ end-to-end cross-domain document extraction executes user-authored DOM invoice workflow via shared interpreter with review, correction, stale guard, approval and fresh verification (396.0087ms)
+✔ reviewExtractedInputs enforces manual-only fields, default policies, and preserves original AI evidence after edits (8.1512ms)
+✔ bounded workflow proposals are tied to field, screen, observation and permitted action (5520.4951ms)
+✔ CRM submission reservation survives interruption and refuses a second attempt for the same composite identity (6.624ms)
+✔ stage recovery budget reserves failed transports and breaks after consecutive failures (5.5744ms)
+✖ Stage 5K A+F: 8-document mixed batch isolates invalid/duplicate/ambiguous docs and manages multiple independent approvals + stale invalidation (262.2571ms)
+✖ Stage 5K B: Actual SMTP -> IMAP4rev1 email ingestion, multi-attachment, unsupported attachment, duplicate prevention, and restart cursor persistence (36.5985ms)
+✖ Stage 5K C: Persistent scheduler with authorized folder, controlled clock, bounded missed-run catch-up, disabled schedule, and restart (4468.1756ms)
+✖ Stage 5K D+E+G: Restart recovery at all boundaries, uncertain submission fault injection, AI recovery + mapping reuse, budget pause, and local SMTP notification delivery (2717.257ms)
+✔ Stage 5K revised reservations reconcile usage and durably stop on a token overrun (55.5104ms)
+✔ Stage 5K extraction restart preserves an uncertain reservation and durably stored results (7310.4651ms)
+✖ Stage 5K C2: Real wall-clock automatic scheduler firing without manual Run Now (20006.4727ms)
+✔ Stage 5L: deterministic semantic evaluation, conflict preservation, irrelevant digest stability, and adviser bounds (121.762ms)
+✔ Stage 5L: additive migration, restart persistence, rollback, and legacy hash preservation on copied historical state (135.9041ms)
+✖ Stage 5L: headed browser same-selector drift blocking, 0 affected fills, confirmation/resume, warm reuse, post-entry & pre-submit drift, and queue isolation (215.9462ms)
+✖ Stage 5M: external deny-by-default egress broker blocks private/loopback/metadata/non-HTTPS/DNS-rebinding destinations and allows controlled HTTPS fixture (149.9397ms)
+✖ Stage 5M: generic BYOA registration, manual auth, no-code recording, native controls, semantic drift, fault barriers, and reserve-and-reconcile (312.0971ms)
+✔ Stage 5M-F address normalization and injected resolver fail closed (24.2215ms)
+✔ Stage 5M-F redirect policy authorizes only declared same-origin read destinations (2.3399ms)
+✔ Stage 5M-F held payload rejects duplicate keys, extra empty fields and wrong media type (9.2476ms)
+✔ Stage 5M-F qualification evidence is required and invalidated by profile changes and revocation (11.734ms)
+✔ Stage 5F meter reserves failures and timeouts and enforces request, cost and one-flight bounds (9.2367ms)
+✔ visual findings require current frame and valid box, and permits bind role and row (8.8876ms)
+✔ visual recovery extends past four only after independent progress with unchanged hard caps (0.3788ms)
+✔ Stage 5F-R regeneration and follow-up allowances are isolated from demo (13.3368ms)
+✖ headless API operator and headed canvas verify a three-line standard draft without Gemini or submission (258.5065ms)
+✖ known notice, eight rows, reordered columns and supported scaling verify without Gemini (2809.6013ms)
+✖ unsupported and ambiguous canvas scenes stop without an actionable draft (2358.3696ms)
+✖ changed public canvas confines mocked recovery to the unfamiliar header and first affected grid cell (2163.6855ms)
+✖ fractional dark canvas reads familiar full captions without model calls (2481.8698ms)
+✖ full captions reject a grid prefix collision and classify a scaled notice before acting (2228.9295ms)
+✖ one conventional Add line veto requires unchanged independent state before model recovery (1984.7989ms)
+ℹ tests 48
+ℹ suites 0
+ℹ pass 29
+ℹ fail 18
+ℹ cancelled 1
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 49354.3774
+
+✖ failing tests:
+
+test at var\stage5mf-checkout\app\tests\core.test.ts:49:1
+✖ headed browser and mock adviser prove approval, duplicate, interrupted and wrong-record boundaries (181.0297ms)
+  [TypeError [Error]: fetch failed] {
+    [cause]: Error: connect EACCES 127.0.0.1:58109
+        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16) {
+      errno: -4092,
+      code: 'EACCES',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 58109
+    }
+  }
+
+test at var\stage5mf-checkout\app\tests\demo-mode.test.ts:28:1
+✖ Demo Mode separates normal operation from test controls and protects active runs (6616.7561ms)
+  page.goto: net::ERR_NETWORK_ACCESS_DENIED at http://127.0.0.1:58104/
+  Call log:
+  [2m  - navigating to "http://127.0.0.1:58104/", waiting until "load"[22m
+
+      at TestContext.<anonymous> (app/tests/demo-mode.test.ts:105:16) {
+    name: 'Error',
+    log: [ '  - navigating to "http://127.0.0.1:58104/", waiting until "load"' ]
+  }
+
+test at var\stage5mf-checkout\app\tests\stage5g.test.ts:35:1
+✖ unconfigured Snipe-IT reports a setup error while invoice targets remain available (270.0216ms)
+  [TypeError [Error]: fetch failed] {
+    [cause]: Error: connect EACCES 127.0.0.1:58106
+        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16) {
+      errno: -4092,
+      code: 'EACCES',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 58106
+    }
+  }
+
+test at var\stage5mf-checkout\app\tests\stage5i.test.ts:285:1
+✖ end-to-end cross-domain document extraction executes user-authored DOM invoice workflow via shared interpreter with review, correction, stale guard, approval and fresh verification (396.0087ms)
+  [TypeError [Error]: fetch failed] {
+    [cause]: Error: connect EACCES 127.0.0.1:58113
+        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16) {
+      errno: -4092,
+      code: 'EACCES',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 58113
+    }
+  }
+
+test at var\stage5mf-checkout\app\tests\stage5k.test.ts:196:1
+✖ Stage 5K A+F: 8-document mixed batch isolates invalid/duplicate/ambiguous docs and manages multiple independent approvals + stale invalidation (262.2571ms)
+  [TypeError [Error]: fetch failed] {
+    [cause]: Error: connect EACCES 127.0.0.1:58120
+        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16) {
+      errno: -4092,
+      code: 'EACCES',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 58120
+    }
+  }
+
+test at var\stage5mf-checkout\app\tests\stage5k.test.ts:306:1
+✖ Stage 5K B: Actual SMTP -> IMAP4rev1 email ingestion, multi-attachment, unsupported attachment, duplicate prevention, and restart cursor persistence (36.5985ms)
+  Error: connect EACCES 127.0.0.1:58122
+      at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16) {
+    errno: -4092,
+    code: 'EACCES',
+    syscall: 'connect',
+    address: '127.0.0.1',
+    port: 58122
+  }
+
+test at var\stage5mf-checkout\app\tests\stage5k.test.ts:511:1
+✖ Stage 5K C: Persistent scheduler with authorized folder, controlled clock, bounded missed-run catch-up, disabled schedule, and restart (4468.1756ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  0 !== 1
+
+      at TestContext.<anonymous> (app/tests/stage5k.test.ts:590:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at var\stage5mf-checkout\app\tests\stage5k.test.ts:626:1
+✖ Stage 5K D+E+G: Restart recovery at all boundaries, uncertain submission fault injection, AI recovery + mapping reuse, budget pause, and local SMTP notification delivery (2717.257ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + 'failed'
+  - 'awaiting-approval'
+
+      at TestContext.<anonymous> (app/tests/stage5k.test.ts:682:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'failed',
+    expected: 'awaiting-approval',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at var\stage5mf-checkout\app\tests\stage5k.test.ts:958:1
+✖ Stage 5K C2: Real wall-clock automatic scheduler firing without manual Run Now (20006.4727ms)
+  'test timed out after 20000ms'
+
+test at var\stage5mf-checkout\app\tests\stage5l.test.ts:516:1
+✖ Stage 5L: headed browser same-selector drift blocking, 0 affected fills, confirmation/resume, warm reuse, post-entry & pre-submit drift, and queue isolation (215.9462ms)
+  [TypeError [Error]: fetch failed] {
+    [cause]: Error: connect EACCES 127.0.0.1:58128
+        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16) {
+      errno: -4092,
+      code: 'EACCES',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 58128
+    }
+  }
+
+test at var\stage5mf-checkout\app\tests\stage5m.test.ts:236:1
+✖ Stage 5M: external deny-by-default egress broker blocks private/loopback/metadata/non-HTTPS/DNS-rebinding destinations and allows controlled HTTPS fixture (149.9397ms)
+  Error: connect EACCES 127.0.0.1:58134
+      at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16) {
+    errno: -4092,
+    code: 'EACCES',
+    syscall: 'connect',
+    address: '127.0.0.1',
+    port: 58134
+  }
+
+test at var\stage5mf-checkout\app\tests\stage5m.test.ts:390:1
+✖ Stage 5M: generic BYOA registration, manual auth, no-code recording, native controls, semantic drift, fault barriers, and reserve-and-reconcile (312.0971ms)
+  [TypeError [Error]: fetch failed] {
+    [cause]: Error: connect EACCES 127.0.0.1:58138
+        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16) {
+      errno: -4092,
+      code: 'EACCES',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 58138
+    }
+  }
+
+test at var\stage5mf-checkout\app\tests\visual.test.ts:11:1
+✖ headless API operator and headed canvas verify a three-line standard draft without Gemini or submission (258.5065ms)
+  [TypeError [Error]: fetch failed] {
+    [cause]: Error: connect EACCES 127.0.0.1:58152
+        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16) {
+      errno: -4092,
+      code: 'EACCES',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 58152
+    }
+  }
+
+test at var\stage5mf-checkout\app\tests\visual.test.ts:46:1
+✖ known notice, eight rows, reordered columns and supported scaling verify without Gemini (2809.6013ms)
+  page.goto: net::ERR_NETWORK_ACCESS_DENIED at http://127.0.0.1:58155/canvas/f8a4f425-e70f-4a76-b661-a66fafd177e4/menu
+  Call log:
+  [2m  - navigating to "http://127.0.0.1:58155/canvas/f8a4f425-e70f-4a76-b661-a66fafd177e4/menu", waiting until "load"[22m
+
+      at CanvasSession.go (app/src/visual/session.ts:108:38)
+      at VisualAutomation.scene (app/src/visual/automation.ts:235:29)
+      at VisualAutomation.enter (app/src/visual/automation.ts:246:16)
+      at async TestContext.<anonymous> (app/tests/visual.test.ts:56:20) {
+    name: 'Error',
+    log: [ '  - navigating to "http://127.0.0.1:58155/canvas/f8a4f425-e70f-4a76-b661-a66fafd177e4/menu", waiting until "load"' ]
+  }
+
+test at var\stage5mf-checkout\app\tests\visual.test.ts:65:1
+✖ unsupported and ambiguous canvas scenes stop without an actionable draft (2358.3696ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /unsupported/. Input:
+
+  'Error: page.goto: net::ERR_NETWORK_ACCESS_DENIED at http://127.0.0.1:58164/canvas/2f0b34b0-69f7-4726-819e-aa6c8bdb0c97/menu\n' +
+    'Call log:\n' +
+    '\x1B[2m  - navigating to "http://127.0.0.1:58164/canvas/2f0b34b0-69f7-4726-819e-aa6c8bdb0c97/menu", waiting until "load"\x1B[22m\n'
+
+      at async TestContext.<anonymous> (app/tests/visual.test.ts:75:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: page.goto: net::ERR_NETWORK_ACCESS_DENIED at http://127.0.0.1:58164/canvas/2f0b34b0-69f7-4726-819e-aa6c8bdb0c97/menu
+    Call log:
+    [2m  - navigating to "http://127.0.0.1:58164/canvas/2f0b34b0-69f7-4726-819e-aa6c8bdb0c97/menu", waiting until "load"[22m
+
+        at CanvasSession.go (app/src/visual/session.ts:108:38)
+        at VisualAutomation.scene (app/src/visual/automation.ts:235:29)
+        at VisualAutomation.enter (app/src/visual/automation.ts:246:16)
+        at async TestContext.<anonymous> (app/tests/visual.test.ts:75:7),
+    expected: /unsupported/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at var\stage5mf-checkout\app\tests\visual.test.ts:83:1
+✖ changed public canvas confines mocked recovery to the unfamiliar header and first affected grid cell (2163.6855ms)
+  page.goto: net::ERR_NETWORK_ACCESS_DENIED at http://127.0.0.1:58169/canvas/ed38f360-1495-4689-b3ab-1dcdb92c49c4/menu
+  Call log:
+  [2m  - navigating to "http://127.0.0.1:58169/canvas/ed38f360-1495-4689-b3ab-1dcdb92c49c4/menu", waiting until "load"[22m
+
+      at CanvasSession.go (app/src/visual/session.ts:108:38)
+      at VisualAutomation.scene (app/src/visual/automation.ts:235:29)
+      at VisualAutomation.enter (app/src/visual/automation.ts:246:16)
+      at async TestContext.<anonymous> (app/tests/visual.test.ts:98:20) {
+    name: 'Error',
+    log: [ '  - navigating to "http://127.0.0.1:58169/canvas/ed38f360-1495-4689-b3ab-1dcdb92c49c4/menu", waiting until "load"' ]
+  }
+
+test at var\stage5mf-checkout\app\tests\visual.test.ts:105:1
+✖ fractional dark canvas reads familiar full captions without model calls (2481.8698ms)
+  page.goto: net::ERR_NETWORK_ACCESS_DENIED at http://127.0.0.1:58180/canvas/fa6b287b-d88c-4f82-873e-98419581f142/menu
+  Call log:
+  [2m  - navigating to "http://127.0.0.1:58180/canvas/fa6b287b-d88c-4f82-873e-98419581f142/menu", waiting until "load"[22m
+
+      at CanvasSession.go (app/src/visual/session.ts:108:38)
+      at VisualAutomation.scene (app/src/visual/automation.ts:235:29)
+      at VisualAutomation.enter (app/src/visual/automation.ts:246:16)
+      at async TestContext.<anonymous> (app/tests/visual.test.ts:112:20) {
+    name: 'Error',
+    log: [ '  - navigating to "http://127.0.0.1:58180/canvas/fa6b287b-d88c-4f82-873e-98419581f142/menu", waiting until "load"' ]
+  }
+
+test at var\stage5mf-checkout\app\tests\visual.test.ts:119:1
+✖ full captions reject a grid prefix collision and classify a scaled notice before acting (2228.9295ms)
+  page.goto: net::ERR_NETWORK_ACCESS_DENIED at http://127.0.0.1:58185/canvas/edf8af30-be55-4e65-8bdf-22ea1cc45581/menu
+  Call log:
+  [2m  - navigating to "http://127.0.0.1:58185/canvas/edf8af30-be55-4e65-8bdf-22ea1cc45581/menu", waiting until "load"[22m
+
+      at CanvasSession.go (app/src/visual/session.ts:108:38)
+      at VisualAutomation.scene (app/src/visual/automation.ts:235:29)
+      at VisualAutomation.enter (app/src/visual/automation.ts:246:16)
+      at async TestContext.<anonymous> (app/tests/visual.test.ts:134:20) {
+    name: 'Error',
+    log: [ '  - navigating to "http://127.0.0.1:58185/canvas/edf8af30-be55-4e65-8bdf-22ea1cc45581/menu", waiting until "load"' ]
+  }
+
+test at var\stage5mf-checkout\app\tests\visual.test.ts:142:1
+✖ one conventional Add line veto requires unchanged independent state before model recovery (1984.7989ms)
+  page.goto: net::ERR_NETWORK_ACCESS_DENIED at http://127.0.0.1:58193/canvas/73e5cfe2-191f-45e0-ac55-8d834f1d57ba/menu
+  Call log:
+  [2m  - navigating to "http://127.0.0.1:58193/canvas/73e5cfe2-191f-45e0-ac55-8d834f1d57ba/menu", waiting until "load"[22m
+
+      at CanvasSession.go (app/src/visual/session.ts:108:38)
+      at VisualAutomation.scene (app/src/visual/automation.ts:235:29)
+      at VisualAutomation.enter (app/src/visual/automation.ts:246:16)
+      at async TestContext.<anonymous> (app/tests/visual.test.ts:181:30) {
+    name: 'Error',
+    log: [ '  - navigating to "http://127.0.0.1:58193/canvas/73e5cfe2-191f-45e0-ac55-8d834f1d57ba/menu", waiting until "load"' ]
+  }

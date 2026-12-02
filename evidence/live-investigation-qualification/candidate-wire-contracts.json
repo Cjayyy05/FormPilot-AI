@@ -1,0 +1,484 @@
+{
+  "B2": {
+    "maxReviewedCaseBytes": 2895,
+    "responseJsonSchema": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "finish"
+          ]
+        },
+        "findingIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "hypothesis": {
+          "type": "string",
+          "enum": [
+            "selector",
+            "field-meaning",
+            "extraction",
+            "mapping",
+            "authentication",
+            "network",
+            "target-validation",
+            "reader",
+            "later-edit",
+            "unknown"
+          ]
+        },
+        "competing": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "cause": {
+                "type": "string",
+                "enum": [
+                  "selector",
+                  "field-meaning",
+                  "extraction",
+                  "mapping",
+                  "authentication",
+                  "network",
+                  "target-validation",
+                  "reader",
+                  "later-edit",
+                  "unknown"
+                ]
+              },
+              "supports": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "conflicts": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "cause",
+              "supports",
+              "conflicts"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "change": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "workflow-binding",
+                "extraction-normalization",
+                "extraction-binding",
+                "semantic-contract"
+              ]
+            },
+            "field": {
+              "type": "string"
+            },
+            "actionIndex": {
+              "type": "integer"
+            },
+            "normalization": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "trim",
+                  "uppercase",
+                  "lowercase",
+                  "iso-date",
+                  "decimal-2",
+                  "strip-currency",
+                  "preserve-identifier"
+                ]
+              }
+            },
+            "meaning": {
+              "type": "string"
+            },
+            "aliases": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "contract": {
+              "type": "object",
+              "properties": {
+                "fieldKey": {
+                  "type": "string"
+                },
+                "businessName": {
+                  "type": "string"
+                },
+                "meaning": {
+                  "type": "string"
+                },
+                "expectedRole": {
+                  "type": "string",
+                  "enum": [
+                    "textbox",
+                    "textarea",
+                    "spinbutton",
+                    "combobox",
+                    "checkbox",
+                    "date"
+                  ]
+                },
+                "expectedControlType": {
+                  "type": "string",
+                  "enum": [
+                    "text",
+                    "textarea",
+                    "number",
+                    "date",
+                    "select",
+                    "checkbox",
+                    "email",
+                    "tel"
+                  ]
+                }
+              },
+              "required": [
+                "fieldKey",
+                "businessName",
+                "meaning",
+                "expectedRole",
+                "expectedControlType"
+              ],
+              "additionalProperties": true
+            }
+          },
+          "required": [
+            "kind",
+            "field"
+          ],
+          "additionalProperties": false
+        },
+        "disposition": {
+          "type": "string",
+          "enum": [
+            "supported",
+            "inconclusive",
+            "observed-only"
+          ]
+        },
+        "recordAssessments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "runId": {
+                "type": "string"
+              },
+              "states": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "runId",
+              "states"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "kind",
+        "findingIds",
+        "disposition"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "B3": {
+    "maxReviewedCaseBytes": 1795,
+    "responseJsonSchema": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "finish"
+              ]
+            },
+            "findingIds": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "hypothesis": {
+              "type": "string",
+              "enum": [
+                "selector",
+                "field-meaning",
+                "extraction",
+                "mapping",
+                "authentication",
+                "network",
+                "target-validation",
+                "reader",
+                "later-edit",
+                "unknown"
+              ]
+            },
+            "competing": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "cause": {
+                    "type": "string",
+                    "enum": [
+                      "selector",
+                      "field-meaning",
+                      "extraction",
+                      "mapping",
+                      "authentication",
+                      "network",
+                      "target-validation",
+                      "reader",
+                      "later-edit",
+                      "unknown"
+                    ]
+                  },
+                  "supports": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "conflicts": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "cause",
+                  "supports",
+                  "conflicts"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "change": {
+              "$ref": "#/$defs/change"
+            },
+            "disposition": {
+              "type": "string",
+              "enum": [
+                "supported",
+                "inconclusive",
+                "observed-only"
+              ]
+            },
+            "recordAssessments": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "runId": {
+                    "type": "string"
+                  },
+                  "states": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "runId",
+                  "states"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "kind",
+            "findingIds",
+            "disposition"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "tool"
+              ]
+            },
+            "request": {
+              "type": "object",
+              "properties": {
+                "tool": {
+                  "type": "string",
+                  "enum": [
+                    "history",
+                    "evidence",
+                    "workflow-diff",
+                    "extraction-diff",
+                    "mapping-history",
+                    "semantic-evidence",
+                    "dependencies",
+                    "approved-values",
+                    "stored-readback",
+                    "read-target",
+                    "compare-values",
+                    "report",
+                    "validate-recovery",
+                    "request-replay"
+                  ]
+                },
+                "runId": {
+                  "type": "string"
+                },
+                "from": {
+                  "type": "integer"
+                },
+                "to": {
+                  "type": "integer"
+                },
+                "before": {
+                  "type": "integer"
+                },
+                "change": {
+                  "$ref": "#/$defs/change"
+                }
+              },
+              "required": [
+                "tool"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "kind",
+            "request"
+          ],
+          "additionalProperties": false
+        }
+      ],
+      "$defs": {
+        "change": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "workflow-binding",
+                "extraction-normalization",
+                "extraction-binding",
+                "semantic-contract"
+              ]
+            },
+            "field": {
+              "type": "string"
+            },
+            "actionIndex": {
+              "type": "integer"
+            },
+            "normalization": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "trim",
+                  "uppercase",
+                  "lowercase",
+                  "iso-date",
+                  "decimal-2",
+                  "strip-currency",
+                  "preserve-identifier"
+                ]
+              }
+            },
+            "meaning": {
+              "type": "string"
+            },
+            "aliases": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "contract": {
+              "type": "object",
+              "properties": {
+                "fieldKey": {
+                  "type": "string"
+                },
+                "businessName": {
+                  "type": "string"
+                },
+                "meaning": {
+                  "type": "string"
+                },
+                "expectedRole": {
+                  "type": "string",
+                  "enum": [
+                    "textbox",
+                    "textarea",
+                    "spinbutton",
+                    "combobox",
+                    "checkbox",
+                    "date"
+                  ]
+                },
+                "expectedControlType": {
+                  "type": "string",
+                  "enum": [
+                    "text",
+                    "textarea",
+                    "number",
+                    "date",
+                    "select",
+                    "checkbox",
+                    "email",
+                    "tel"
+                  ]
+                }
+              },
+              "required": [
+                "fieldKey",
+                "businessName",
+                "meaning",
+                "expectedRole",
+                "expectedControlType"
+              ],
+              "additionalProperties": true
+            }
+          },
+          "required": [
+            "kind",
+            "field"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  }
+}

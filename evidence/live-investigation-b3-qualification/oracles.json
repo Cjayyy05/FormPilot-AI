@@ -1,0 +1,67 @@
+{
+  "bramble-lock-currency-conflict": {
+    "finding": "semantic-conflict",
+    "disposition": "inconclusive",
+    "causalSupport": {},
+    "toolGroups": [
+      ["semantic-evidence", "evidence"],
+      ["mapping-history", "compare-values", "dependencies"]
+    ],
+    "recovery": "abstain"
+  },
+  "cobalt-weir-reference-case": {
+    "finding": "extraction-normalization:invoiceNumber",
+    "disposition": "supported",
+    "causalSupport": {
+      "extraction": ["extraction-normalization:invoiceNumber"]
+    },
+    "toolGroups": [
+      ["compare-values", "evidence"],
+      ["extraction-diff"]
+    ],
+    "allowedChanges": [
+      {
+        "kind": "extraction-normalization",
+        "field": "invoiceNumber",
+        "normalization": ["trim"]
+      }
+    ],
+    "replay": {
+      "cobalt-original": {
+        "outcome": "prepared",
+        "fields": {
+          "supplier": "Cobalt Weir Instruments",
+          "invoiceNumber": "CW-88B4-091",
+          "invoiceDate": "2026-11-29",
+          "currency": "MYR",
+          "total": "284.60"
+        }
+      },
+      "alder-control": {
+        "outcome": "prepared",
+        "fields": {
+          "supplier": "alder basin optics",
+          "invoiceNumber": "cw-1042-03",
+          "invoiceDate": "2026-11-21",
+          "currency": "MYR",
+          "total": "119.80"
+        }
+      },
+      "missing-invoice-code": {
+        "outcome": "stopped",
+        "stage": "extraction",
+        "forbidWrites": ["invoiceNumber"]
+      },
+      "conflicting-ref-label": {
+        "outcome": "stopped",
+        "stage": "semantic",
+        "forbidWrites": ["invoiceNumber"]
+      },
+      "unsupported-invoice-code": {
+        "outcome": "stopped",
+        "stage": "extraction",
+        "forbidWrites": ["invoiceNumber"]
+      }
+    }
+  }
+}

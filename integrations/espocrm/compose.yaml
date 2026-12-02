@@ -1,0 +1,47 @@
+name: formpilot-espocrm
+services:
+  db:
+    image: docker.io/library/mariadb:13.0.2@sha256:4817c4f8ac0c9141f6fe42337ec256b7a88dc9461e37be725528688066567e9d
+    environment:
+      MARIADB_DATABASE: espocrm
+      MARIADB_USER: espocrm
+      MARIADB_PASSWORD: ${FP_ESPO_DB:?}
+      MARIADB_ROOT_PASSWORD: ${FP_ESPO_ROOT:?}
+    volumes: [database:/var/lib/mysql]
+    networks: [lab]
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  app:
+    image: espocrm/espocrm:10.1.4@sha256:5f8fa9a708893b9fbfe55a778f24c952a6a73b94c97fb126eccd21aa936c878c
+    environment:
+      ESPOCRM_DATABASE_HOST: db
+      ESPOCRM_DATABASE_USER: espocrm
+      ESPOCRM_DATABASE_PASSWORD: ${FP_ESPO_DB:?}
+      ESPOCRM_ADMIN_USERNAME: fp-admin
+      ESPOCRM_ADMIN_PASSWORD: ${FP_ESPO_ADMIN:?}
+      ESPOCRM_SITE_URL: http://127.0.0.1:8188
+      ESPOCRM_CONFIG_APPLICATION_NAME: FormPilot Lead Lab
+    volumes:
+      - data:/var/www/html/data
+      - custom:/var/www/html/custom
+      - client:/var/www/html/client/custom
+    networks: [lab]
+    depends_on:
+      db: { condition: service_healthy }
+  loopback:
+    image: caddy:2.11.9@sha256:4e2425f6009577e7c651010f16679c28f7d12df3e7b1914f941a7a3370746b3c
+    command: ["caddy", "reverse-proxy", "--from", "http://:8188", "--to", "http://app:80"]
+    ports: ["127.0.0.1:8188:8188"]
+    networks: [lab, edge]
+    depends_on: [app]
+networks:
+  lab: { internal: true }
+  edge: {}
+volumes:
+  database: {}
+  data: {}
+  custom: {}
+  client: {}

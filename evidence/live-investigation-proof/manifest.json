@@ -1,0 +1,28 @@
+{
+  "implementation": "0d459fb745686e27a3ca8c5c15bfd48031335d65",
+  "acceptedImplementation": "e462a3a1fc8358e26e74aaeda76041526d0b84bd",
+  "reportsBaseline": "cb1afaaf8789afc9587a5b2558a9fad1162907b0",
+  "algorithm": "SHA-256",
+  "files": {
+    "app/package-lock.json": "05e999795723da27d5fcc1c03f82230168bb3806aaaca17283546d6675387333",
+    "app/src/authoring-validation.ts": "9a3fa31e5395d1c9f51bd59dd8902dcc43018ef369c890c00e048edb28a7b21d",
+    "app/src/extraction.ts": "b4e578cedf97fea7f5fc1649b34cb2ee6d1157cfdefb0448d224c4e952bceda6",
+    "app/src/investigation-evidence.ts": "deadfcefee3df6aeeafea0aaaf1d9ba3240a785a7da550ae36ff9b2045033ceb",
+    "app/src/investigation-gemini.ts": "a15354965c2d5bed78198c8c71f64d2b015785975664c0fffd63213acd8e7d54",
+    "app/src/investigation-recovery.ts": "989c660db18f4679f2895be58362c9b93e001b832d4c8c602f7538a81ac0981e",
+    "app/src/investigation-replay.ts": "c6f21df7b99a5938b9619695c0a1732a9600b96af0e59c0fb77e5f47a8ccb5eb",
+    "app/src/investigation.ts": "5ac9041594edebd2836e47cce59b9bb961b18af23a285d0aa2bdabb0b762c96a",
+    "app/src/semantic-guard.ts": "7bb19af34dee4b4f80a8f8fb768f6eaf486136518185f3eddcb1c84ff1265747",
+    "app/src/server.ts": "d66970ab9d8da5b61162cfc029fcd465ad6ddf54b17d54588a0012b774ee9a3d",
+    "app/src/ui/InvestigationsView.tsx": "0188e75a1b1bf04c713a3fdc5c90f851c9ce10a87dd45ece8315451f5df4a6a6",
+    "app/src/workflows.ts": "f8d2999656537f97278ac0c4dacd85f85312455df832c69421958d229bb94d8b",
+    "app/tests/live-investigation-checks.test.ts": "c47d0f77e499248a29902812064cc2696d4048547b8c81f04f5bce7b097167bf",
+    "app/tests/live-investigation/fixtures.ts": "4878d10bfef39a8c173df38a56665634e472078d2ebd9fad2050d4b1bff3fe3c",
+    "app/tests/live-investigation/ledger.ts": "e96b8e3a1212868a5705ec56c0bc7c9dfa6ba0899ae46ca531651ad92568e970",
+    "app/tests/live-investigation/proof.ts": "9a2a045c98749c5f3edb99a7d585954e7decf3ab4ab3a6ba2c010ba8e9d8f90d",
+    "app/tests/live-investigation/provider-metadata.ts": "d378251ca7d916bc38e2e046118c69a75cfb451a561d699291ed20c195906428",
+    "app/tests/live-investigation/score.ts": "db34aca35346e3fe4e43ca4d50c2bec6db800cd81431bf305d56388df66ef6ce",
+    "evidence/live-investigation-proof/oracles.json": "40cfed85e436a60d9da2202bc6f8a0d9d8ce0888b672bc03810860bf74e53ebf",
+    "evidence/live-investigation-proof/scenarios.json": "5ee91de2748f807c9e87042b6295e104ab39f117ed1c1bafdf9703a22f2e3f1e"
+  }
+}

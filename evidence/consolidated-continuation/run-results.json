@@ -1,0 +1,83 @@
+{
+  "implementation": "e462a3a1fc8358e26e74aaeda76041526d0b84bd",
+  "node": "24.22.3",
+  "fullFirst": {
+    "tests": 60.0,
+    "pass": 60.0,
+    "fail": 0.0,
+    "cancelled": 0.0,
+    "skipped": 0.0,
+    "todo": 0.0,
+    "duration_ms": 452346.3719,
+    "sha256": "539C90ADD7D04C217FD1AFE6BFC21E72EBF5DF914B9A28AB88B0BB02CAE416E9",
+    "rawLog": "var\\consolidated-continuation\\full-first.txt"
+  },
+  "fullWithCanvas": {
+    "tests": 61.0,
+    "pass": 61.0,
+    "fail": 0.0,
+    "cancelled": 0.0,
+    "skipped": 0.0,
+    "todo": 0.0,
+    "duration_ms": 508290.6283,
+    "sha256": "D26DA9C0F4CF942848A0E65BA49CC336D5965E8EC6ECD95D0AFA945346396498",
+    "rawLog": "var\\consolidated-continuation\\full-final.txt"
+  },
+  "fullFinal": {
+    "tests": 61.0,
+    "pass": 61.0,
+    "fail": 0.0,
+    "cancelled": 0.0,
+    "skipped": 0.0,
+    "todo": 0.0,
+    "duration_ms": 484493.8644,
+    "sha256": "63567000A656E3AA164FD7982CF353A6BA52AD89D9CCC30E56BD6A6E5A885763",
+    "rawLog": "var\\consolidated-continuation\\full-record-identity.txt"
+  },
+  "firstFocused": {
+    "tests": 6.0,
+    "pass": 5.0,
+    "fail": 1.0,
+    "cancelled": 0.0,
+    "skipped": 0.0,
+    "todo": 0.0,
+    "duration_ms": 20435.1305,
+    "sha256": "416D11F9EE0062942366B7D649AC9E1A93A23623E8E6C3A9AE784C710384D956",
+    "rawLog": "var\\consolidated-continuation\\focused-first.txt"
+  },
+  "focusedFinal": {
+    "tests": 7.0,
+    "pass": 7.0,
+    "fail": 0.0,
+    "cancelled": 0.0,
+    "skipped": 0.0,
+    "todo": 0.0,
+    "duration_ms": 5230.8555,
+    "sha256": "B6FFACED5515338F6F6B65EC6ABEBD42FED3CC967453565B4BBBD620C350D18C",
+    "rawLog": "var\\consolidated-continuation\\focused-final.txt"
+  },
+  "dolibarr302": {
+    "tests": 2.0,
+    "pass": 2.0,
+    "fail": 0.0,
+    "cancelled": 0.0,
+    "skipped": 0.0,
+    "todo": 0.0,
+    "duration_ms": 129001.0435,
+    "sha256": "920420DEF6D1CB231CBC02584E2B8823416CA8C1256E628F8FAE79086D7F516E",
+    "rawLog": "var\\consolidated-continuation\\dolibarr-302.txt"
+  },
+  "types": {
+    "passed": true,
+    "sha256": "3998D3AB79D86DF245B215F6EC33AA38E65C2B308C2E43ABB8A338BEFB1E9CC2"
+  },
+  "build": {
+    "passed": true,
+    "minifiedClientKb": 501.4,
+    "sha256": "3535C131BA068DB540C59D233AD518638689F1AF114774E5CBF1BD28C9EFBED4"
+  },
+  "approvedPlanSha256": "C4F7DED67493E4E2EA2D83F8F6D0C69BB4B88D1411F7891ADA1BE9AF87EDDD31",
+  "historicalDatabaseSha256": "09B9D8843A4DBD318B4664FACB46A2691A415299CF0D5136CF49C0DE3FF94F19",
+  "realConsequentialWrites": 0,
+  "liveGeminiRequests": 0
+}

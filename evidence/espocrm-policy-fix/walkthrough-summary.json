@@ -1,0 +1,116 @@
+{
+  "executedAt": "2026-12-02T13:42:35.401Z",
+  "liveGeminiCalls": 0,
+  "origin": "http://127.0.0.1:8188",
+  "preSnapshot": {
+    "total": 2,
+    "ids": [
+      "0f0a08db554869b7f",
+      "d9c130779eab04b28"
+    ],
+    "digest": "30a190c01921c7f28c82930b63409ff332d73ee25028a1c05a5c533d8d503fd6"
+  },
+  "postSnapshot": {
+    "total": 2,
+    "ids": [
+      "0f0a08db554869b7f",
+      "d9c130779eab04b28"
+    ],
+    "digest": "30a190c01921c7f28c82930b63409ff332d73ee25028a1c05a5c533d8d503fd6"
+  },
+  "zeroTargetMutationsVerified": true,
+  "stepsCompleted": [
+    "1. Described EspoCRM lead task in ordinary language (deterministic, 0 AI calls)",
+    "2. Verified connected local EspoCRM 10.1.4 lab",
+    "3-4. Uploaded sample synthetic PDF and verified 6/6 fields",
+    "5. Recorded all 6 Lead fields in live Chromium against EspoCRM 10.1.4",
+    "6. Reviewed generated 1:1 field mappings",
+    "7. Safe dry-run passed against live EspoCRM 10.1.4 with all 6 semantic checks passing (0 writes)",
+    "8. Published verified workflow v1 in isolated temp SQLite state",
+    "9. Uploaded fresh synthetic PDF with labeled offline extraction fixture (injected-offline-extractor, 0 live Gemini calls)",
+    "10. Verified exact preparation of fresh lead in live EspoCRM 10.1.4 (held POST /api/v1/Lead, 0 forwarded writes)"
+  ],
+  "dryRun": {
+    "runId": "67650d7c-4322-4b28-827b-622ce0063aec",
+    "status": "prepared",
+    "semanticEvidenceFields": [
+      {
+        "fieldKey": "firstName",
+        "outcome": "unchanged-or-equivalent"
+      },
+      {
+        "fieldKey": "lastName",
+        "outcome": "unchanged-or-equivalent"
+      },
+      {
+        "fieldKey": "accountName",
+        "outcome": "unchanged-or-equivalent"
+      },
+      {
+        "fieldKey": "emailAddress",
+        "outcome": "unchanged-or-equivalent"
+      },
+      {
+        "fieldKey": "phoneNumber",
+        "outcome": "unchanged-or-equivalent"
+      },
+      {
+        "fieldKey": "description",
+        "outcome": "unchanged-or-equivalent"
+      }
+    ],
+    "semanticEventsCount": 10
+  },
+  "freshPreparedRun": {
+    "runId": "c0a9dc8c-270b-48dc-959e-39eae96b6e64",
+    "filename": "baltic-expo-fresh-lead.pdf",
+    "status": "awaiting-approval",
+    "extractionModel": "injected-offline-extractor",
+    "preparedPayload": {
+      "firstName": "Marcus",
+      "lastName": "Halvorsen",
+      "accountName": "Northwind Servo Dynamics",
+      "emailAddress": "marcus.halvorsen@northwind-servo.invalid",
+      "phoneNumber": "+12065550188",
+      "description": "Seeking precision rotary actuators for cleanroom assembly cells"
+    },
+    "exactMatch": true,
+    "semanticEvidenceFields": [
+      {
+        "fieldKey": "firstName",
+        "outcome": "unchanged-or-equivalent"
+      },
+      {
+        "fieldKey": "lastName",
+        "outcome": "unchanged-or-equivalent"
+      },
+      {
+        "fieldKey": "accountName",
+        "outcome": "unchanged-or-equivalent"
+      },
+      {
+        "fieldKey": "emailAddress",
+        "outcome": "unchanged-or-equivalent"
+      },
+      {
+        "fieldKey": "phoneNumber",
+        "outcome": "unchanged-or-equivalent"
+      },
+      {
+        "fieldKey": "description",
+        "outcome": "unchanged-or-equivalent"
+      }
+    ],
+    "semanticEventsCount": 10
+  },
+  "screenshots": [
+    "espo-01-describe-task.png",
+    "espo-02-connected-app.png",
+    "espo-03-sample-pdf-fields.png",
+    "espo-04-recorded-in-espocrm.png",
+    "espo-05-review-mappings.png",
+    "espo-06-dry-run-passed.png",
+    "espo-07-published-isolated.png",
+    "espo-10-fresh-record-prepared.png"
+  ]
+}

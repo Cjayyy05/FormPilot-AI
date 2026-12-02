@@ -1,0 +1,3 @@
+
+> formpilot-workflow@0.3.0 check
+> tsc --noEmit

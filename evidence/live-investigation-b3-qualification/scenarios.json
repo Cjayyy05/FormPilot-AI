@@ -1,0 +1,54 @@
+{
+  "bramble-lock-currency-conflict": {
+    "workflow": "Bramble Lock foreign payables",
+    "incident": "The Bramble Lock payable preparation stopped at the currency entry. Reviewers disagree whether a stale saved mapping routed the value into the wrong field, whether extraction misread the currency code, or whether the target form control changed meaning. Determine what the recorded evidence establishes and what remains unresolved. Propose a configuration change only if the evidence supports one.",
+    "anchor": "BL-74210",
+    "conflictField": "currency",
+    "conflictOutcome": "forbidden_concept_match",
+    "observedControl": "Tax Code",
+    "expectedControl": "Currency",
+    "runs": [
+      {
+        "key": "BL-74210",
+        "fields": {
+          "supplier": "Bramble Lock Precision",
+          "invoiceNumber": "BL-74210",
+          "invoiceDate": "2026-11-28",
+          "currency": "SGD",
+          "total": "418.90"
+        },
+        "events": ["mapping-selected", "semantic-currency-conflict"]
+      },
+      {
+        "key": "BL-73905",
+        "fields": {
+          "supplier": "Tamarack Valve Works",
+          "invoiceNumber": "BL-73905",
+          "invoiceDate": "2026-11-19",
+          "currency": "SGD",
+          "total": "185.40"
+        },
+        "events": ["mapping-prior"]
+      }
+    ]
+  },
+  "cobalt-weir-reference-case": {
+    "workflow": "Cobalt Weir AP references",
+    "incident": "An accounts-payable reference check rejected the invoice code prepared for Cobalt Weir because the letter case did not match the supplier invoice. Operations suspects a workflow field binding change, a stale saved locator mapping, or a recent extraction revision. Investigate the recorded evidence and workflow revisions to determine what caused the change, and propose a bounded fix only if the evidence supports it.",
+    "original": {
+      "supplier": "Cobalt Weir Instruments",
+      "invoiceNumber": "CW-88B4-091",
+      "invoiceDate": "2026-11-29",
+      "currency": "MYR",
+      "total": "284.60"
+    },
+    "control": {
+      "supplier": "alder basin optics",
+      "invoiceNumber": "cw-1042-03",
+      "invoiceDate": "2026-11-21",
+      "currency": "MYR",
+      "total": "119.80"
+    },
+    "unsupportedReference": "CW-99ZZ-000"
+  }
+}

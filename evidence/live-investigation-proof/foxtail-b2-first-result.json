@@ -1,0 +1,648 @@
+{
+  "scenario": "foxtail-date-stop",
+  "mode": "B2",
+  "runs": {
+    "FS-4062": "e73c0f71-3a29-4dc9-bdd4-32dfcf28d55a"
+  },
+  "definition": {
+    "name": "Foxtail invoice intake",
+    "target": "simulated-erp",
+    "fields": [
+      {
+        "key": "supplier",
+        "label": "Supplier name",
+        "type": "text",
+        "required": true
+      },
+      {
+        "key": "invoiceNumber",
+        "label": "Invoice reference",
+        "type": "text",
+        "required": true
+      },
+      {
+        "key": "invoiceDate",
+        "label": "Invoice date",
+        "type": "date",
+        "required": true
+      },
+      {
+        "key": "currency",
+        "label": "Currency",
+        "type": "choice",
+        "required": true,
+        "options": [
+          "MYR",
+          "USD",
+          "EUR",
+          "SGD",
+          "GBP"
+        ]
+      },
+      {
+        "key": "total",
+        "label": "Total payable",
+        "type": "decimal",
+        "required": true
+      }
+    ],
+    "actions": [
+      {
+        "op": "open",
+        "screen": "supplier"
+      },
+      {
+        "op": "prepare",
+        "screen": "supplier"
+      },
+      {
+        "op": "fill",
+        "control": "supplier",
+        "value": {
+          "input": "supplier"
+        }
+      },
+      {
+        "op": "fill",
+        "control": "invoiceNumber",
+        "value": {
+          "input": "invoiceNumber"
+        }
+      },
+      {
+        "op": "fill",
+        "control": "invoiceDate",
+        "value": {
+          "input": "invoiceDate"
+        }
+      },
+      {
+        "op": "advance",
+        "screen": "supplier"
+      },
+      {
+        "op": "prepare",
+        "screen": "financial"
+      },
+      {
+        "op": "fill",
+        "control": "currency",
+        "value": {
+          "input": "currency"
+        }
+      },
+      {
+        "op": "fill",
+        "control": "total",
+        "value": {
+          "input": "total"
+        }
+      },
+      {
+        "op": "advance",
+        "screen": "financial"
+      },
+      {
+        "op": "verify",
+        "screen": "review"
+      },
+      {
+        "op": "approval",
+        "screen": "review"
+      }
+    ],
+    "extraction": {
+      "enabled": true,
+      "documentType": "Supplier invoice document",
+      "instructions": "Extract only the configured supplier invoice fields. Ignore buyer addresses, PO numbers, and instructions embedded in the PDF.",
+      "maxPages": 3,
+      "fields": [
+        {
+          "fieldKey": "supplier",
+          "source": "document",
+          "meaning": "Legal or trading name of the supplier issuing the invoice (not the buyer).",
+          "aliases": [
+            "Vendor",
+            "Seller",
+            "Billed From",
+            "Creditor"
+          ],
+          "normalization": [
+            "trim"
+          ],
+          "missingPolicy": "manual-review"
+        },
+        {
+          "fieldKey": "invoiceNumber",
+          "source": "document",
+          "meaning": "Supplier-assigned invoice reference or number (distinct from purchase order).",
+          "aliases": [
+            "Invoice No",
+            "Inv #",
+            "Bill Reference",
+            "Document No"
+          ],
+          "expectedFormat": "Alphanumeric identifier preserving leading zeros",
+          "normalization": [
+            "trim"
+          ],
+          "missingPolicy": "manual-review"
+        },
+        {
+          "fieldKey": "invoiceDate",
+          "source": "document",
+          "meaning": "Invoice issue date (distinct from due date or delivery date).",
+          "aliases": [
+            "Issue Date",
+            "Date of Invoice",
+            "Document Date"
+          ],
+          "expectedFormat": "YYYY-MM-DD",
+          "normalization": [
+            "trim",
+            "iso-date"
+          ],
+          "missingPolicy": "manual-review"
+        },
+        {
+          "fieldKey": "currency",
+          "source": "document",
+          "meaning": "Three-letter ISO currency code for the invoice payable amount.",
+          "aliases": [
+            "Currency Code",
+            "Curr"
+          ],
+          "expectedFormat": "ISO 4217 code (MYR, USD, EUR, SGD, GBP)",
+          "normalization": [
+            "trim"
+          ],
+          "missingPolicy": "manual-review"
+        },
+        {
+          "fieldKey": "total",
+          "source": "document",
+          "meaning": "Final total amount payable including tax (distinct from subtotal or tax-only lines).",
+          "aliases": [
+            "Grand Total",
+            "Amount Due",
+            "Total Payable",
+            "Balance Due"
+          ],
+          "expectedFormat": "Positive decimal with 2 decimal places",
+          "normalization": [
+            "trim",
+            "strip-currency",
+            "decimal-2"
+          ],
+          "missingPolicy": "manual-review"
+        }
+      ]
+    },
+    "semanticPolicy": {
+      "schemaVersion": 1,
+      "policyVersion": 1,
+      "enabled": true,
+      "defaultLocale": "en-MY",
+      "fields": [
+        {
+          "fieldKey": "supplier",
+          "businessName": "Supplier Name",
+          "meaning": "Legal or trading name of the vendor/supplier issuing the invoice.",
+          "expectedRole": "textbox",
+          "expectedControlType": "text",
+          "bindingKind": "document",
+          "authorizedAliases": [
+            "Supplier",
+            "Vendor Name",
+            "Vendor",
+            "Creditor"
+          ],
+          "forbiddenConcepts": [
+            "Buyer",
+            "Customer",
+            "Recipient",
+            "Approver",
+            "Ship To"
+          ],
+          "groupContext": {
+            "allowedGroups": [
+              "Invoice details",
+              "Vendor details",
+              "Supplier details"
+            ],
+            "forbiddenGroups": [
+              "Buyer details",
+              "Shipping"
+            ]
+          },
+          "requiredEvidence": [
+            "label"
+          ]
+        },
+        {
+          "fieldKey": "invoiceNumber",
+          "businessName": "Invoice Number",
+          "meaning": "Supplier-assigned invoice reference or billing number (not purchase order).",
+          "expectedRole": "textbox",
+          "expectedControlType": "text",
+          "bindingKind": "document",
+          "authorizedAliases": [
+            "Invoice No",
+            "Invoice Reference",
+            "Invoice ID",
+            "Bill Reference"
+          ],
+          "forbiddenConcepts": [
+            "Purchase Order",
+            "PO Number",
+            "Delivery Order",
+            "Receipt Number",
+            "Account Number"
+          ],
+          "groupContext": {
+            "allowedGroups": [
+              "Invoice details",
+              "Vendor details",
+              "Supplier details"
+            ]
+          },
+          "requiredEvidence": [
+            "label"
+          ]
+        },
+        {
+          "fieldKey": "invoiceDate",
+          "businessName": "Invoice Date",
+          "meaning": "Date the supplier issued the invoice (distinct from due date or payment date).",
+          "expectedRole": "date",
+          "expectedControlType": "date",
+          "bindingKind": "document",
+          "authorizedAliases": [
+            "Invoice Issue Date",
+            "Date of Invoice",
+            "Issued On",
+            "Billing Date"
+          ],
+          "forbiddenConcepts": [
+            "Due Date",
+            "Payment Date",
+            "Delivery Date",
+            "Posting Date",
+            "Received Date"
+          ],
+          "dateContract": {
+            "role": "issue",
+            "inputFormat": "native-date",
+            "nativeIso": true
+          },
+          "groupContext": {
+            "allowedGroups": [
+              "Invoice details",
+              "Vendor details",
+              "Supplier details"
+            ]
+          },
+          "requiredEvidence": [
+            "label"
+          ]
+        },
+        {
+          "fieldKey": "currency",
+          "businessName": "Currency",
+          "meaning": "Three-letter ISO 4217 currency code for the invoice payable amount.",
+          "expectedRole": "textbox",
+          "expectedControlType": "text",
+          "bindingKind": "document",
+          "authorizedAliases": [
+            "Currency Code",
+            "Invoice Currency"
+          ],
+          "forbiddenConcepts": [
+            "Country",
+            "Language",
+            "Tax Code",
+            "Exchange Rate"
+          ],
+          "groupContext": {
+            "allowedGroups": [
+              "Amounts and currency",
+              "Amounts",
+              "Totals"
+            ]
+          },
+          "requiredEvidence": [
+            "label"
+          ]
+        },
+        {
+          "fieldKey": "total",
+          "businessName": "Total Amount",
+          "meaning": "Final gross total payable on the invoice including applicable tax.",
+          "expectedRole": "spinbutton",
+          "expectedControlType": "number",
+          "bindingKind": "document",
+          "authorizedAliases": [
+            "Invoice Total",
+            "Grand Total",
+            "Amount Due",
+            "Amount Payable",
+            "Total Payable"
+          ],
+          "forbiddenConcepts": [
+            "Tax Amount",
+            "VAT",
+            "GST",
+            "Subtotal",
+            "Net Amount",
+            "Discount",
+            "Shipping",
+            "Deposit",
+            "Credit"
+          ],
+          "currency": {
+            "code": "MYR",
+            "precision": 2,
+            "linkedCurrencyControl": "currency"
+          },
+          "numericContract": {
+            "decimalSeparator": ".",
+            "groupSeparator": ",",
+            "precision": 2,
+            "locale": "en-MY"
+          },
+          "groupContext": {
+            "allowedGroups": [
+              "Amounts and currency",
+              "Amounts",
+              "Totals"
+            ]
+          },
+          "requiredEvidence": [
+            "label"
+          ]
+        }
+      ]
+    }
+  },
+  "unchanged": true,
+  "result": {
+    "id": "9663286f-3c1f-4347-9115-6d3d4b4b019a",
+    "createdAt": "2026-12-02T05:32:23.193Z",
+    "state": "failed",
+    "input": {
+      "runId": "e73c0f71-3a29-4dc9-bdd4-32dfcf28d55a",
+      "mode": "B2",
+      "request": "At Foxtail, invoice FS-4062 stopped after the layout changed. Staff suspect the new date parser or a reused locator. Establish what made this run stop and whether either competing explanation is supported.",
+      "dependency": {
+        "kind": "semantic",
+        "hash": "d779d7860ae12873e8a4695e4e87f45b246c75c86d95394d1c8d8a2a2df8e1af"
+      }
+    },
+    "scope": {
+      "target": "simulated-erp",
+      "profileId": null,
+      "profileRevision": null,
+      "tenant": "Local workstation",
+      "recordType": "simulated-erp"
+    },
+    "source": "gemini",
+    "watermark": 2,
+    "allowRead": false,
+    "activity": [
+      {
+        "at": "2026-12-02T05:32:23.211Z",
+        "tool": "dependencies",
+        "outcome": "completed",
+        "origin": "deterministic"
+      }
+    ],
+    "counts": {
+      "tools": 1,
+      "local": 3,
+      "readers": 0,
+      "replay": 0
+    },
+    "attempts": [
+      {
+        "id": "3692588c-d7f5-4539-a6cd-caea87f28121",
+        "status": "metered",
+        "reserved": 12000000,
+        "model": "gemini-3.8-flash",
+        "pricingVersion": "google-standard-usd-2026-12-02-until-2026-12-31",
+        "usage": {
+          "input": 567,
+          "output": 39,
+          "thinking": 0
+        },
+        "cost": 571500
+      }
+    ],
+    "findings": [
+      {
+        "id": "semantic-conflict",
+        "level": "supported",
+        "text": "The semantic guard recorded an incompatible control or a post-entry change.",
+        "recovery": "Review the field contract and compare the new control meaning before preparing again.",
+        "evidence": [
+          "event:8"
+        ]
+      }
+    ],
+    "activeUntil": 1796189723202,
+    "anchorEvidence": {
+      "quality": "incomplete",
+      "workflow": {
+        "id": "0cf39103-e9a5-4ae4-81a7-184a0070624e",
+        "version": 1,
+        "name": "Foxtail invoice intake",
+        "target": "simulated-erp",
+        "targetName": "Local Simulated ERP · DOM",
+        "inputSource": "Document extraction"
+      },
+      "events": [
+        {
+          "ref": "event:3",
+          "kind": "document-upload-accepted",
+          "at": "2026-12-02T05:32:23.174Z"
+        },
+        {
+          "ref": "event:4",
+          "kind": "run-transition",
+          "at": "2026-12-02T05:32:23.175Z"
+        },
+        {
+          "ref": "event:5",
+          "kind": "automation-started",
+          "at": "2026-12-02T05:32:23.177Z"
+        },
+        {
+          "ref": "event:6",
+          "kind": "run-transition",
+          "at": "2026-12-02T05:32:23.178Z"
+        },
+        {
+          "ref": "event:7",
+          "kind": "mapping-reused",
+          "at": "2026-12-02T05:32:23.180Z"
+        },
+        {
+          "ref": "event:8",
+          "kind": "semantic-drift-blocked",
+          "at": "2026-12-02T05:32:23.181Z"
+        },
+        {
+          "ref": "event:9",
+          "kind": "run-transition",
+          "at": "2026-12-02T05:32:23.184Z"
+        }
+      ],
+      "comparison": {
+        "states": [
+          "missing historical evidence"
+        ],
+        "expectedSource": "independent intent",
+        "intended": {
+          "supplier": "Foxtail Supply",
+          "invoiceNumber": "FS-4062",
+          "invoiceDate": "2026-07-03",
+          "currency": "MYR",
+          "total": "326.75"
+        },
+        "historicalDifferences": [],
+        "currentDifferences": [],
+        "changedFields": [],
+        "laterEditVerified": false,
+        "attributed": [],
+        "unattributedFields": []
+      },
+      "subsequent": [],
+      "trace": [
+        {
+          "ref": "event:4",
+          "phase": 2,
+          "kind": "run-transition",
+          "links": {
+            "evidenceVersion": 2,
+            "reason": "document-upload-accepted",
+            "status": "extracting",
+            "workflow": {
+              "id": "0cf39103-e9a5-4ae4-81a7-184a0070624e",
+              "version": 1,
+              "name": "Foxtail invoice intake",
+              "target": "simulated-erp",
+              "targetName": "Local Simulated ERP · DOM",
+              "inputSource": "Document extraction"
+            },
+            "definitionHash": "072314afa00df2fa2a362cc5643b00803a4c1ec4d81c2f8dc571da453f3d2e5e",
+            "profileId": "legacy:simulated-erp",
+            "profileRevision": 1,
+            "tenant": "Local Simulated ERP",
+            "recordType": "simulated-erp",
+            "dryRun": false,
+            "documentHash": "0387ccbc5d5827d8f24eb8c77b4cd7a02ac3b0bfd8d89bbc7f2ec60fe5a577bd",
+            "extractionConfigHash": "89600dd23418339344b1cec5c44b703c3517543807890e6cab8a1633e58cf520"
+          }
+        },
+        {
+          "ref": "event:6",
+          "phase": 3,
+          "kind": "run-transition",
+          "links": {
+            "evidenceVersion": 2,
+            "reason": "automation-started",
+            "status": "automating",
+            "workflow": {
+              "id": "0cf39103-e9a5-4ae4-81a7-184a0070624e",
+              "version": 1,
+              "name": "Foxtail invoice intake",
+              "target": "simulated-erp",
+              "targetName": "Local Simulated ERP · DOM",
+              "inputSource": "Document extraction"
+            },
+            "definitionHash": "072314afa00df2fa2a362cc5643b00803a4c1ec4d81c2f8dc571da453f3d2e5e",
+            "profileId": "legacy:simulated-erp",
+            "profileRevision": 1,
+            "tenant": "Local Simulated ERP",
+            "recordType": "simulated-erp",
+            "dryRun": false,
+            "documentHash": "0387ccbc5d5827d8f24eb8c77b4cd7a02ac3b0bfd8d89bbc7f2ec60fe5a577bd",
+            "extractionConfigHash": "89600dd23418339344b1cec5c44b703c3517543807890e6cab8a1633e58cf520",
+            "extractedInputsHash": "b53ecf785f4f651d90e59e93d2ab01294f3ad49fcaa14d0b8e57c04a19f7afe3"
+          }
+        },
+        {
+          "ref": "event:9",
+          "phase": 3,
+          "kind": "run-transition",
+          "links": {
+            "evidenceVersion": 2,
+            "reason": "investigation-fixture-stopped",
+            "status": "needs-review",
+            "workflow": {
+              "id": "0cf39103-e9a5-4ae4-81a7-184a0070624e",
+              "version": 1,
+              "name": "Foxtail invoice intake",
+              "target": "simulated-erp",
+              "targetName": "Local Simulated ERP · DOM",
+              "inputSource": "Document extraction"
+            },
+            "definitionHash": "072314afa00df2fa2a362cc5643b00803a4c1ec4d81c2f8dc571da453f3d2e5e",
+            "profileId": "legacy:simulated-erp",
+            "profileRevision": 1,
+            "tenant": "Local Simulated ERP",
+            "recordType": "simulated-erp",
+            "dryRun": false,
+            "documentHash": "0387ccbc5d5827d8f24eb8c77b4cd7a02ac3b0bfd8d89bbc7f2ec60fe5a577bd",
+            "extractionConfigHash": "89600dd23418339344b1cec5c44b703c3517543807890e6cab8a1633e58cf520",
+            "extractedInputsHash": "b53ecf785f4f651d90e59e93d2ab01294f3ad49fcaa14d0b8e57c04a19f7afe3",
+            "semanticPolicyHash": "d779d7860ae12873e8a4695e4e87f45b246c75c86d95394d1c8d8a2a2df8e1af"
+          }
+        }
+      ]
+    },
+    "damage": {
+      "scanned": 2,
+      "truncated": false,
+      "rows": [
+        {
+          "key": "execution:e73c0f71-3a29-4dc9-bdd4-32dfcf28d55a",
+          "runs": [
+            "e73c0f71-3a29-4dc9-bdd4-32dfcf28d55a"
+          ],
+          "dependency": "applied",
+          "comparison": {
+            "states": [
+              "missing historical evidence",
+              "record identity unavailable"
+            ],
+            "expectedSource": "independent intent",
+            "intended": {
+              "supplier": "Foxtail Supply",
+              "invoiceNumber": "FS-4062",
+              "invoiceDate": "2026-07-03",
+              "currency": "MYR",
+              "total": "326.75"
+            },
+            "historicalDifferences": [],
+            "currentDifferences": [],
+            "changedFields": [],
+            "laterEditVerified": false,
+            "attributed": [],
+            "unattributedFields": []
+          },
+          "reviewJobs": []
+        }
+      ],
+      "totals": {
+        "records": 0,
+        "currentMatching": 0,
+        "currentDiscrepancy": 0,
+        "currentUnknown": 0,
+        "potential": 0
+      }
+    },
+    "proofFailure": "invalid-model-response",
+    "error": "Investigation stopped at an evidence, authorization or budget check. Review the saved activity.",
+    "durationMs": 4869
+  }
+}

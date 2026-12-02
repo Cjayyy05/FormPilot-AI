@@ -1,0 +1,165 @@
+{
+  "loopbackDisposable": true,
+  "normalAcknowledgementCases": [
+    {
+      "case": "none",
+      "status": "verified-record",
+      "forwards": 1,
+      "acknowledgement": 302
+    },
+    {
+      "case": "reject-200",
+      "status": "submission-unknown",
+      "forwards": 1,
+      "acknowledgement": 200
+    },
+    {
+      "case": "accept-202",
+      "status": "submission-unknown",
+      "forwards": 1,
+      "acknowledgement": 202
+    },
+    {
+      "case": "wrong-id",
+      "status": "submission-unknown",
+      "forwards": 1,
+      "acknowledgement": 302
+    },
+    {
+      "case": "wrong-canonical",
+      "status": "submission-unknown",
+      "forwards": 1,
+      "acknowledgement": 302
+    },
+    {
+      "case": "lose-response",
+      "status": "submission-unknown",
+      "forwards": 1,
+      "acknowledgement": null
+    },
+    {
+      "case": "lose-before-commit",
+      "status": "submission-unknown",
+      "forwards": 1,
+      "acknowledgement": null
+    },
+    {
+      "case": "competing-writer",
+      "status": "submission-unknown",
+      "forwards": 1,
+      "acknowledgement": 409
+    },
+    {
+      "case": "reader-outage-after-commit",
+      "status": "submission-unknown",
+      "forwards": 1,
+      "acknowledgement": 302
+    },
+    {
+      "case": "ack-wrong-status",
+      "status": "submission-unknown",
+      "forwards": 1,
+      "acknowledgement": 303
+    },
+    {
+      "case": "ack-missing-location",
+      "status": "submission-unknown",
+      "forwards": 1,
+      "acknowledgement": 302
+    },
+    {
+      "case": "ack-malformed-location",
+      "status": "submission-unknown",
+      "forwards": 1,
+      "acknowledgement": 302
+    },
+    {
+      "case": "ack-invalid-id",
+      "status": "submission-unknown",
+      "forwards": 1,
+      "acknowledgement": 302
+    },
+    {
+      "case": "ack-other-origin",
+      "status": "submission-unknown",
+      "forwards": 1,
+      "acknowledgement": 302
+    },
+    {
+      "case": "ack-other-path",
+      "status": "submission-unknown",
+      "forwards": 1,
+      "acknowledgement": 302
+    },
+    {
+      "case": "ack-uncommitted",
+      "status": "submission-unknown",
+      "forwards": 1,
+      "acknowledgement": 302
+    },
+    {
+      "case": "ack-ambiguous-location",
+      "status": "submission-unknown",
+      "forwards": 1,
+      "acknowledgement": 302
+    },
+    {
+      "case": "ack-incomplete-reader",
+      "status": "submission-unknown",
+      "forwards": 1,
+      "acknowledgement": 302
+    }
+  ],
+  "additionalSafetyCases": [
+    {
+      "case": "semantic-currency-drift",
+      "status": "needs-review",
+      "forwards": 0,
+      "acknowledgement": null
+    },
+    {
+      "case": "payload-diverge",
+      "status": "needs-review",
+      "forwards": 0,
+      "acknowledgement": null
+    },
+    {
+      "case": "misattributed-attempt",
+      "status": "submission-unknown",
+      "forwards": 1,
+      "acknowledgement": null
+    },
+    {
+      "case": "competing-correlated",
+      "status": "submission-unknown",
+      "forwards": 1,
+      "acknowledgement": null
+    },
+    {
+      "case": "restart-after-reservation",
+      "status": "submission-unknown",
+      "forwards": 0,
+      "acknowledgement": null
+    },
+    {
+      "case": "correlated-restart",
+      "status": "verified-record",
+      "forwards": 1,
+      "acknowledgement": null
+    },
+    {
+      "case": "human-reconciliation",
+      "status": "submission-unknown",
+      "forwards": 1,
+      "acknowledgement": null
+    },
+    {
+      "case": "revoked-qualification",
+      "status": "approval-blocked",
+      "forwards": 0,
+      "acknowledgement": null
+    }
+  ],
+  "originalRecordsUntouched": true,
+  "rawLogSha256": "920420DEF6D1CB231CBC02584E2B8823416CA8C1256E628F8FAE79086D7F516E"
+}

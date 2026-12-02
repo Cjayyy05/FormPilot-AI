@@ -1,0 +1,31 @@
+[
+  {
+    "controlledProxyCondition": "missing",
+    "targetTcpConnections": 1,
+    "httpArrivals": 0
+  },
+  {
+    "controlledProxyCondition": "misconfigured",
+    "targetTcpConnections": 0,
+    "httpArrivals": 0
+  },
+  {
+    "connections": 33,
+    "arrivals": {
+      "GET /signin": 3,
+      "POST /signin": 3,
+      "GET /prospects/new": 9,
+      "GET /search": 8,
+      "GET /details/71": 1,
+      "GET /denied-redirect": 2,
+      "GET /cross-redirect": 1,
+      "GET /preserve-method": 1,
+      "GET /chain": 1,
+      "GET /allowed-redirect": 1
+    },
+    "mediation": 43,
+    "blocked": 19,
+    "forwards": 0,
+    "fixtureRows": 1
+  }
+]

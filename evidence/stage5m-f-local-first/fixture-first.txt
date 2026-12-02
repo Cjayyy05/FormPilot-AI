@@ -1,0 +1,43 @@
+✔ Stage 5M: external deny-by-default egress broker blocks private/loopback/metadata/non-HTTPS/DNS-rebinding destinations and allows controlled HTTPS fixture (77.1922ms)
+{"case":"none","status":"verified-record","forwards":1,"records":1,"evidence":{"version":1,"assurance":{"version":1,"level":2},"qualificationDigest":"5498cfc846e325ce1363b606022ad1f58889aa426330983e0796843e6bef593c","approvedOperation":{"method":"POST","path":"/records","payloadHash":"abdecf0f3284a2a6615a33a6be66356ee252403ec155d28ba7457c3b1e6c7627","canonical":{"companyName":"Kinta Photonic Systems","refCode":"NORMAL-NONE","category":"prospect","activeFlag":"true","notes":"Synthetic dry run onboarding record."}},"acknowledgement":{"status":303,"locationDigest":"86a9b89ac020b2d8eef1971aef79dd3634da06dde0f3b4ce7c95c9c043aa65f9","recordId":"103"},"lookup":{"complete":true,"count":1,"matchedIds":["103"]},"readback":{"matched":true,"recordId":"103","observedFields":{"companyName":"Kinta Photonic Systems","refCode":"NORMAL-NONE","category":"prospect","activeFlag":"true","notes":"Synthetic dry run onboarding record."},"mismatches":[]},"outcome":"verified-normal"}}
+{"case":"reject-200","status":"submission-unknown","forwards":1,"records":0,"evidence":{"version":1,"assurance":{"version":1,"level":2},"qualificationDigest":"5498cfc846e325ce1363b606022ad1f58889aa426330983e0796843e6bef593c","approvedOperation":{"method":"POST","path":"/records","payloadHash":"44c41a81ee2d07eec8824009185bdfda9da36f7034f13fe0d1d1c20c01c31478","canonical":{"companyName":"Kinta Photonic Systems","refCode":"NORMAL-REJECT-200","category":"prospect","activeFlag":"true","notes":"Synthetic dry run onboarding record."}},"acknowledgement":{"status":200,"discrepancy":"The target did not return the qualified committed-create redirect."},"lookup":{"complete":true,"count":0,"matchedIds":[]},"discrepancy":"Independent lookup returned 0 exact matches. Outcome remains uncertain."}}
+{"case":"accept-202","status":"submission-unknown","forwards":1,"records":0,"evidence":{"version":1,"assurance":{"version":1,"level":2},"qualificationDigest":"5498cfc846e325ce1363b606022ad1f58889aa426330983e0796843e6bef593c","approvedOperation":{"method":"POST","path":"/records","payloadHash":"370865d44ec5851a00765d898657adafd98d2578cbe045d03e172063a9b6f963","canonical":{"companyName":"Kinta Photonic Systems","refCode":"NORMAL-ACCEPT-202","category":"prospect","activeFlag":"true","notes":"Synthetic dry run onboarding record."}},"acknowledgement":{"status":202,"discrepancy":"The target did not return the qualified committed-create redirect."},"lookup":{"complete":true,"count":0,"matchedIds":[]},"discrepancy":"Independent lookup returned 0 exact matches. Outcome remains uncertain."}}
+{"case":"wrong-id","status":"submission-unknown","forwards":1,"records":1,"evidence":{"version":1,"assurance":{"version":1,"level":2},"qualificationDigest":"5498cfc846e325ce1363b606022ad1f58889aa426330983e0796843e6bef593c","approvedOperation":{"method":"POST","path":"/records","payloadHash":"82aab700a5f24f09b7b09e0a6042e2cf60a8f9a54e5d1cfc1b6f407a480036e7","canonical":{"companyName":"Kinta Photonic Systems","refCode":"NORMAL-WRONG-ID","category":"prospect","activeFlag":"true","notes":"Synthetic dry run onboarding record."}},"acknowledgement":{"status":303,"locationDigest":"b8779de8f34edbc9b3fcc54a5f90c8a47f001fb22c7e1c7b5a9141a8c6861e27","recordId":"107"},"lookup":{"complete":true,"count":1,"matchedIds":["106"]},"readback":{"matched":true,"recordId":"106","observedFields":{"companyName":"Kinta Photonic Systems","refCode":"NORMAL-WRONG-ID","category":"prospect","activeFlag":"true","notes":"Synthetic dry run onboarding record."},"mismatches":[]},"discrepancy":"Independent readback cannot attribute this record to the attempt without its matching qualified acknowledgement."}}
+{"case":"wrong-canonical","status":"submission-unknown","forwards":1,"records":1,"evidence":{"version":1,"assurance":{"version":1,"level":2},"qualificationDigest":"5498cfc846e325ce1363b606022ad1f58889aa426330983e0796843e6bef593c","approvedOperation":{"method":"POST","path":"/records","payloadHash":"e0913f079bec6a2974b4589a2230828baa14a43a311a59cb9d87083340f665d9","canonical":{"companyName":"Kinta Photonic Systems","refCode":"NORMAL-WRONG-CANONICAL","category":"prospect","activeFlag":"true","notes":"Synthetic dry run onboarding record."}},"acknowledgement":{"status":303,"locationDigest":"b8779de8f34edbc9b3fcc54a5f90c8a47f001fb22c7e1c7b5a9141a8c6861e27","recordId":"107"},"lookup":{"complete":true,"count":1,"matchedIds":["107"]},"readback":{"matched":false,"recordId":"107","observedFields":{"companyName":"Kinta Photonic Systems","refCode":"NORMAL-WRONG-CANONICAL","category":"prospect","activeFlag":"true","notes":"Synthetic different stored value"},"mismatches":["Detail mismatch on \"notes\": expected \"Synthetic dry run onboarding record.\", observed \"Synthetic different stored value\"."]},"discrepancy":"Stored record differs from the approved operation: Detail mismatch on \"notes\": expected \"Synthetic dry run onboarding record.\", observed \"Synthetic different stored value\"."}}
+{"case":"lose-response","status":"submission-unknown","forwards":1,"records":1,"evidence":{"version":1,"assurance":{"version":1,"level":2},"qualificationDigest":"5498cfc846e325ce1363b606022ad1f58889aa426330983e0796843e6bef593c","approvedOperation":{"method":"POST","path":"/records","payloadHash":"2b1348abbcdb8b80c25fe548b62aa324a256d5bda298cef38a916c31cdfae7a2","canonical":{"companyName":"Kinta Photonic Systems","refCode":"NORMAL-LOSE-RESPONSE","category":"prospect","activeFlag":"true","notes":"Synthetic dry run onboarding record."}},"lookup":{"complete":true,"count":1,"matchedIds":["108"]},"readback":{"matched":true,"recordId":"108","observedFields":{"companyName":"Kinta Photonic Systems","refCode":"NORMAL-LOSE-RESPONSE","category":"prospect","activeFlag":"true","notes":"Synthetic dry run onboarding record."},"mismatches":[]},"discrepancy":"Independent readback cannot attribute this record to the attempt without its matching qualified acknowledgement."}}
+▶ Stage 5M: generic BYOA registration, manual auth, no-code recording, native controls, semantic drift, fault barriers, and reserve-and-reconcile
+  ✖ local-first normal acknowledgement, uncertainty, review and restart matrix (16967.3833ms)
+✖ Stage 5M: generic BYOA registration, manual auth, no-code recording, native controls, semantic drift, fault barriers, and reserve-and-reconcile (35853.3911ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 1
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 38251.7198
+
+✖ failing tests:
+
+test at app\tests\stage5m.test.ts:906:13
+✖ local-first normal acknowledgement, uncertainty, review and restart matrix (16967.3833ms)
+  AssertionError [ERR_ASSERTION]: Tenant marker "#tenant-banner" is not present. Session may have expired.
+  + actual - expected
+  
+  + 'needs-review'
+  - 'awaiting-approval'
+  
+      at prepare (app/tests/stage5m.test.ts:951:16)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (app/tests/stage5m.test.ts:974:21)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (app/tests/stage5m.test.ts:906:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'needs-review',
+    expected: 'awaiting-approval',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

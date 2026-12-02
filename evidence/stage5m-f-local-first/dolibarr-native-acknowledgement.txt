@@ -1,0 +1,253 @@
+8a1f133537e448e55aaa0412645e1f15e2810d8274f9125c9905cf4b1d52a2da  /var/www/html/societe/card.php
+31240e07d861a7997c182b9ce19d3435f804d21b708a1fd34e2bfc93188c42ff  /var/www/html/societe/class/societe.class.php
+    95	}
+    96	
+    97	$error = 0;
+    98	$errors = array();
+    99	
+   100	
+   101	// Get parameters
+   102	$action		= (GETPOST('action', 'aZ09') ? GETPOST('action', 'aZ09') : 'view');
+   103	$cancel		= GETPOST('cancel', 'alpha');
+   104	$backtopage = GETPOST('backtopage', 'alpha');
+   105	$backtopageforcancel = GETPOST('backtopageforcancel', 'alpha');
+   106	$backtopagejsfields = GETPOST('backtopagejsfields', 'alpha');
+   107	$confirm 	= GETPOST('confirm', 'alpha');
+   108	
+   109	$dol_openinpopup = '';
+   110	if (!empty($backtopagejsfields)) {
+   111		$tmpbacktopagejsfields = explode(':', $backtopagejsfields);
+   112		$dol_openinpopup = preg_replace('/[^a-z0-9_]/i', '', $tmpbacktopagejsfields[0]);
+   113	}
+   114	
+   115	$socid = GETPOSTINT('socid') ? GETPOSTINT('socid') : GETPOSTINT('id');
+   180	if (empty($reshook)) {
+   181		$backurlforlist = DOL_URL_ROOT.'/societe/list.php';
+   182	
+   183		if (empty($backtopage) || ($cancel && empty($id))) {
+   184			if (empty($backtopage) || ($cancel && strpos($backtopage, '__ID__'))) {
+   185				if (empty($id) && (($action != 'add' && $action != 'create') || $cancel)) {
+   186					$backtopage = $backurlforlist;
+   187				} else {
+   188					$backtopage = DOL_URL_ROOT.'/societe/card.php?id='.((!empty($id) && $id > 0) ? $id : '__ID__');
+   189				}
+   190			}
+   191		}
+   192	
+   193		if ($cancel) {
+   194			if (!empty($backtopageforcancel)) {
+   195				header("Location: ".$backtopageforcancel);
+   196				exit;
+   197			} elseif (!empty($backtopage)) {
+   198				header("Location: ".$backtopage);
+   199				exit;
+   200			}
+   201			$action = '';
+   273				$action = 'edit_extras';
+   274			}
+   275		}
+   276	
+   277		// Add new or update third party
+   278		if ((!GETPOST('getcustomercode') && !GETPOST('getsuppliercode')) && ($action == 'add' || $action == 'update') && $user->hasRight('societe', 'creer')) {
+   279			require_once DOL_DOCUMENT_ROOT.'/core/lib/functions2.lib.php';
+   280	
+   281			if (!GETPOST('name')) {
+   282				setEventMessages($langs->trans("ErrorFieldRequired", $langs->transnoentitiesnoconv("ThirdPartyName")), null, 'errors');
+   283				$error++;
+   284			}
+   285			if (GETPOSTINT('client') && GETPOSTINT('client') < 0) {
+   286				setEventMessages($langs->trans("ErrorFieldRequired", $langs->transnoentitiesnoconv("ProspectCustomer")), null, 'errors');
+   287				$error++;
+   288			}
+   289			if (GETPOSTISSET('fournisseur') && GETPOSTINT('fournisseur') < 0) {
+   290				setEventMessages($langs->trans("ErrorFieldRequired", $langs->transnoentitiesnoconv("Supplier")), null, 'errors');
+   291				$error++;
+   292			}
+   293	
+   294			if (isModEnabled('mailing') && getDolGlobalInt('MAILING_CONTACT_DEFAULT_BULK_STATUS') == 2 && GETPOSTINT('contact_no_email') == -1 && !empty(GETPOST('email', 'custom', 0, FILTER_SANITIZE_EMAIL))) {
+   295				$error++;
+   296				setEventMessages($langs->trans("ErrorFieldRequired", $langs->transnoentities("No_Email")), null, 'errors');
+   297			}
+   298	
+   299			if (isModEnabled('mailing') && GETPOSTINT("private") == 1 && getDolGlobalInt('MAILING_CONTACT_DEFAULT_BULK_STATUS') == 2 && GETPOSTINT('contact_no_email') == -1 && !empty(GETPOST('email', 'custom', 0, FILTER_SANITIZE_EMAIL))) {
+   300				$error++;
+   301				setEventMessages($langs->trans("ErrorFieldRequired", $langs->transnoentities("No_Email")), null, 'errors');
+   302			}
+   303	
+   304			if (!$error) {
+   305				if ($action == 'update') {
+   306					$ret = $object->fetch($socid);
+   470				}
+   471			}
+   472	
+   473			if (!$error) {
+   474				if ($action == 'add') {
+   475					$error = 0;
+   476	
+   477					$db->begin();
+   478	
+   479					if (empty($object->client)) {
+   480						$object->code_client = '';
+   481					}
+   482					if (empty($object->fournisseur)) {
+   483						$object->code_fournisseur = '';
+   484					}
+   485	
+   486					$result = $object->create($user);
+   487	
+   488					if ($result >= 0 && isModEnabled('mailing') && !empty($object->email) && $object->no_email == 1) {
+   489						// Add mass emailing flag into table mailing_unsubscribe
+   490						$resultnoemail = $object->setNoEmail($object->no_email);
+   491						if ($resultnoemail < 0) {
+   492							$error++;
+   493							$errors = array_merge($errors, ($object->error ? array($object->error) : $object->errors));
+   564					} else {
+   565						if ($result == -3 && in_array('ErrorCustomerCodeAlreadyUsed', $object->errors)) {
+   566							$duplicate_code_error = true;
+   567							$object->code_client = '';
+   568						}
+   569	
+   570						if ($result == -3 && in_array('ErrorSupplierCodeAlreadyUsed', $object->errors)) {
+   571							$duplicate_code_error = true;
+   572							$object->code_fournisseur = '';
+   573						}
+   574	
+   575						if ($db->lasterrno() == 'DB_ERROR_RECORD_ALREADY_EXISTS') {	// TODO Sometime errors on duplicate on profid and not on code, so we must manage this case
+   576							$duplicate_code_error = true;
+   577						}
+   578	
+   579						setEventMessages($object->error, $object->errors, 'errors');
+   580						$error++;
+   581					}
+   582	
+   583					if ($result >= 0 && !$error) {
+   584						$db->commit();
+   585	
+   586						if ($backtopagejsfields) {
+   587							llxHeader('', '', '');
+   588	
+   589							$retstring = '<script>';
+   590							$retstring .= 'jQuery(document).ready(function() {
+   591													console.log(\'We execute action to create. We save id and go back - '.$dol_openinpopup.'\');
+   592													console.log(\'id = '.$object->id.'\');
+   593													$(\'#varforreturndialogid'.$dol_openinpopup.'\', window.parent.document).text(\''.$object->id.'\');
+   594													$(\'#varforreturndialoglabel'.$dol_openinpopup.'\', window.parent.document).text(\''.$object->name.'\');
+   595													window.parent.jQuery(\'#idfordialog'.$dol_openinpopup.'\').dialog(\'close\');
+   596					 							});';
+   597							$retstring .= '</script>';
+   598							print $retstring;
+   599	
+   600							llxFooter();
+   601							exit;
+   602						}
+   603	
+   604						if (!empty($backtopage)) {
+   605							$backtopage = preg_replace('/--IDFORBACKTOPAGE--/', (string) $object->id, $backtopage); // New method to autoselect project after a New on another form object creation
+   606							if (preg_match('/\?/', $backtopage)) {
+   607								$backtopage .= '&socid='.$object->id; // Old method
+   608							}
+   609							header("Location: ".$backtopage);
+   610							exit;
+   611						} else {
+   612							$url = $_SERVER["PHP_SELF"]."?socid=".$object->id; // Old method
+   613							if (($object->client == 1 || $object->client == 3) && !getDolGlobalString('SOCIETE_DISABLE_CUSTOMERS')) {
+   614								$url = DOL_URL_ROOT."/comm/card.php?socid=".$object->id;
+   615							} elseif ($object->fournisseur == 1) {
+   616								$url = DOL_URL_ROOT."/fourn/card.php?socid=".$object->id;
+   617							}
+   618	
+   619							header("Location: ".$url);
+   620							exit;
+   621						}
+   622					} else {
+   623						$db->rollback();
+   624						$action = 'create';
+   625					}
+   626				}
+   627	
+   628				if ($action == 'update') {
+   629					$error = 0;
+   982				$sql .= ", location_incoterms";
+   983				$sql .= ", import_key";
+   984				$sql .= ", fk_multicurrency";
+   985				$sql .= ", multicurrency_code";
+   986				if (!getDolGlobalString('MAIN_COMPANY_PERENTITY_SHARED')) {
+   987					$sql .= ", vat_reverse_charge";
+   988					$sql .= ", accountancy_code_buy";
+   989					$sql .= ", accountancy_code_sell";
+   990				}
+   991				$sql .= ") VALUES ('".$this->db->escape($this->name)."',";
+   992				$sql .= " '".$this->db->escape($this->name_alias)."',";
+   993				$sql .= " ".((int) $this->entity).",";
+   994				$sql .= " '".$this->db->idate($this->date_creation)."'";
+   995				$sql .= ", ".(!empty($user->id) ? ((int) $user->id) : "null");
+   996				$sql .= ", ".(!empty($this->typent_id) ? ((int) $this->typent_id) : "null");
+   997				$sql .= ", ".(!empty($this->canvas) ? "'".$this->db->escape($this->canvas)."'" : "null");
+   998				$sql .= ", ".((int) $this->status);
+   999				$sql .= ", ".(!empty($this->ref_ext) ? "'".$this->db->escape($this->ref_ext)."'" : "null");
+  1000				$sql .= ", 0";
+  1001				$sql .= ", ".(int) $this->fk_incoterms;
+  1002				$sql .= ", '".$this->db->escape($this->location_incoterms)."'";
+  1003				$sql .= ", ".(!empty($this->import_key) ? "'".$this->db->escape($this->import_key)."'" : "null");
+  1004				$sql .= ", ".(int) $this->fk_multicurrency;
+  1005				$sql .= ", '".$this->db->escape($this->multicurrency_code)."'";
+  1006				if (!getDolGlobalString('MAIN_COMPANY_PERENTITY_SHARED')) {
+  1007					$sql .= ", ".(empty($this->vat_reverse_charge) ? '0' : '1');
+  1008					$sql .= ", '" . $this->db->escape($this->accountancy_code_buy) . "'";
+  1009					$sql .= ", '" . $this->db->escape($this->accountancy_code_sell) . "'";
+  1010				}
+  1011				$sql .= ")";
+  1012	
+  1013				dol_syslog(get_class($this)."::create", LOG_DEBUG);
+  1014	
+  1015				$result = $this->db->query($sql);
+  1016				if ($result) {
+  1017					$this->id = $this->db->last_insert_id(MAIN_DB_PREFIX."societe");
+  1018	
+  1019					$ret = $this->update($this->id, $user, 0, 1, 1, 'add');
+  1020	
+  1021					// update accountancy for this entity
+  1022					if (!$error && getDolGlobalString('MAIN_COMPANY_PERENTITY_SHARED')) {
+  1054						$this->add_commercial($user, $user->id);
+  1055					}
+  1056	
+  1057					if ($ret >= 0) {
+  1058						if (! $notrigger) {
+  1059							// Call trigger
+  1060							$result = $this->call_trigger('COMPANY_CREATE', $user);
+  1061							if ($result < 0) {
+  1062								$error++;
+  1063							}
+  1064							// End call triggers
+  1065						}
+  1066					} else {
+  1067						$error++;
+  1068					}
+  1069	
+  1070					if (!$error) {
+  1071						dol_syslog(get_class($this)."::Create success id=".$this->id);
+  1072						$this->db->commit();
+  1073						return $this->id;
+  1074					} else {
+  1075						dol_syslog(get_class($this)."::Create echec update ".$this->error.(empty($this->errors) ? '' : ' '.implode(',', $this->errors)), LOG_ERR);
+  1076						$this->db->rollback();
+  1077						return -4;
+  1078					}
+  1079				} else {
+  1080					if ($this->db->lasterrno() == 'DB_ERROR_RECORD_ALREADY_EXISTS') {
+  1081						$this->error = $langs->trans("ErrorCompanyNameAlreadyExists", $this->name); // duplicate on a field (code or profid or ...)
+  1082						$result = -1;
+  1083					} else {
+  1084						$this->error = $this->db->lasterror();
+  1085						$result = -2;
+  1086					}
+  1087					$this->db->rollback();
+  1088					return $result;
+  1089				}
+  1090			} else {
+  1091				$this->db->rollback();
+  1092				dol_syslog(get_class($this)."::Create fails verify ".implode(',', $this->errors), LOG_WARNING);
+  1093				return -3;
+  1094			}
+  1095		}
+  1096	

@@ -1,0 +1,69 @@
+list_view.js 594
+	after_render() {
+		this.$no_result.html(`
+			<div class="no-result text-muted flex justify-center align-center">
+				${this.get_no_result_message()}
+			</div>
+		`);
+		this.setup_new_doc_event();
+		this.toggle_paging && this.$paging_area.toggle(true);
+	}
+list_view.js 605
+		this.render_list();
+		this.set_rows_as_checked();
+		this.render_count();
+	}
+
+	render_list() {
+		// clear rows
+		this.$result.find(".list-row-container").remove();
+
+list_view.js 622
+	}
+
+	render_count() {
+		if (this.list_view_settings.disable_count) return;
+
+		let me = this;
+		let $count = this.get_count_element();
+		this.get_count_str().then((count) => {
+			$count.html(`<span>${count}</span>`);
+list_view.js 642
+					$count.tooltip("disable");
+					me.freeze();
+					me.render_count();
+				});
+			}
+		});
+	}
+
+	get_count_element() {
+list_view.js 649
+
+	get_count_element() {
+		return this.$result?.find(".list-count");
+	}
+
+	get_header_html() {
+		if (!this.columns) {
+			return;
+		}
+list_view.js 692
+
+		const right_html = `
+			<span class="list-count"></span>
+			<span class="level-item list-liked-by-me hidden-xs">
+				<span title="${__("Liked by me")}">
+					${frappe.utils.icon("es-solid-heart", "sm", "like-icon")}
+				</span>
+			</span>
+		`;
+base_list.js 356
+	setup_no_result_area() {
+		this.$no_result = $(`
+			<div class="no-result text-muted flex justify-center align-center">
+				${this.get_no_result_message()}
+			</div>
+		`).hide();
+		this.$frappe_list.append(this.$no_result);
+	}

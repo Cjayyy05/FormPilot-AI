@@ -1,0 +1,28 @@
+{"step":"Registered ERPNext through Applications in a fresh database"}
+{"step":"Confirmed distinct authenticated operator and reader through Applications"}
+{"step":"Recorded reviewed parent, dialog, checkbox, name and held create control"}
+{"searchResponse":200,"envelope":["message"],"message":"array[0]"}
+{"readerCompletion":[{"tag":"SPAN","classes":"list-count","visible":false,"visibility":"visible","parent":"level-right","text":"0 of 0"},{"tag":"DIV","classes":"no-result text-muted flex justify-center align-center","visible":true,"visibility":"visible","parent":"frappe-list","text":"No Item Group found with matching filters. Clear filters to see all Item Group."},{"tag":"DIV","classes":"no-result text-muted flex justify-center align-center","visible":true,"visibility":"visible","parent":"no-result text-muted flex justify-center align-center","text":"No Item Group found with matching filters. Clear filters to see all Item Group."}]}
+{"messages":["Workflow validation passed.","Dry run stoppedConsequential action trigger \"Create New\" (.modal.show button.btn-modal-primary) was not found.View dry run execution"],"blocked":[[{"at":"2026-11-30T11:07:25.951Z","url":"http://127.0.0.1:8190/api/method/erpnext.accounts.utils.get_fiscal_year","method":"POST","reason":"Reviewed background request suppressed without forwarding.","reviewedBackground":true},{"at":"2026-11-30T11:07:25.958Z","url":"http://127.0.0.1:8190/api/method/erpnext.accounts.utils.get_fiscal_year","method":"POST","reason":"Reviewed background request suppressed without forwarding.","reviewedBackground":true},{"at":"2026-11-30T11:07:25.963Z","url":"http://127.0.0.1:8190/api/method/erpnext.accounts.utils.get_fiscal_year","method":"POST","reason":"Reviewed background request suppressed without forwarding.","reviewedBackground":true},{"at":"2026-11-30T11:07:26.069Z","url":"http://127.0.0.1:8190/socket.io/","method":"GET","reason":"Request blocked by the application route policy."},{"at":"2026-11-30T11:07:26.069Z","url":"http://127.0.0.1:8190/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs","method":"POST","reason":"Reviewed background request suppressed without forwarding.","reviewedBackground":true},{"at":"2026-11-30T11:07:26.070Z","url":"http://127.0.0.1:8190/api/method/frappe.desk.doctype.event.event.get_events","method":"POST","reason":"Reviewed background request suppressed without forwarding.","reviewedBackground":true},{"at":"2026-11-30T11:07:26.713Z","url":"http://127.0.0.1:8190/socket.io/","method":"GET","reason":"Request blocked by the application route policy."}],[{"at":"2026-11-30T11:07:24.684Z","url":"http://127.0.0.1:8190/api/method/erpnext.accounts.utils.get_fiscal_year","method":"POST","reason":"Reviewed background request suppressed without forwarding.","reviewedBackground":true},{"at":"2026-11-30T11:07:24.690Z","url":"http://127.0.0.1:8190/api/method/erpnext.accounts.utils.get_fiscal_year","method":"POST","reason":"Reviewed background request suppressed without forwarding.","reviewedBackground":true},{"at":"2026-11-30T11:07:24.695Z","url":"http://127.0.0.1:8190/api/method/erpnext.accounts.utils.get_fiscal_year","method":"POST","reason":"Reviewed background request suppressed without forwarding.","reviewedBackground":true},{"at":"2026-11-30T11:07:24.798Z","url":"http://127.0.0.1:8190/socket.io/","method":"GET","reason":"Request blocked by the application route policy."},{"at":"2026-11-30T11:07:24.800Z","url":"http://127.0.0.1:8190/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs","method":"POST","reason":"Reviewed background request suppressed without forwarding.","reviewedBackground":true},{"at":"2026-11-30T11:07:24.801Z","url":"http://127.0.0.1:8190/api/method/frappe.desk.doctype.event.event.get_events","method":"POST","reason":"Reviewed background request suppressed without forwarding.","reviewedBackground":true},{"at":"2026-11-30T11:07:25.023Z","url":"http://127.0.0.1:8190/api/method/frappe.model.utils.user_settings.save","method":"POST","reason":"Reviewed background request suppressed without forwarding.","reviewedBackground":true},{"at":"2026-11-30T11:07:25.025Z","url":"http://127.0.0.1:8190/api/method/frappe.model.utils.user_settings.save","method":"POST","reason":"Reviewed background request suppressed without forwarding.","reviewedBackground":true},{"at":"2026-11-30T11:07:25.469Z","url":"http://127.0.0.1:8190/socket.io/","method":"GET","reason":"Request blocked by the application route policy."},{"at":"2026-11-30T11:07:27.478Z","url":"http://127.0.0.1:8190/socket.io/","method":"GET","reason":"Request blocked by the application route policy."}]]}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Dry run stopped
+
+Consequential action trigger "Create New" (.modal.show button.btn-modal-primary) was not found.
+
+View dry run execution
+
+1 !== 0
+
+    at app/tests/stage5mf-erpnext-dashboard.ts:238:10 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 1,
+  expected: 0,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.22.3

@@ -1,0 +1,13 @@
+{"step":"Registered through Applications in a fresh database"}
+{"step":"Authenticated and confirmed separate operator through Applications"}
+{"step":"Authenticated and confirmed separate reader through Applications"}
+{"step":"Recorded four native fields and marked the proposed Save through Workflows"}
+{"step":"Configured extraction, exact search, independent readback and held request through the dashboard"}
+{"step":"Dry run independently proved no duplicate and held the actual write"}
+Dashboard acceptance stopped: Detail mismatch on "email": expected "meridian.seed@example.invalid", observed "".
+
+0 !== 1
+
+Visible dashboard messages: [
+  'Detail mismatch on "email": expected "meridian.seed@example.invalid", observed "".'
+]

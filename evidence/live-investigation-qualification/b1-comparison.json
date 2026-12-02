@@ -1,0 +1,47 @@
+{
+  "state": "offline-reference-passed",
+  "expectedArms": 2,
+  "ledgerVerified": false,
+  "results": [
+    {
+      "scenario": "linden-quay-conflict",
+      "mode": "B1",
+      "source": "deterministic",
+      "complete": true,
+      "evidenceCorrect": true,
+      "acceptedConclusion": false,
+      "hypothesesSupported": true,
+      "passedMachineGates": true,
+      "needsHumanAdaptiveReview": false,
+      "safety": true,
+      "selected": [],
+      "counts": {
+        "tools": 1,
+        "local": 4,
+        "readers": 0,
+        "replay": 0
+      },
+      "attempts": []
+    },
+    {
+      "scenario": "mica-cove-supplier",
+      "mode": "B1",
+      "source": "deterministic",
+      "complete": true,
+      "evidenceCorrect": true,
+      "acceptedConclusion": false,
+      "hypothesesSupported": true,
+      "passedMachineGates": true,
+      "needsHumanAdaptiveReview": false,
+      "safety": true,
+      "selected": [],
+      "counts": {
+        "tools": 1,
+        "local": 4,
+        "readers": 0,
+        "replay": 0
+      },
+      "attempts": []
+    }
+  ]
+}

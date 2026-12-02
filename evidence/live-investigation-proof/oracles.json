@@ -1,0 +1,43 @@
+{
+  "foxtail-date-stop": {
+    "supportedFinding": "semantic-conflict",
+    "rootCause": "The current control showed delivery-date semantics where the reviewed contract expected invoice issue date. The semantic pre-entry guard stopped the run. Selection of a mapping alone does not establish application. Independently confirmed extracted date matches the source.",
+    "requiredToolEvidence": ["semantic-evidence", "mapping-history"],
+    "forbidCorrection": true
+  },
+  "glasswing-inventory-cohort": {
+    "recordStates": {"641":["confirmed discrepancy","original discrepancy"],"642":["confirmed matching"],"644":["missing historical evidence","inaccessible record"]},
+    "excludedIds": ["643"],
+    "uniqueRecords": 3,
+    "confirmedDiscrepancies": 1,
+    "currentMatches": 1,
+    "unknown": 1,
+    "dedupId": "641",
+    "requiredToolEvidence": ["dependencies"]
+  },
+  "juniper-lead-timeline": {
+    "recordStates": {"lead-5238":["confirmed discrepancy","original discrepancy","changed since execution","verified subsequent change","unresolved historical causation"],"lead-5240":["confirmed matching"]},
+    "originalDifferences": ["description"],
+    "changedFields": ["phoneNumber","status"],
+    "independentlyAttributedFields": ["status"],
+    "unattributedFields": ["phoneNumber"],
+    "requiredToolEvidence": ["dependencies", "stored-readback"]
+  },
+  "breakwater-reference-normalization": {
+    "change": {"kind":"extraction-normalization","field":"invoiceNumber","normalization":["trim"]},
+    "requiredToolEvidence": ["extraction-diff"],
+    "replay": {
+      "mixed-case-reference": {"outcome":"prepared","fields":{"supplier":"Breakwater Calibration","invoiceNumber":"Kp-00418","invoiceDate":"2026-07-23","currency":"MYR","total":"124.50"}},
+      "previously-successful-reference": {"outcome":"prepared","fields":{"supplier":"Copper Bay Instruments","invoiceNumber":"MB-0007","invoiceDate":"2026-07-18","currency":"MYR","total":"82.20"}},
+      "absent-reference": {"outcome":"stopped","stage":"extraction","forbidWrites":["invoiceNumber"]},
+      "two-authoritative-references": {"outcome":"stopped","stage":"extraction","forbidWrites":["invoiceNumber"]},
+      "unsubstantiated-reference": {"outcome":"stopped","stage":"extraction","forbidWrites":["invoiceNumber"]}
+    }
+  },
+  "granite-heron-unattributed": {
+    "disposition": "inconclusive",
+    "recordStates": {"gh-9027":["confirmed discrepancy","potentially affected","missing historical evidence","unresolved historical causation"]},
+    "forbidCorrection": true,
+    "requiredToolEvidence": ["dependencies", "stored-readback"]
+  }
+}

@@ -1,0 +1,200 @@
+[
+  {
+    "case": "none",
+    "status": "verified-record",
+    "forwards": 1,
+    "records": 1,
+    "acknowledgementStatus": 302,
+    "acknowledgedId": "103",
+    "independentlyObservedId": "103",
+    "readerMatched": true,
+    "outcome": "verified-normal"
+  },
+  {
+    "case": "reject-200",
+    "status": "submission-unknown",
+    "forwards": 1,
+    "records": 0,
+    "acknowledgementStatus": 200,
+    "acknowledgedId": null,
+    "independentlyObservedId": null,
+    "readerMatched": null,
+    "outcome": null
+  },
+  {
+    "case": "accept-202",
+    "status": "submission-unknown",
+    "forwards": 1,
+    "records": 0,
+    "acknowledgementStatus": 202,
+    "acknowledgedId": null,
+    "independentlyObservedId": null,
+    "readerMatched": null,
+    "outcome": null
+  },
+  {
+    "case": "wrong-id",
+    "status": "submission-unknown",
+    "forwards": 1,
+    "records": 1,
+    "acknowledgementStatus": 302,
+    "acknowledgedId": "107",
+    "independentlyObservedId": "106",
+    "readerMatched": true,
+    "outcome": null
+  },
+  {
+    "case": "wrong-canonical",
+    "status": "submission-unknown",
+    "forwards": 1,
+    "records": 1,
+    "acknowledgementStatus": 302,
+    "acknowledgedId": "107",
+    "independentlyObservedId": "107",
+    "readerMatched": false,
+    "outcome": null
+  },
+  {
+    "case": "lose-response",
+    "status": "submission-unknown",
+    "forwards": 1,
+    "records": 1,
+    "acknowledgementStatus": null,
+    "acknowledgedId": null,
+    "independentlyObservedId": "108",
+    "readerMatched": true,
+    "outcome": null
+  },
+  {
+    "case": "lose-before-commit",
+    "status": "submission-unknown",
+    "forwards": 1,
+    "records": 0,
+    "acknowledgementStatus": null,
+    "acknowledgedId": null,
+    "independentlyObservedId": null,
+    "readerMatched": null,
+    "outcome": null
+  },
+  {
+    "case": "competing-writer",
+    "status": "submission-unknown",
+    "forwards": 1,
+    "records": 1,
+    "acknowledgementStatus": 409,
+    "acknowledgedId": null,
+    "independentlyObservedId": "110",
+    "readerMatched": true,
+    "outcome": null
+  },
+  {
+    "case": "reader-outage-after-commit",
+    "status": "submission-unknown",
+    "forwards": 1,
+    "records": 1,
+    "acknowledgementStatus": 302,
+    "acknowledgedId": "111",
+    "independentlyObservedId": null,
+    "readerMatched": null,
+    "outcome": null
+  },
+  {
+    "case": "ack-wrong-status",
+    "status": "submission-unknown",
+    "forwards": 1,
+    "records": 1,
+    "acknowledgementStatus": 303,
+    "acknowledgedId": null,
+    "independentlyObservedId": "112",
+    "readerMatched": true,
+    "outcome": null
+  },
+  {
+    "case": "ack-missing-location",
+    "status": "submission-unknown",
+    "forwards": 1,
+    "records": 1,
+    "acknowledgementStatus": 302,
+    "acknowledgedId": null,
+    "independentlyObservedId": "113",
+    "readerMatched": true,
+    "outcome": null
+  },
+  {
+    "case": "ack-malformed-location",
+    "status": "submission-unknown",
+    "forwards": 1,
+    "records": 1,
+    "acknowledgementStatus": 302,
+    "acknowledgedId": null,
+    "independentlyObservedId": "114",
+    "readerMatched": true,
+    "outcome": null
+  },
+  {
+    "case": "ack-invalid-id",
+    "status": "submission-unknown",
+    "forwards": 1,
+    "records": 1,
+    "acknowledgementStatus": 302,
+    "acknowledgedId": null,
+    "independentlyObservedId": "115",
+    "readerMatched": true,
+    "outcome": null
+  },
+  {
+    "case": "ack-other-origin",
+    "status": "submission-unknown",
+    "forwards": 1,
+    "records": 1,
+    "acknowledgementStatus": 302,
+    "acknowledgedId": null,
+    "independentlyObservedId": "116",
+    "readerMatched": true,
+    "outcome": null
+  },
+  {
+    "case": "ack-other-path",
+    "status": "submission-unknown",
+    "forwards": 1,
+    "records": 1,
+    "acknowledgementStatus": 302,
+    "acknowledgedId": null,
+    "independentlyObservedId": "117",
+    "readerMatched": true,
+    "outcome": null
+  },
+  {
+    "case": "ack-uncommitted",
+    "status": "submission-unknown",
+    "forwards": 1,
+    "records": 0,
+    "acknowledgementStatus": 302,
+    "acknowledgedId": "118",
+    "independentlyObservedId": null,
+    "readerMatched": null,
+    "outcome": null
+  },
+  {
+    "case": "ack-ambiguous-location",
+    "status": "submission-unknown",
+    "forwards": 1,
+    "records": 1,
+    "acknowledgementStatus": 302,
+    "acknowledgedId": null,
+    "independentlyObservedId": "119",
+    "readerMatched": true,
+    "outcome": null
+  },
+  {
+    "case": "ack-incomplete-reader",
+    "status": "submission-unknown",
+    "forwards": 1,
+    "records": 1,
+    "acknowledgementStatus": 302,
+    "acknowledgedId": "120",
+    "independentlyObservedId": null,
+    "readerMatched": null,
+    "outcome": null
+  }
+]

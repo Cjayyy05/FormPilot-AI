@@ -1,0 +1,24 @@
+✔ Stage 5K A+F: 8-document mixed batch isolates invalid/duplicate/ambiguous docs and manages multiple independent approvals + stale invalidation (23120.7676ms)
+✔ Stage 5K B: Actual SMTP -> IMAP4rev1 email ingestion, multi-attachment, unsupported attachment, duplicate prevention, and restart cursor persistence (15092.6223ms)
+✔ Stage 5K C: Persistent scheduler with authorized folder, controlled clock, bounded missed-run catch-up, disabled schedule, and restart (12245.6649ms)
+✔ Stage 5K D+E+G: Restart recovery at all boundaries, uncertain submission fault injection, AI recovery + mapping reuse, budget pause, and local SMTP notification delivery (15747.6282ms)
+✔ Stage 5K revised reservations reconcile usage and durably stop on a token overrun (36.5977ms)
+✔ Stage 5K extraction restart preserves an uncertain reservation and durably stored results (4115.3775ms)
+✔ Stage 5K C2: Real wall-clock automatic scheduler firing without manual Run Now (4714.2322ms)
+✔ Stage 5L: deterministic semantic evaluation, conflict preservation, irrelevant digest stability, and adviser bounds (111.0177ms)
+✔ Stage 5L: additive migration, restart persistence, rollback, and legacy hash preservation on copied historical state (80.8347ms)
+✔ Stage 5L: headed browser same-selector drift blocking, 0 affected fills, confirmation/resume, warm reuse, post-entry & pre-submit drift, and queue isolation (21776.1522ms)
+✔ Stage 5M: external deny-by-default egress broker blocks private/loopback/metadata/non-HTTPS/DNS-rebinding destinations and allows controlled HTTPS fixture (64.5905ms)
+✔ Stage 5M: generic BYOA registration, manual auth, no-code recording, native controls, semantic drift, fault barriers, and reserve-and-reconcile (21670.3432ms)
+✔ Stage 5M-F address normalization and injected resolver fail closed (15.8648ms)
+✔ Stage 5M-F redirect policy authorizes only declared same-origin read destinations (2.2181ms)
+✔ Stage 5M-F held payload rejects duplicate keys, extra empty fields and wrong media type (9.5178ms)
+✔ Stage 5M-F qualification evidence is required and invalidated by profile changes and revocation (11.2457ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 125454.3337

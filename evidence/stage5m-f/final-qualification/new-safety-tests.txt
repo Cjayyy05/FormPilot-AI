@@ -1,0 +1,44 @@
+✔ Stage 5M-F exact asynchronous search binds scope, filter, key, method and reviewed route (4.2622ms)
+✖ Stage 5M-F bounded browser context stops ambiguous parents, wrong identity, missing dialogs and blocked writes (3141.9217ms)
+✔ Stage 5M-F asynchronous lookup rejects stale, partial and failed results and waits for settled positive and empty searches (16982.5507ms)
+✔ Stage 5M-F checkbox wire encoding requires exact 1 or 0 when explicitly declared (1.2854ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 3
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 21810.0145
+
+✖ failing tests:
+
+test at app\tests\stage5mf-final.test.ts:47:1
+✖ Stage 5M-F bounded browser context stops ambiguous parents, wrong identity, missing dialogs and blocked writes (3141.9217ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /missing or ambiguous/. Input:
+
+  "Error: locator.waitFor: Error: strict mode violation: locator('.parent').visible() resolved to 2 elements:\n" +
+    `    1) <a class="parent" onclick="selected.hidden=false">Synthetic parent</a> aka getByText('Synthetic parent').first()\n` +
+    `    2) <a class="parent">Synthetic parent</a> aka getByText('Synthetic parent').nth(1)\n` +
+    '\n' +
+    'Call log:\n' +
+    "\x1B[2m  - waiting for locator('.parent').visible() to be visible\x1B[22m\n"
+
+      at async TestContext.<anonymous> (app/tests/stage5mf-final.test.ts:86:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: locator.waitFor: Error: strict mode violation: locator('.parent').visible() resolved to 2 elements:
+        1) <a class="parent" onclick="selected.hidden=false">Synthetic parent</a> aka getByText('Synthetic parent').first()
+        2) <a class="parent">Synthetic parent</a> aka getByText('Synthetic parent').nth(1)
+
+    Call log:
+    [2m  - waiting for locator('.parent').visible() to be visible[22m
+
+        at performContextStep (app/src/byoa-context.ts:41:16)
+        at async TestContext.<anonymous> (app/tests/stage5mf-final.test.ts:86:7),
+    expected: /missing or ambiguous/,
+    operator: 'rejects',
+    diff: 'simple'
+  }

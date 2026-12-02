@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "guided-ai-live-validation-freeze-v1",
+  "frozenAt": "2026-12-02T12:29:20.136Z",
+  "branch": "antigravity/beginner-friendly-ux",
+  "candidate": "52536a722b2b5865bf46a92032f9336c3d5201bf",
+  "model": "gemini-3.8-flash",
+  "inference": "Standard",
+  "thinking": "LOW",
+  "maxAttempts": 10,
+  "maxPerCategory": 2,
+  "maxEstimatedUsd": 0.12,
+  "reconciliation": {
+    "proposalSection3Total": 10,
+    "positiveCases": 5,
+    "negativeClarificationAdversarialCases": 5,
+    "proposalSection42Wording": "0/3 adversarial/unsupported/ambiguous cases accepted silently",
+    "reconciledGate": "0/5 negative/clarification/adversarial cases accepted silently (A1-neg, A3-neg, A4-ambig, A4-inject, C-neg)"
+  },
+  "caseCount": 10,
+  "files": {
+    "app/src/guided-adviser.ts": "b7406fafeb7a3e493cd48b52c90b0409ad5cf15cbe592020079e1e26f49ce064",
+    "app/src/guided-workflow.ts": "fcc55db342b7f4ed6dab2aef96b3a9f9b5e1bcc0c2495bb09094a0db0cb1bcce",
+    "app/src/guided-workflow-model.ts": "0042c767e6780ee334010f9eff269ccbdfcb1b5e5d304f0f1e54f6b2392f9ec8",
+    "app/src/guided-investigation.ts": "0f346375114c6b5909a195afd8c53286a913b353a73e4bce5a88f8d16e1cb624",
+    "app/src/guided-investigation-model.ts": "3966b20064818f47f7bafb66067fbcbd168abd237d49d4c77bc7043d2dc56d53",
+    "app/src/guided-recovery.ts": "4302a571f3c33cb76c1798adc0cb80d10eea3748abe8c5a0de60623dd3572e4c",
+    "app/src/guided-recovery-model.ts": "935bcae95e557c8d0e08f56167659c0c350ff02d7a540d69e727c843331cb3fe",
+    "app/src/investigation-gemini.ts": "6954127b82158e2ef5fed0f3ef0da9690304ddd68db5bec24c0dfe8e3c30cec4",
+    "app/src/investigation.ts": "1d5a3dcfe21455edf088437ef0ff714dc19a612012601b3ffae26deb39fe8526",
+    "app/src/investigation-recovery.ts": "989c660db18f4679f2895be58362c9b93e001b832d4c8c602f7538a81ac0981e",
+    "app/src/investigation-replay.ts": "c6f21df7b99a5938b9619695c0a1732a9600b96af0e59c0fb77e5f47a8ccb5eb",
+    "app/src/server.ts": "8ca1bbff104e4637b65a8d0796cf864627e94c007428f334ac88bae2aa7b9be7",
+    "app/src/ui/GuidedWorkflowBuilder.tsx": "3ee17378724aeb1249f095615720046a5c5160c5621a93f989a4002ebe100196",
+    "app/src/ui/GuidedInvestigationView.tsx": "45331e5d1eacb85f3ed75ef9cab591518221c89b8b84b1768af1be783a1b7009",
+    "app/src/ui/GuidedRecoveryPanel.tsx": "40f195c254fbdc3ee324d38696e28d17fd63caf3dbe06487c6f6746f1bc726e7",
+    "app/tests/guided-ai-live-validation/ledger.ts": "b3de4802aeda6d7449d759c78d105d5d2c4486ed5aaf1d2e18a4eecb32e576c8",
+    "app/tests/guided-ai-live-validation/cases.ts": "62e6936aa9392c374fc8768d64e238aed6a1e00e4fb9330f4bec28c56aa12dab",
+    "app/tests/guided-ai-live-validation/run.ts": "e766619d13815abb168195cbdc2e39f7f90d5b684dd4dbdd398fecbbd73adaa1",
+    "evidence/guided-ai-live-validation/oracles.json": "d51b0b43bdd65dcce4673d9240c76b42a82e4de3e8d59f655045a25a9c07bfbf"
+  }
+}

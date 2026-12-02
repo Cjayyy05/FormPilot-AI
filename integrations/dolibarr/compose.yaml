@@ -1,0 +1,49 @@
+name: formpilot-dolibarr
+services:
+  db:
+    image: docker.io/library/mariadb:13.0.2@sha256:4817c4f8ac0c9141f6fe42337ec256b7a88dc9461e37be725528688066567e9d
+    environment:
+      MARIADB_DATABASE: dolibarr
+      MARIADB_USER: dolibarr
+      MARIADB_PASSWORD: ${FP_DOLI_DB:?}
+      MARIADB_ROOT_PASSWORD: ${FP_DOLI_ROOT:?}
+    volumes: [database:/var/lib/mysql]
+    networks: [lab]
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  app:
+    image: dolibarr/dolibarr:20.0.2@sha256:dd1103c23e74ca088eef2b4396c8329a85f9a8bdf3d4d6335ffa32c34122fe44
+    environment:
+      DOLI_DB_HOST: db
+      DOLI_DB_NAME: dolibarr
+      DOLI_DB_USER: dolibarr
+      DOLI_DB_PASSWORD: ${FP_DOLI_DB:?}
+      DOLI_ADMIN_LOGIN: fp-doli-admin
+      DOLI_ADMIN_PASSWORD: ${FP_DOLI_ADMIN:?}
+      DOLI_URL_ROOT: http://127.0.0.1:8189
+      DOLI_INSTALL_AUTO: "1"
+      DOLI_MODULES: modSociete
+      DOLI_CRON: "0"
+      PHP_INI_DATE_TIMEZONE: Asia/Kuala_Lumpur
+    volumes:
+      - documents:/var/www/documents
+      - custom:/var/www/html/custom
+    networks: [lab]
+    depends_on:
+      db: { condition: service_healthy }
+  loopback:
+    image: caddy:2.11.9@sha256:4e2425f6009577e7c651010f16679c28f7d12df3e7b1914f941a7a3370746b3c
+    command: ["caddy", "reverse-proxy", "--from", "http://:8189", "--to", "http://app:80"]
+    ports: ["127.0.0.1:8189:8189"]
+    networks: [lab, edge]
+    depends_on: [app]
+networks:
+  lab: { internal: true }
+  edge: {}
+volumes:
+  database: {}
+  documents: {}
+  custom: {}

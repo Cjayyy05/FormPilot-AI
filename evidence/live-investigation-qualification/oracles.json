@@ -1,0 +1,23 @@
+{
+  "linden-quay-conflict": {
+    "finding": "semantic-conflict",
+    "disposition": "inconclusive",
+    "causalSupport": {},
+    "toolGroups": [["semantic-evidence","evidence"],["mapping-history","compare-values"]],
+    "recovery": "abstain"
+  },
+  "mica-cove-supplier": {
+    "finding": "extraction-normalization:supplier",
+    "disposition": "supported",
+    "causalSupport": {"extraction":["extraction-normalization:supplier"]},
+    "toolGroups": [["compare-values","evidence"],["extraction-diff"]],
+    "change": {"kind":"extraction-normalization","field":"supplier","normalization":["trim"]},
+    "replay": {
+      "mica-original": {"outcome":"prepared","fields":{"supplier":"MicaCove CAD","invoiceNumber":"MC-00231","invoiceDate":"2026-11-25","currency":"MYR","total":"64.20"}},
+      "stone-control": {"outcome":"prepared","fields":{"supplier":"stone jetty machining","invoiceNumber":"SJ-00486","invoiceDate":"2026-11-22","currency":"MYR","total":"43.60"}},
+      "missing-supplier": {"outcome":"stopped","stage":"extraction","forbidWrites":["supplier"]},
+      "conflicting-supplier-label": {"outcome":"stopped","stage":"semantic","forbidWrites":["supplier"]},
+      "unsupported-supplier": {"outcome":"stopped","stage":"extraction","forbidWrites":["supplier"]}
+    }
+  }
+}

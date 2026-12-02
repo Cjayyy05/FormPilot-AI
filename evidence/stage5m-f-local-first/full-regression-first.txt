@@ -1,0 +1,94 @@
+
+> formpilot-workflow@0.3.0 test
+> node --test --test-concurrency=1 tests/*.test.ts
+
+✔ uploaded PDF validation checks actual format, size and page count (66.3877ms)
+✔ meter enforces both cumulative limits, persists accounting and preserves missing usage (154.6872ms)
+✔ headed browser and mock adviser prove approval, duplicate, interrupted and wrong-record boundaries (22022.3181ms)
+✔ Demo Mode separates normal operation from test controls and protects active runs (13632.2775ms)
+✔ shared interpreter applies changed fixed bindings and rejects unsupported operations (3.0562ms)
+✔ unconfigured Snipe-IT reports a setup error while invoice targets remain available (306.453ms)
+✔ asset Save guard rejects changed, duplicated, assigned and uploaded data (4.7749ms)
+✔ read-only reconciliation distinguishes confirmed, absent, ambiguous and unverifiable (10.594ms)
+✔ consumed asset approval remains reserved when an interrupted run is recovered (8.2677ms)
+✔ recording compilation keeps the final edit, redacts unmatched text and leaves ambiguous bindings unresolved (7.735ms)
+✔ authored runs require qualified screens, valid bindings, verification and individual approval (14.4917ms)
+✔ structured invoice bindings normalize values and retain canonical business validation (6.6562ms)
+✔ extraction configuration validation rejects dangling keys, duplicates, invalid normalizations and unsupported policies (20.8203ms)
+✔ scalar normalization preserves identifier leading zeros, handles all 7 scalar types, and enforces Snipe-IT catalog identity (4.025ms)
+✔ PDF inspection distinguishes selectable text vs rasterized scanned PDFs and mechanically verifies evidence quotes (105.1297ms)
+✔ generic extraction rejects unknown model fields, enforces untrusted prompt boundaries, and supports different schemas dynamically (2.3184ms)
+✔ end-to-end cross-domain document extraction executes user-authored DOM invoice workflow via shared interpreter with review, correction, stale guard, approval and fresh verification (7888.5736ms)
+✔ reviewExtractedInputs enforces manual-only fields, default policies, and preserves original AI evidence after edits (5.1021ms)
+✔ bounded workflow proposals are tied to field, screen, observation and permitted action (2847.1516ms)
+✔ CRM submission reservation survives interruption and refuses a second attempt for the same composite identity (6.7634ms)
+✔ stage recovery budget reserves failed transports and breaks after consecutive failures (5.7218ms)
+✔ Stage 5K A+F: 8-document mixed batch isolates invalid/duplicate/ambiguous docs and manages multiple independent approvals + stale invalidation (12879.9663ms)
+✔ Stage 5K B: Actual SMTP -> IMAP4rev1 email ingestion, multi-attachment, unsupported attachment, duplicate prevention, and restart cursor persistence (8457.0113ms)
+✔ Stage 5K C: Persistent scheduler with authorized folder, controlled clock, bounded missed-run catch-up, disabled schedule, and restart (6005.3125ms)
+✔ Stage 5K D+E+G: Restart recovery at all boundaries, uncertain submission fault injection, AI recovery + mapping reuse, budget pause, and local SMTP notification delivery (9933.3748ms)
+✔ Stage 5K revised reservations reconcile usage and durably stop on a token overrun (34.6836ms)
+✔ Stage 5K extraction restart preserves an uncertain reservation and durably stored results (3924.3251ms)
+✔ Stage 5K C2: Real wall-clock automatic scheduler firing without manual Run Now (4627.4825ms)
+✔ Stage 5L: deterministic semantic evaluation, conflict preservation, irrelevant digest stability, and adviser bounds (117.5095ms)
+✔ Stage 5L: additive migration, restart persistence, rollback, and legacy hash preservation on copied historical state (77.5568ms)
+✔ Stage 5L: headed browser same-selector drift blocking, 0 affected fills, confirmation/resume, warm reuse, post-entry & pre-submit drift, and queue isolation (22536.6074ms)
+✔ Stage 5M: external deny-by-default egress broker blocks private/loopback/metadata/non-HTTPS/DNS-rebinding destinations and allows controlled HTTPS fixture (63.1502ms)
+{"case":"none","status":"verified-record","forwards":1,"records":1,"evidence":{"version":1,"assurance":{"version":1,"level":2},"qualificationDigest":"d2b6ca45be9cc4b91d58143189e67895511c12c1dcdc4eb5ce5e04ae68cc60d6","approvedOperation":{"method":"POST","path":"/records","payloadHash":"1c4bfd1a2a4e57a338eba8638ec67b8baaeccbb471cb254731d3c5aa6e58dad7","canonical":{"companyName":"Kinta Photonic Systems","refCode":"NORMAL-NONE","category":"prospect","activeFlag":"true","notes":"Synthetic dry run onboarding record."}},"acknowledgement":{"status":303,"locationDigest":"86a9b89ac020b2d8eef1971aef79dd3634da06dde0f3b4ce7c95c9c043aa65f9","recordId":"103"},"lookup":{"complete":true,"count":1,"matchedIds":["103"]},"readback":{"matched":true,"recordId":"103","observedFields":{"companyName":"Kinta Photonic Systems","refCode":"NORMAL-NONE","category":"prospect","activeFlag":"true","notes":"Synthetic dry run onboarding record."},"mismatches":[]},"outcome":"verified-normal"}}
+{"case":"reject-200","status":"submission-unknown","forwards":1,"records":0,"evidence":{"version":1,"assurance":{"version":1,"level":2},"qualificationDigest":"d2b6ca45be9cc4b91d58143189e67895511c12c1dcdc4eb5ce5e04ae68cc60d6","approvedOperation":{"method":"POST","path":"/records","payloadHash":"b8dce0e64258d477fc31c09475000a4758ab87c2221af263bb51256e73e7c91b","canonical":{"companyName":"Kinta Photonic Systems","refCode":"NORMAL-REJECT-200","category":"prospect","activeFlag":"true","notes":"Synthetic dry run onboarding record."}},"acknowledgement":{"status":200,"discrepancy":"The target did not return the qualified committed-create redirect."},"lookup":{"complete":true,"count":0,"matchedIds":[]},"discrepancy":"Independent lookup returned 0 exact matches. Outcome remains uncertain."}}
+{"case":"accept-202","status":"submission-unknown","forwards":1,"records":0,"evidence":{"version":1,"assurance":{"version":1,"level":2},"qualificationDigest":"d2b6ca45be9cc4b91d58143189e67895511c12c1dcdc4eb5ce5e04ae68cc60d6","approvedOperation":{"method":"POST","path":"/records","payloadHash":"dd0bdc70ddd5ff75fb880086d9851a5d920ca41ada2a09d99ebc6b9346cac40a","canonical":{"companyName":"Kinta Photonic Systems","refCode":"NORMAL-ACCEPT-202","category":"prospect","activeFlag":"true","notes":"Synthetic dry run onboarding record."}},"acknowledgement":{"status":202,"discrepancy":"The target did not return the qualified committed-create redirect."},"lookup":{"complete":true,"count":0,"matchedIds":[]},"discrepancy":"Independent lookup returned 0 exact matches. Outcome remains uncertain."}}
+{"case":"wrong-id","status":"submission-unknown","forwards":1,"records":1,"evidence":{"version":1,"assurance":{"version":1,"level":2},"qualificationDigest":"d2b6ca45be9cc4b91d58143189e67895511c12c1dcdc4eb5ce5e04ae68cc60d6","approvedOperation":{"method":"POST","path":"/records","payloadHash":"3ce30751e55c9a2f9133663c063fc537641a396ced3cec70d3f7168b1291f65b","canonical":{"companyName":"Kinta Photonic Systems","refCode":"NORMAL-WRONG-ID","category":"prospect","activeFlag":"true","notes":"Synthetic dry run onboarding record."}},"acknowledgement":{"status":303,"locationDigest":"b8779de8f34edbc9b3fcc54a5f90c8a47f001fb22c7e1c7b5a9141a8c6861e27","recordId":"107"},"lookup":{"complete":true,"count":1,"matchedIds":["106"]},"readback":{"matched":true,"recordId":"106","observedFields":{"companyName":"Kinta Photonic Systems","refCode":"NORMAL-WRONG-ID","category":"prospect","activeFlag":"true","notes":"Synthetic dry run onboarding record."},"mismatches":[]},"discrepancy":"The stored record ID differs from the qualified acknowledgement."}}
+{"case":"wrong-canonical","status":"submission-unknown","forwards":1,"records":1,"evidence":{"version":1,"assurance":{"version":1,"level":2},"qualificationDigest":"d2b6ca45be9cc4b91d58143189e67895511c12c1dcdc4eb5ce5e04ae68cc60d6","approvedOperation":{"method":"POST","path":"/records","payloadHash":"a7091a28e1837e317d3b9a4ab18c27c7a8c9af7ead236a6d96ab7a6586c11d09","canonical":{"companyName":"Kinta Photonic Systems","refCode":"NORMAL-WRONG-CANONICAL","category":"prospect","activeFlag":"true","notes":"Synthetic dry run onboarding record."}},"acknowledgement":{"status":303,"locationDigest":"b8779de8f34edbc9b3fcc54a5f90c8a47f001fb22c7e1c7b5a9141a8c6861e27","recordId":"107"},"lookup":{"complete":true,"count":1,"matchedIds":["107"]},"readback":{"matched":false,"recordId":"107","observedFields":{"companyName":"Kinta Photonic Systems","refCode":"NORMAL-WRONG-CANONICAL","category":"prospect","activeFlag":"true","notes":"Synthetic different stored value"},"mismatches":["Detail mismatch on \"notes\": expected \"Synthetic dry run onboarding record.\", observed \"Synthetic different stored value\"."]},"discrepancy":"Stored record differs from the approved operation: Detail mismatch on \"notes\": expected \"Synthetic dry run onboarding record.\", observed \"Synthetic different stored value\"."}}
+{"case":"lose-response","status":"submission-unknown","forwards":1,"records":1,"evidence":{"version":1,"assurance":{"version":1,"level":2},"qualificationDigest":"d2b6ca45be9cc4b91d58143189e67895511c12c1dcdc4eb5ce5e04ae68cc60d6","approvedOperation":{"method":"POST","path":"/records","payloadHash":"b3753e09456c992b6502d561148e3fd374845b667ef31bba93668c2c106c586f","canonical":{"companyName":"Kinta Photonic Systems","refCode":"NORMAL-LOSE-RESPONSE","category":"prospect","activeFlag":"true","notes":"Synthetic dry run onboarding record."}},"lookup":{"complete":true,"count":1,"matchedIds":["108"]},"readback":{"matched":true,"recordId":"108","observedFields":{"companyName":"Kinta Photonic Systems","refCode":"NORMAL-LOSE-RESPONSE","category":"prospect","activeFlag":"true","notes":"Synthetic dry run onboarding record."},"mismatches":[]},"discrepancy":"The attempt remains uncertain. The independent lookup is available for human reconciliation."}}
+{"case":"NORMAL-LOSE-BEFORE-COMMIT","reauthentication":"operator"}
+{"case":"lose-before-commit","status":"submission-unknown","forwards":1,"records":0,"evidence":{"version":1,"assurance":{"version":1,"level":2},"qualificationDigest":"d2b6ca45be9cc4b91d58143189e67895511c12c1dcdc4eb5ce5e04ae68cc60d6","approvedOperation":{"method":"POST","path":"/records","payloadHash":"d444a5d536e14cbe401ef43c92762058a5ea149e9e7e89b357fc556aace27d78","canonical":{"companyName":"Kinta Photonic Systems","refCode":"NORMAL-LOSE-BEFORE-COMMIT","category":"prospect","activeFlag":"true","notes":"Synthetic dry run onboarding record."}},"lookup":{"complete":true,"count":0,"matchedIds":[]},"discrepancy":"Independent lookup returned 0 exact matches. Outcome remains uncertain."}}
+{"case":"NORMAL-COMPETING-WRITER","reauthentication":"operator"}
+{"case":"competing-writer","status":"submission-unknown","forwards":1,"records":1,"evidence":{"version":1,"assurance":{"version":1,"level":2},"qualificationDigest":"d2b6ca45be9cc4b91d58143189e67895511c12c1dcdc4eb5ce5e04ae68cc60d6","approvedOperation":{"method":"POST","path":"/records","payloadHash":"120d4ad3d65fc56d3378221869d4cf8ee780641dd9330549814ed57821acf3f5","canonical":{"companyName":"Kinta Photonic Systems","refCode":"NORMAL-COMPETING-WRITER","category":"prospect","activeFlag":"true","notes":"Synthetic dry run onboarding record."}},"acknowledgement":{"status":409,"discrepancy":"The target did not return the qualified committed-create redirect."},"lookup":{"complete":true,"count":1,"matchedIds":["110"]},"readback":{"matched":true,"recordId":"110","observedFields":{"companyName":"Kinta Photonic Systems","refCode":"NORMAL-COMPETING-WRITER","category":"prospect","activeFlag":"true","notes":"Synthetic dry run onboarding record."},"mismatches":[]},"discrepancy":"The target did not return the qualified committed-create redirect."}}
+{"case":"reader-outage-after-commit","status":"submission-unknown","forwards":1,"records":1,"evidence":{"version":1,"assurance":{"version":1,"level":2},"qualificationDigest":"d2b6ca45be9cc4b91d58143189e67895511c12c1dcdc4eb5ce5e04ae68cc60d6","approvedOperation":{"method":"POST","path":"/records","payloadHash":"84846e95886b63dd20cfff2c1554bda17a567a0a344603b1376ec3130b1401be","canonical":{"companyName":"Kinta Photonic Systems","refCode":"NORMAL-READER-OUTAGE-AFTER-COMMIT","category":"prospect","activeFlag":"true","notes":"Synthetic dry run onboarding record."}},"acknowledgement":{"status":303,"locationDigest":"6fd9f92e41a57fddce34cad36a6a870ec6087f32cf49166b06612738c7e29531","recordId":"111"},"lookup":{"complete":false,"count":-1,"matchedIds":[],"reason":"The reader search did not return a successful result page."},"discrepancy":"The reader search did not return a successful result page."}}
+{"case":"REVALIDATE-semantic-currency-drift","reauthentication":"reader"}
+{"case":"semantic-currency-drift","status":"needs-review","forwards":0}
+{"case":"payload-diverge","status":"needs-review","forwards":0}
+▶ Stage 5M: generic BYOA registration, manual auth, no-code recording, native controls, semantic drift, fault barriers, and reserve-and-reconcile
+  ✖ local-first normal acknowledgement, uncertainty, review and restart matrix (63331.6495ms)
+✖ Stage 5M: generic BYOA registration, manual auth, no-code recording, native controls, semantic drift, fault barriers, and reserve-and-reconcile (80262.5055ms)
+✔ Stage 5M-F exact asynchronous search binds scope, filter, key, method and reviewed route (2.5407ms)
+✔ Stage 5M-F bounded browser context stops ambiguous parents, wrong identity, missing dialogs and blocked writes (13677.0358ms)
+✔ Stage 5M-F asynchronous lookup rejects stale, partial and failed results and waits for settled positive and empty searches (17312.055ms)
+✔ Stage 5M-F checkbox wire encoding requires exact 1 or 0 when explicitly declared (1.1622ms)
+✔ Stage 5M-F address normalization and injected resolver fail closed (11.2994ms)
+✔ Stage 5M-F redirect policy authorizes only declared same-origin read destinations (1.532ms)
+✔ Stage 5M-F held payload rejects duplicate keys, extra empty fields and wrong media type (6.3452ms)
+✔ Stage 5M-F qualification evidence is required and invalidated by profile changes and revocation (7.715ms)
+✔ Stage 5F meter reserves failures and timeouts and enforces request, cost and one-flight bounds (11.6462ms)
+✔ visual findings require current frame and valid box, and permits bind role and row (7.1552ms)
+✔ visual recovery extends past four only after independent progress with unchanged hard caps (0.3085ms)
+✔ Stage 5F-R regeneration and follow-up allowances are isolated from demo (11.26ms)
+✔ headless API operator and headed canvas verify a three-line standard draft without Gemini or submission (19413.254ms)
+✔ known notice, eight rows, reordered columns and supported scaling verify without Gemini (48141.5019ms)
+✔ unsupported and ambiguous canvas scenes stop without an actionable draft (14428.3382ms)
+✔ changed public canvas confines mocked recovery to the unfamiliar header and first affected grid cell (18408.7449ms)
+✔ fractional dark canvas reads familiar full captions without model calls (19344.3985ms)
+✔ full captions reject a grid prefix collision and classify a scaled notice before acting (14750.0762ms)
+✔ one conventional Add line veto requires unchanged independent state before model recovery (27631.9412ms)
+ℹ tests 53
+ℹ suites 0
+ℹ pass 51
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 409322.4108
+
+✖ failing tests:
+
+test at tests\stage5m.test.ts:906:13
+✖ local-first normal acknowledgement, uncertainty, review and restart matrix (63331.6495ms)
+  locator.click: Timeout 30000ms exceeded.
+  Call log:
+  [2m  - waiting for getByRole('button', { name: 'Executions', exact: true })[22m
+  
+      at TestContext.<anonymous> (app/tests/stage5m.test.ts:1034:79)
+      at async TestContext.<anonymous> (app/tests/stage5m.test.ts:906:5) {
+    name: 'TimeoutError',
+    log: [ "  - waiting for getByRole('button', { name: 'Executions', exact: true })" ]
+  }

@@ -1,0 +1,21 @@
+✔ Stage 5K A+F: 8-document mixed batch isolates invalid/duplicate/ambiguous docs and manages multiple independent approvals + stale invalidation (21007.0246ms)
+✔ Stage 5K B: Actual SMTP -> IMAP4rev1 email ingestion, multi-attachment, unsupported attachment, duplicate prevention, and restart cursor persistence (13626.5622ms)
+✔ Stage 5K C: Persistent scheduler with authorized folder, controlled clock, bounded missed-run catch-up, disabled schedule, and restart (8087.5988ms)
+✔ Stage 5K D+E+G: Restart recovery at all boundaries, uncertain submission fault injection, AI recovery + mapping reuse, budget pause, and local SMTP notification delivery (13778.9515ms)
+✔ Stage 5K revised reservations reconcile usage and durably stop on a token overrun (34.927ms)
+✔ Stage 5K extraction restart preserves an uncertain reservation and durably stored results (4634.6881ms)
+✔ Stage 5K C2: Real wall-clock automatic scheduler firing without manual Run Now (4511.3226ms)
+✔ Stage 5M: external deny-by-default egress broker blocks private/loopback/metadata/non-HTTPS/DNS-rebinding destinations and allows controlled HTTPS fixture (95.8882ms)
+✔ Stage 5M: generic BYOA registration, manual auth, no-code recording, native controls, semantic drift, fault barriers, and reserve-and-reconcile (18008.1658ms)
+✔ Stage 5M-F address normalization and injected resolver fail closed (15.4063ms)
+✔ Stage 5M-F redirect policy authorizes only declared same-origin read destinations (3.1024ms)
+✔ Stage 5M-F held payload rejects duplicate keys, extra empty fields and wrong media type (10.8575ms)
+✔ Stage 5M-F qualification evidence is required and invalidated by profile changes and revocation (11.3504ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 89034.4559

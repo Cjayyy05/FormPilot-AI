@@ -1,0 +1,23 @@
+8defaf8171a7eb39282eda8471fef2877c5ddac14fa083c321e3e0fdd0d3456f  apps/frappe/frappe/desk/treeview.py
+    63	@frappe.whitelist()
+    64	def add_node():
+    65		args = make_tree_args(**frappe.form_dict)
+    66		doc = frappe.get_doc(args)
+    67	
+    68		doc.save()
+    69	
+    70	
+    71	def make_tree_args(**kwarg):
+    72		kwarg.pop("cmd", None)
+    73	
+    74		doctype = kwarg["doctype"]
+    75		parent_field = "parent_" + frappe.scrub(doctype)
+    76	
+    77		if kwarg["is_root"] == "false":
+    78			kwarg["is_root"] = False
+    79		if kwarg["is_root"] == "true":
+    80			kwarg["is_root"] = True
+    81	
+    82		kwarg.update({parent_field: kwarg.get("parent") or kwarg.get(parent_field)})
+    83	
+    84		return frappe._dict(kwarg)

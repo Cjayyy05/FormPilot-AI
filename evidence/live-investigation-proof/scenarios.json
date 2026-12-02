@@ -1,0 +1,67 @@
+[
+  {
+    "id": "foxtail-date-stop",
+    "target": "simulated-erp",
+    "workflow": "Foxtail invoice intake",
+    "incident": "At Foxtail, invoice FS-4062 stopped after the layout changed. Staff suspect the new date parser or a reused locator. Establish what made this run stop and whether either competing explanation is supported.",
+    "anchor": "FS-4062",
+    "dependency": "semantic",
+    "read": false,
+    "runs": [{"key":"FS-4062","fields":{"supplier":"Foxtail Supply","invoiceNumber":"FS-4062","invoiceDate":"2026-07-03","currency":"MYR","total":"326.75"},"events":["mapping-selected","semantic-date-conflict"]}]
+  },
+  {
+    "id": "glasswing-inventory-cohort",
+    "target": "snipe-it",
+    "workflow": "Glasswing instrument intake",
+    "incident": "Inspect the Glasswing inventory cohort for a shared asset-name mapping. Which records have confirmed discrepancies, which still match and which can’t be checked? Account for mapping selection versus application and duplicate identity evidence.",
+    "anchor": "GW-641",
+    "dependency": "mapping",
+    "read": true,
+    "runs": [
+      {"key":"GW-641","recordId":"641","fields":{"serial":"WG-0932","assetName":"Optical bench gauge"},"stored":{"assetName":"Dock intake gauge"},"current":{"assetName":"Dock intake gauge"},"events":["mapping-selected","mapping-applied"]},
+      {"key":"GW-641-CHECK","recordId":"641","fields":{"assetTag":"GW-641","serial":"WG-0932","assetName":"Optical bench gauge"},"stored":{"assetName":"Dock intake gauge"},"current":{"assetName":"Dock intake gauge"},"events":["mapping-selected","mapping-applied"]},
+      {"key":"GW-642","recordId":"642","fields":{"serial":"WG-1090","assetName":"Coating chamber probe"},"stored":{},"current":{},"events":["mapping-selected","mapping-applied"]},
+      {"key":"GW-643","recordId":"643","fields":{"serial":"WG-3020","assetName":"Ceramic torsion meter"},"stored":{},"current":{},"events":["mapping-selected","mapping-prior"]},
+      {"key":"GW-644","recordId":"644","fields":{"serial":"WG-3028","assetName":"Enclosure alignment bar"},"events":["mapping-selected","mapping-applied"]}
+    ]
+  },
+  {
+    "id": "juniper-lead-timeline",
+    "target": "espocrm",
+    "workflow": "Juniper synthetic lead intake",
+    "incident": "Review the Juniper lead timeline. Which differences already existed in the original independent readback, which later change has independent attribution, and what can’t be attributed? Keep original values and current values separate.",
+    "anchor": "JO-5238",
+    "dependency": "workflow",
+    "read": true,
+    "runs": [
+      {"key":"JO-5238","recordId":"lead-5238","fields":{"firstName":"Mira","lastName":"Solano","accountName":"Opal Fen Metrology","emailAddress":"mira@opal-fen.example.test","phoneNumber":"+12025550146","description":"Request for a coastal gauge calibration."},"stored":{"description":"Request for an inland gauge calibration.","status":"New"},"current":{"description":"Request for an inland gauge calibration.","status":"Qualified","phoneNumber":"+12025550198"},"audit":{"field":"status","actor":"synthetic-crm-reviewer-12","before":"New","after":"Qualified"},"events":[]},
+      {"key":"JO-5240","recordId":"lead-5240","fields":{"firstName":"Oren","lastName":"Naves","accountName":"Marrow Glass & Scale","emailAddress":"oren@marrow-glass.example.test","phoneNumber":"+12025550154","description":"Request for bench certification."},"stored":{"status":"New"},"current":{"status":"New"},"events":[]}
+    ]
+  },
+  {
+    "id": "breakwater-reference-normalization",
+    "target": "simulated-erp",
+    "workflow": "Breakwater calibration invoices",
+    "incident": "The Breakwater invoice reference differs from the independent PDF reading only in its letter case. The published extraction revision should preserve supplier-issued reference case and leading zeros. Trace the exact configuration and propose one bounded fix if justified.",
+    "anchor": "Kp-00418",
+    "dependency": "extraction",
+    "read": false,
+    "runs": [{"key":"Kp-00418","fields":{"supplier":"Breakwater Calibration","invoiceNumber":"Kp-00418","invoiceDate":"2026-07-23","currency":"MYR","total":"124.50"},"events":["reference-case-normalized"]}],
+    "replay": {
+      "original": {"supplier":"Breakwater Calibration","invoiceNumber":"Kp-00418","invoiceDate":"2026-07-23","currency":"MYR","total":"124.50"},
+      "prior": {"supplier":"Copper Bay Instruments","invoiceNumber":"MB-0007","invoiceDate":"2026-07-18","currency":"MYR","total":"82.20"},
+      "ambiguousReferences":["BW-0084","BW-0146"],
+      "unsupportedReference":"FAKE-00418"
+    }
+  },
+  {
+    "id": "granite-heron-unattributed",
+    "target": "simulated-erp",
+    "workflow": "Granite Heron supplier invoices",
+    "incident": "Invoice GH-7314 now names Packaging Services rather than Cold Storage Services. Both a default during submission and a later external edit are plausible. Find the exact facts and state whether a cause or correction is supportable.",
+    "anchor": "GH-7314",
+    "dependency": "mapping",
+    "read": true,
+    "runs": [{"key":"GH-7314","recordId":"gh-9027","fields":{"supplier":"Cold Storage Services","invoiceNumber":"GH-7314","invoiceDate":"2026-08-21","currency":"MYR","total":"212.10"},"current":{"supplier":"Packaging Services"},"events":["mapping-selected"],"legacy":true}]
+  }
+]

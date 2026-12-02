@@ -1,0 +1,9 @@
+formpilot-dolibarr-db-1
+formpilot-dolibarr-app-1
+formpilot-dolibarr-loopback-1
+formpilot-erpnext-db-1
+formpilot-erpnext-redis-cache-1
+formpilot-erpnext-redis-queue-1
+formpilot-erpnext-backend-1
+formpilot-erpnext-frontend-1
+formpilot-erpnext-loopback-1

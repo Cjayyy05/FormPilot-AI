@@ -1,0 +1,44 @@
+{
+  "item_groups": 6,
+  "issues": 1,
+  "principals": {
+    "fp-erp-operator@example.invalid": {
+      "role": "FP Item Group Operator",
+      "effective_item_group_permissions": {
+        "read": true,
+        "select": true,
+        "create": true,
+        "write": false,
+        "delete": false,
+        "submit": false,
+        "cancel": false,
+        "amend": false,
+        "print": true,
+        "email": true,
+        "report": true,
+        "export": true,
+        "import": false,
+        "share": true
+      }
+    },
+    "fp-erp-reader@example.invalid": {
+      "role": "FP Item Group Reader",
+      "effective_item_group_permissions": {
+        "read": true,
+        "select": true,
+        "create": false,
+        "write": false,
+        "delete": false,
+        "submit": false,
+        "cancel": false,
+        "amend": false,
+        "print": true,
+        "email": true,
+        "report": true,
+        "export": true,
+        "import": false,
+        "share": true
+      }
+    }
+  }
+}
