@@ -1,8 +1,0 @@
-{"step":"Registered through Applications in a fresh database"}
-{"step":"Authenticated and confirmed separate operator through Applications"}
-{"step":"Authenticated and confirmed separate reader through Applications"}
-Dashboard acceptance stopped: locator.selectOption: Timeout 6500ms exceeded.
-Call log:
-  - waiting for getByLabel('Application', { exact: true })
-
-Visible dashboard messages: []

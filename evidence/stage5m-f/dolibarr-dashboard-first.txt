@@ -1,8 +1,0 @@
-{"step":"Registered through Applications in a fresh database"}
-Dashboard acceptance stopped: page.waitForNavigation: net::ERR_BLOCKED_BY_CLIENT
-=========================== logs ===========================
-waiting for navigation until "domcontentloaded"
-============================================================
-Visible dashboard messages: [
-  'Operator browser opened. Sign in manually in Chromium, then click "Confirm signed in".'
-]

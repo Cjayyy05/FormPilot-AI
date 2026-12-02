@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "description": "Versioned declarative no-code BYOA configuration for ERPNext v15.49.0 Support Issue native controls (honestly classified as preparation-only because Description uses a Quill contenteditable rich-text editor, Priority/Customer/Issue Type use Awesomplete Link widgets, and Frappe Desk Save wraps nested JSON inside doc=<JSON>). Zero ERPNext-specific code in FormPilot.",
+  "profile": {
+    "id": "byoa-erpnext-lab",
+    "displayName": "ERPNext v15.49.0 · Local Support Issue Lab",
+    "deploymentMode": "loopback-lab",
+    "origins": ["http://127.0.0.1:8190"],
+    "allowedRoutes": [
+      { "id": "login", "pathPattern": "/login", "methods": ["GET", "POST"], "requestClass": "auth", "allowQuery": true, "purpose": "both" },
+      { "id": "root-login", "pathPattern": "/", "methods": ["GET", "POST"], "requestClass": "auth", "allowQuery": true, "purpose": "both" },
+      { "id": "app-home", "pathPattern": "/app/**", "methods": ["GET"], "requestClass": "read-navigation", "allowQuery": true, "purpose": "both" },
+      { "id": "desk-getdoc", "pathPattern": "/api/method/frappe.desk.form.load.getdoc", "methods": ["GET"], "requestClass": "read-query", "allowQuery": true, "purpose": "both" },
+      { "id": "desk-getdoctype", "pathPattern": "/api/method/frappe.desk.form.load.getdoctype", "methods": ["GET"], "requestClass": "read-query", "allowQuery": true, "purpose": "both" },
+      { "id": "desk-client-val", "pathPattern": "/api/method/frappe.client.get_value", "methods": ["GET"], "requestClass": "read-query", "allowQuery": true, "purpose": "both" },
+      { "id": "desk-list-get", "pathPattern": "/api/method/frappe.desk.reportview.get", "methods": ["GET", "POST"], "requestClass": "read-query", "allowQuery": true, "purpose": "both" },
+      { "id": "desk-list-getlist", "pathPattern": "/api/method/frappe.desk.reportview.get_list", "methods": ["GET", "POST"], "requestClass": "read-query", "allowQuery": true, "purpose": "both" },
+      { "id": "desk-list-count", "pathPattern": "/api/method/frappe.desk.reportview.get_count", "methods": ["GET", "POST"], "requestClass": "read-query", "allowQuery": true, "purpose": "both" },
+      { "id": "desk-list-settings", "pathPattern": "/api/method/frappe.desk.listview.get_list_settings", "methods": ["GET", "POST"], "requestClass": "read-query", "allowQuery": true, "purpose": "both" },
+      { "id": "desk-desktop-page", "pathPattern": "/api/method/frappe.desk.desktop.get_desktop_page", "methods": ["POST"], "requestClass": "read-query", "allowQuery": true, "purpose": "both" },
+      { "id": "desk-sidebar", "pathPattern": "/api/method/frappe.desk.desktop.get_workspace_sidebar_items", "methods": ["POST"], "requestClass": "read-query", "allowQuery": true, "purpose": "both" },
+      { "id": "desk-events", "pathPattern": "/api/method/frappe.desk.doctype.event.event.get_events", "methods": ["POST"], "requestClass": "read-query", "allowQuery": true, "purpose": "both" },
+      { "id": "desk-notifs", "pathPattern": "/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs", "methods": ["POST"], "requestClass": "read-query", "allowQuery": true, "purpose": "both" },
+      { "id": "desk-fiscal", "pathPattern": "/api/method/erpnext.accounts.utils.get_fiscal_year", "methods": ["POST"], "requestClass": "read-query", "allowQuery": true, "purpose": "both" },
+      { "id": "desk-savedocs", "pathPattern": "/api/method/frappe.desk.form.save.savedocs", "methods": ["POST"], "requestClass": "consequential-write", "allowQuery": true, "purpose": "operator" },
+      { "id": "assets", "pathPattern": "/assets/**", "methods": ["GET"], "requestClass": "static-resource", "allowQuery": true, "purpose": "both" }
+    ],
+    "tenantMarker": {
+      "expectedTenant": "Notifications",
+      "selector": "header.navbar",
+      "urlPrefix": "http://127.0.0.1:8190/app"
+    },
+    "pageLandmarks": [
+      {
+        "pageId": "issue-create",
+        "label": "New Issue",
+        "pathPattern": "/app/issue/*",
+        "titleIncludes": "New Issue",
+        "requiredSelectors": ["[data-fieldname=subject] input", "[data-fieldname=raised_by] input", "[data-fieldname=status] select"]
+      }
+    ],
+    "operatorRole": {
+      "roleName": "FP Issue Operator",
+      "accountMarkerSelector": ".dropdown-navbar-user .avatar",
+      "expectedAccountText": "ErpOp FormPilot",
+      "canWrite": true
+    },
+    "readerRole": {
+      "roleName": "FP Issue Reader",
+      "accountMarkerSelector": ".dropdown-navbar-user .avatar",
+      "expectedAccountText": "ErpRead FormPilot",
+      "canWrite": false
+    },
+    "supportTier": "preparation-only",
+    "qualificationStatus": "offline-qualified",
+    "qualificationNotes": "ERPNext v15.49.0 isolated lab honestly qualified at preparation-only tier for native Issue controls (Subject, Raised By, Status). Quill rich-text Description and Awesomplete Link widgets are safely excluded from automated filling, and Frappe Desk savedocs nested JSON transport is not eligible for generic flat held-write submission without weakening FormPilot's zero-target-code boundary."
+  },
+  "workflowDraft": {
+    "name": "ERPNext Support Issue (Native Preparation-Only)",
+    "target": "byoa",
+    "applicationProfileId": "byoa-erpnext-lab",
+    "applicationProfileRevision": 1,
+    "fields": [
+      { "key": "subject", "label": "Subject", "type": "text", "required": true },
+      { "key": "raisedBy", "label": "Raised By (Email)", "type": "text", "required": true },
+      { "key": "status", "label": "Status", "type": "choice", "required": true, "options": ["Open", "Replied", "On Hold", "Resolved", "Closed"] }
+    ],
+    "actions": [
+      { "op": "open", "screen": "issue-create" },
+      { "op": "fill", "control": "subject", "value": { "input": "subject" } },
+      { "op": "fill", "control": "raisedBy", "value": { "input": "raisedBy" } },
+      { "op": "choose", "control": "status", "value": { "input": "status" } },
+      { "op": "verify", "screen": "issue-create" },
+      { "op": "approval", "screen": "issue-create" }
+    ],
+    "byoaConfig": {
+      "recordType": "support-issue-native",
+      "startPageId": "issue-create",
+      "startPath": "/app/issue/new-issue-1",
+      "formSelector": ".form-page",
+      "candidateScopeSelector": "[data-fieldname=subject] input, [data-fieldname=raised_by] input, input[data-recovered-control]:visible",
+      "controls": [
+        { "key": "subject", "label": "Subject", "controlType": "text", "selector": "[data-fieldname=subject] input", "pageId": "issue-create", "names": ["subject"], "aliases": ["Subject"] },
+        { "key": "raisedBy", "label": "Raised By (Email)", "controlType": "text", "selector": "[data-fieldname=raised_by] input", "pageId": "issue-create", "names": ["raised_by"], "aliases": ["Raised By (Email)"] },
+        { "key": "status", "label": "Status", "controlType": "select", "selector": "[data-fieldname=status] select", "pageId": "issue-create", "options": [{ "value": "Open", "label": "Open" }, { "value": "Replied", "label": "Replied" }, { "value": "On Hold", "label": "On Hold" }, { "value": "Resolved", "label": "Resolved" }, { "value": "Closed", "label": "Closed" }] }
+      ]
+    },
+    "semanticPolicy": {
+      "schemaVersion": 1,
+      "policyVersion": 1,
+      "enabled": true,
+      "defaultLocale": "en-US",
+      "fields": [
+        { "fieldKey": "subject", "businessName": "Subject", "meaning": "Short business summary title of the customer support issue.", "expectedRole": "textbox", "expectedControlType": "text", "bindingKind": "document", "authorizedAliases": ["Issue Subject", "Ticket Title"], "forbiddenConcepts": ["Invoice Total", "Tax Amount", "Payment Date"], "requiredEvidence": ["label"] },
+        { "fieldKey": "raisedBy", "businessName": "Raised By (Email)", "meaning": "Reporter contact email address for the support issue.", "expectedRole": "textbox", "expectedControlType": "text", "bindingKind": "document", "authorizedAliases": ["Reporter Email", "Contact Email"], "forbiddenConcepts": ["Invoice Total", "Tax Amount", "Phone"], "requiredEvidence": ["label"] },
+        { "fieldKey": "status", "businessName": "Status", "meaning": "Lifecycle status of the support issue.", "expectedRole": "combobox", "expectedControlType": "select", "bindingKind": "document", "authorizedAliases": ["Issue Status"], "optionSemantics": [{ "value": "Open", "label": "Open" }, { "value": "Replied", "label": "Replied" }, { "value": "On Hold", "label": "On Hold" }, { "value": "Resolved", "label": "Resolved" }, { "value": "Closed", "label": "Closed" }], "requiredEvidence": ["label"] }
+      ]
+    },
+    "extraction": {
+      "enabled": true,
+      "documentType": "Synthetic Support Issue Intake PDF",
+      "instructions": "Extract support issue subject, reporter email address, and status.",
+      "maxPages": 2,
+      "fields": [
+        { "fieldKey": "subject", "source": "document", "meaning": "Support issue subject line" },
+        { "fieldKey": "raisedBy", "source": "document", "meaning": "Reporter email address" },
+        { "fieldKey": "status", "source": "document", "meaning": "Support issue status" }
+      ]
+    },
+    "verificationContract": {
+      "schemaVersion": 1,
+      "mode": "preparation-only",
+      "businessKeyFields": ["subject"],
+      "preparedEvidenceMode": "form-data",
+      "duplicateLookup": {
+        "routeId": "app-home",
+        "searchPath": "/app/issue",
+        "queryParamName": "subject",
+        "businessKeyFields": ["subject"],
+        "resultRowSelector": ".list-row-container",
+        "totalCountSelector": ".list-count",
+        "maxPages": 1,
+        "idLinkSelector": "a[href*='/app/issue/']",
+        "idPattern": "/app/issue/(ISS-[0-9-]+)",
+        "completenessMode": "exact-filter"
+      }
+    }
+  }
+}

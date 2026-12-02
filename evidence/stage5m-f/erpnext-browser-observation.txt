@@ -1,2 +1,0 @@
-{"lab":"erpnext","independentReader":{"present":[{"name":"Products","item_group_name":"Products","parent_item_group":"All Item Groups","is_group":0}],"absent":0,"agreesWithStableId":true}}
-{"lab":"erpnext","held":[{"path":"/api/method/frappe.desk.treeview.add_node","format":"application/x-www-form-urlencoded","values":{"doctype":"Item Group","is_group":"1","item_group_name":"FP5MF-UNSAVED-ITEM-GROUP","parent":"All Item Groups","is_root":"true"}}],"forwards":0,"readerAbsentAfterHold":true}

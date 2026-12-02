@@ -1,4 +1,0 @@
-{"scenario":"linden-quay-conflict","mode":"B2","state":"complete"}
-{"scenario":"linden-quay-conflict","mode":"B3","state":"failed","failure":"invalid-model-response"}
-{"scenario":"mica-cove-supplier","mode":"B2","state":"complete"}
-{"scenario":"mica-cove-supplier","mode":"B3","state":"failed","failure":"invalid-model-response"}

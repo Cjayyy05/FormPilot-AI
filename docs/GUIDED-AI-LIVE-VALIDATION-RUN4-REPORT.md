@@ -64,7 +64,7 @@ Run 4 implemented the pre-freeze schemaless JSON mode fix, raised guided timeout
 - **Run 4 Ledger (preserved unmodified):** `var/guided-ai-live-validation-run4/request-ledger.sqlite`
   - SHA-256: `2e5bfd6c449bab4fb38b4d2f3e0dead724f36df0548b7ee883ff724183b60241`
   - SQLite Integrity: `PRAGMA integrity_check` = `ok`
-- **Immutable Ledger Export:** [`evidence/guided-ai-live-validation-run4/ledger-export.json`](../evidence/guided-ai-live-validation-run4/ledger-export.json)
+- **Public case results:** [First outcomes](../evidence/guided-ai-live-validation-run4/first-outcomes.json) record the frozen pass/fail decisions. The metering table below summarizes the locally retained request ledger.
 - **Prior Run Ledger Preservation Checks (verified SHA-256 unchanged):**
   - Run 1 (`var/guided-ai-live-validation/request-ledger.sqlite`): `9945dcb67cc5c97942bd6823c439c6451f12854380f6940f00c156ca63148356`
   - Run 2 (`var/guided-ai-live-validation-run2/request-ledger.sqlite`): `0676d39a365a8a6d4d472e2f8fb7a703466bc6197a16297b892f1c700e3e3478`

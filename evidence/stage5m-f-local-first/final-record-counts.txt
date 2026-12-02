@@ -1,7 +1,0 @@
-dolibarr_third_parties
-1
-dolibarr_test_keys
-0
-ERPNext Item Group count: 6
-ERPNext Issue count: 1
-{"erpnext_item_groups": 6, "erpnext_issues": 1, "erpnext_synthetic_candidate_matches": 0}

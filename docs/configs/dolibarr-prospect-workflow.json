@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "description": "Versioned declarative no-code BYOA configuration for Dolibarr 20.0.2 Third Party Prospect creation (zero target-specific code in FormPilot).",
+  "profile": {
+    "id": "byoa-dolibarr-lab",
+    "displayName": "Dolibarr 20.0.2 · Local Third-Party Lab",
+    "deploymentMode": "loopback-lab",
+    "origins": ["http://127.0.0.1:8189"],
+    "allowedRoutes": [
+      { "id": "login", "pathPattern": "/index.php", "methods": ["GET", "POST"], "requestClass": "auth", "allowQuery": true, "purpose": "both" },
+      { "id": "root", "pathPattern": "/", "methods": ["GET", "POST"], "requestClass": "auth", "allowQuery": true, "purpose": "both" },
+      { "id": "soc-card-get", "pathPattern": "/societe/card.php", "methods": ["GET"], "requestClass": "read-navigation", "allowQuery": true, "purpose": "both" },
+      { "id": "soc-card-post", "pathPattern": "/societe/card.php", "methods": ["POST"], "requestClass": "consequential-write", "allowQuery": true, "purpose": "operator" },
+      { "id": "soc-list", "pathPattern": "/societe/list.php", "methods": ["GET", "POST"], "requestClass": "read-query", "allowQuery": true, "purpose": "reader" },
+      { "id": "soc-index", "pathPattern": "/societe/index.php", "methods": ["GET"], "requestClass": "read-navigation", "allowQuery": true, "purpose": "both" },
+      { "id": "static", "pathPattern": "/theme/**", "methods": ["GET"], "requestClass": "static-resource", "allowQuery": true, "purpose": "both" },
+      { "id": "includes", "pathPattern": "/includes/**", "methods": ["GET"], "requestClass": "static-resource", "allowQuery": true, "purpose": "both" },
+      { "id": "core", "pathPattern": "/core/**", "methods": ["GET"], "requestClass": "static-resource", "allowQuery": true, "purpose": "both" }
+    ],
+    "tenantMarker": {
+      "expectedTenant": "FormPilot Dolibarr Lab",
+      "selector": "#topmenulogincompanyinfo"
+    },
+    "pageLandmarks": [
+      {
+        "pageId": "thirdparty-create",
+        "label": "New Third Party (Prospect)",
+        "pathPattern": "/societe/card.php",
+        "titleIncludes": "New Third Party",
+        "requiredSelectors": ["form[name=formsoc]", "#name", "#customer_code"]
+      }
+    ],
+    "operatorRole": {
+      "roleName": "fp-doli-operator",
+      "accountMarkerSelector": ".login_block_user",
+      "expectedAccountText": "DoliOp",
+      "canWrite": true
+    },
+    "readerRole": {
+      "roleName": "fp-doli-reader",
+      "accountMarkerSelector": ".login_block_user",
+      "expectedAccountText": "DoliRead",
+      "canWrite": false
+    },
+    "supportTier": "verified-submission-eligible",
+    "qualificationStatus": "offline-qualified",
+    "qualificationNotes": "Dolibarr 20.0.2 isolated loopback lab qualified for held-write preparation, complete exact lookup, and independent seed readback."
+  },
+  "workflowDraft": {
+    "name": "Dolibarr Third Party Prospect",
+    "target": "byoa",
+    "applicationProfileId": "byoa-dolibarr-lab",
+    "applicationProfileRevision": 1,
+    "fields": [
+      { "key": "companyName", "label": "Third-party name", "type": "text", "required": true },
+      { "key": "customerCode", "label": "Customer Code", "type": "identifier", "required": true },
+      { "key": "prospectType", "label": "Prospect / Customer", "type": "choice", "required": true, "options": ["2", "3", "1"] },
+      { "key": "email", "label": "EMail", "type": "text", "required": true },
+      { "key": "address", "label": "Address", "type": "text", "required": true }
+    ],
+    "actions": [
+      { "op": "open", "screen": "thirdparty-create" },
+      { "op": "fill", "control": "companyName", "value": { "input": "companyName" } },
+      { "op": "fill", "control": "customerCode", "value": { "input": "customerCode" } },
+      { "op": "choose", "control": "prospectType", "value": { "input": "prospectType" } },
+      { "op": "fill", "control": "email", "value": { "input": "email" } },
+      { "op": "fill", "control": "address", "value": { "input": "address" } },
+      { "op": "verify", "screen": "thirdparty-create" },
+      { "op": "approval", "screen": "thirdparty-create" }
+    ],
+    "byoaConfig": {
+      "recordType": "third-party-prospect",
+      "startPageId": "thirdparty-create",
+      "startPath": "/societe/card.php?action=create&type=p",
+      "formSelector": "form[name=formsoc]",
+      "candidateScopeSelector": "#name, #customer_code, #email, #address, input[data-recovered-control]:visible, textarea[data-recovered-control]:visible",
+      "controls": [
+        { "key": "companyName", "label": "Third-party name", "controlType": "text", "selector": "#name", "pageId": "thirdparty-create", "ids": ["name"], "names": ["name"], "aliases": ["Third-party name", "Company Name"] },
+        { "key": "customerCode", "label": "Customer Code", "controlType": "text", "selector": "#customer_code", "pageId": "thirdparty-create", "ids": ["customer_code"], "names": ["customer_code"], "aliases": ["Customer Code", "Prospect Code"] },
+        { "key": "prospectType", "label": "Prospect / Customer", "controlType": "select", "selector": "#customerprospect", "pageId": "thirdparty-create", "options": [{ "value": "2", "label": "Prospect" }, { "value": "3", "label": "Prospect / Customer" }, { "value": "1", "label": "Customer" }] },
+        { "key": "email", "label": "EMail", "controlType": "text", "selector": "#email", "pageId": "thirdparty-create", "ids": ["email"], "names": ["email"], "aliases": ["EMail", "Email", "Contact Email"] },
+        { "key": "address", "label": "Address", "controlType": "textarea", "selector": "#address", "pageId": "thirdparty-create", "ids": ["address"], "names": ["address"], "aliases": ["Address", "Street Address"] }
+      ]
+    },
+    "semanticPolicy": {
+      "schemaVersion": 1,
+      "policyVersion": 1,
+      "enabled": true,
+      "defaultLocale": "en-US",
+      "fields": [
+        { "fieldKey": "companyName", "businessName": "Third-party name", "meaning": "Legal or trading name of the prospective third-party organization.", "expectedRole": "textbox", "expectedControlType": "text", "bindingKind": "document", "authorizedAliases": ["Company Name", "Organization Name"], "forbiddenConcepts": ["Tax Amount", "Purchase Order"], "requiredEvidence": ["label"] },
+        { "fieldKey": "customerCode", "businessName": "Customer Code", "meaning": "Unique synthetic customer or prospect reference code.", "expectedRole": "textbox", "expectedControlType": "text", "bindingKind": "document", "authorizedAliases": ["Prospect Code", "Reference Code"], "forbiddenConcepts": ["Tax Amount", "Invoice Total", "Payment Date"], "requiredEvidence": ["label"] },
+        { "fieldKey": "prospectType", "businessName": "Prospect / Customer", "meaning": "Third-party relationship classification (Prospect=2).", "expectedRole": "combobox", "expectedControlType": "select", "bindingKind": "document", "authorizedAliases": ["Relationship Type"], "optionSemantics": [{ "value": "2", "label": "Prospect" }, { "value": "3", "label": "Prospect / Customer" }, { "value": "1", "label": "Customer" }], "requiredEvidence": ["label"] },
+        { "fieldKey": "email", "businessName": "EMail", "meaning": "Primary business email address for the prospective third party.", "expectedRole": "textbox", "expectedControlType": "text", "bindingKind": "document", "authorizedAliases": ["Email", "Contact Email", "Prospect Email", "Electronic Mail Address"], "forbiddenConcepts": ["Phone", "Fax", "Tax Amount"], "requiredEvidence": ["label"] },
+        { "fieldKey": "address", "businessName": "Address", "meaning": "Physical street address for the prospective third party.", "expectedRole": "textarea", "expectedControlType": "textarea", "bindingKind": "document", "authorizedAliases": ["Street Address", "Office Address"], "forbiddenConcepts": ["Tax Amount", "Email"], "requiredEvidence": ["label"] }
+      ]
+    },
+    "extraction": {
+      "enabled": true,
+      "documentType": "Third-party prospect onboarding PDF",
+      "instructions": "Extract company name, unique customer code, prospect classification (2), email, and street address.",
+      "maxPages": 2,
+      "fields": [
+        { "fieldKey": "companyName", "source": "document", "meaning": "Prospective company name" },
+        { "fieldKey": "customerCode", "source": "document", "meaning": "Unique prospect code" },
+        { "fieldKey": "prospectType", "source": "document", "meaning": "Prospect classification code (2)" },
+        { "fieldKey": "email", "source": "document", "meaning": "Contact email address" },
+        { "fieldKey": "address", "source": "document", "meaning": "Business street address" }
+      ]
+    },
+    "verificationContract": {
+      "schemaVersion": 1,
+      "mode": "verified-submission",
+      "businessKeyFields": ["customerCode"],
+      "preparedEvidenceMode": "held-request",
+      "consequentialBoundary": {
+        "actionName": "Create third party",
+        "triggerSelector": "input[name=save][type=submit]",
+        "expectedMethod": "POST",
+        "expectedPathPattern": "/societe/card.php",
+        "payloadFormat": "multipart-form",
+        "fieldMappings": {
+          "name": "companyName",
+          "customer_code": "customerCode",
+          "client": "prospectType",
+          "email": "email",
+          "address": "address"
+        },
+        "fixedPayloadFields": {
+          "action": "add",
+          "status": "1",
+          "private": "0"
+        },
+        "allowedEphemeralFields": ["token", "type", "assujtva_value", "save", "fournisseur", "country_id", "state_id", "typent_id", "effectif_id", "forme_juridique_code", "commercial_multiselect", "commercial[]", "backtopage", "LastName", "ThirdPartyName", "parent_company_id"],
+        "allowExtraFields": false,
+        "allowRedirectsOnWrite": true
+      },
+      "duplicateLookup": {
+        "routeId": "soc-list",
+        "searchPath": "/societe/list.php",
+        "queryParamName": "search_customer_code",
+        "businessKeyFields": ["customerCode"],
+        "resultRowSelector": "tr.oddeven",
+        "totalCountSelector": ".titre .opacitymedium",
+        "maxPages": 2,
+        "idLinkSelector": "a[href*='socid=']",
+        "idPattern": "socid=(\\d+)",
+        "completenessMode": "exact-filter"
+      },
+      "detailVerification": {
+        "detailPathTemplate": "/societe/card.php?socid={id}",
+        "fields": [
+          { "fieldKey": "companyName", "selector": ".arearef" },
+          { "fieldKey": "customerCode", "selector": "table.border" },
+          { "fieldKey": "email", "selector": ".arearef" },
+          { "fieldKey": "address", "selector": ".arearef" }
+        ],
+        "invariants": [
+          { "label": "Third party is a Prospect", "selector": "table.border", "expectedText": "P" }
+        ]
+      }
+    }
+  }
+}

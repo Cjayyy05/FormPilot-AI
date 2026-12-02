@@ -1,7 +1,0 @@
-
-> formpilot-workflow@0.3.0 test
-> node --test --test-concurrency=1 tests/*.test.ts
-
-✔ uploaded PDF validation checks actual format, size and page count (72.0465ms)
-✔ meter enforces both cumulative limits, persists accounting and preserves missing usage (137.1418ms)
-✖ headed browser and mock adviser prove approval, duplicate, interrupted and wrong-record boundaries (144.2313ms)

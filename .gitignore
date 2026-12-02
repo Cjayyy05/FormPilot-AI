@@ -54,3 +54,13 @@ cookies*.json
 
 # Owner-only publication review
 /docs/STAGE6-PUBLICATION-AUDIT.md
+
+# Existing tracked evidence and fixtures stay versioned. New captures and
+# handoffs require explicit selection before they enter the public tree.
+/evidence/
+/handoff/
+/AGENTS.md
+/GEMINI.md
+ledger-export.json
+*-ledger.json
+*-ledger.jsonl
